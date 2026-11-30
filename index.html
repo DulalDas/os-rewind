@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Rewind - a living museum of phone systems</title>
+<meta name="description" content="Boot every era of the world's most popular phone system, right in your browser. Bangla and English.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    font-family: 'Segoe UI', Roboto, 'Noto Sans Bengali', Helvetica, Arial, sans-serif;
+    background: #0b0e14;
+    color: #e6e9ef;
+    min-height:100vh;
+  }
+  a { color:inherit; }
+  header { text-align:center; padding: 52px 20px 26px; }
+  .badge {
+    display:inline-block; font-size:12px; letter-spacing:2px;
+    color:#7ee0a3; border:1px solid #234734; border-radius:999px;
+    padding:6px 16px; margin-bottom:18px; text-transform:uppercase;
+  }
+  h1 { font-size:clamp(30px,7vw,44px); font-weight:800; letter-spacing:-1px; }
+  h1 span { color:#7ee0a3; }
+  .sub { margin:12px auto 0; color:#9aa4b2; font-size:16px; max-width:560px; }
+  .lang {
+    margin-top:18px; font-size:13px; color:#c9d2dd;
+    background:#141a24; display:inline-block; padding:8px 14px; border-radius:8px;
+  }
+  .grid {
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:14px; padding:26px 24px 8px; max-width:1050px; margin:0 auto;
+  }
+  .card {
+    background:#141a24; border:1px solid #1f2733; border-radius:14px;
+    padding:14px 12px; text-align:center; text-decoration:none;
+    transition:border-color .15s, transform .15s;
+    display:block;
+  }
+  a.card:hover, a.card:focus-visible { border-color:#7ee0a3; transform:translateY(-2px); }
+  .phone {
+    width:60px; height:104px; margin:0 auto 10px; border-radius:12px;
+    border:3px solid #2a3442; position:relative; overflow:hidden;
+  }
+  .phone .bar { position:absolute; top:0; left:0; right:0; height:10px; background:rgba(0,0,0,.35); }
+  .v { font-size:15px; font-weight:700; }
+  .n { font-size:11.5px; color:#9aa4b2; margin-top:2px; }
+  .y { font-size:11px; color:#5f6b7a; margin-top:4px; }
+  .soon { opacity:.55; cursor:default; }
+  .soon .phone { border-style:dashed; }
+  .tag {
+    display:inline-block; margin-top:7px; font-size:10.5px; letter-spacing:1px;
+    text-transform:uppercase; padding:3px 9px; border-radius:999px;
+  }
+  .tag.play { background:#173426; color:#7ee0a3; border:1px solid #234734; }
+  .tag.wait { background:#1a212c; color:#8a94a1; border:1px solid #232c3a; }
+  .how { padding:32px 24px 40px; max-width:900px; margin:0 auto; }
+  .how h2 { font-size:20px; margin-bottom:14px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .step { background:#141a24; border:1px solid #1f2733; border-radius:12px; padding:14px; font-size:13.5px; color:#c9d2dd; line-height:1.5; }
+  .step b { display:block; color:#fff; margin-bottom:6px; font-size:14px; }
+  footer { text-align:center; color:#5f6b7a; font-size:12px; padding:14px 24px 30px; line-height:1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">interactive museum &middot; no install</div>
+  <h1>OS <span>Rewind</span></h1>
+  <div class="sub">Boot every era of the world's most popular phone system, right in your browser.</div>
+  <div class="lang">বাংলা + English &mdash; Settings inside each phone</div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<section class="how">
+  <h2>How a visit works</h2>
+  <div class="steps">
+    <div class="step"><b>1. Pick an era</b>Tap any card, from the 2008 original to the latest release.</div>
+    <div class="step"><b>2. Boot the phone</b>Watch it power on, unlock the screen, swipe through its home.</div>
+    <div class="step"><b>3. Play around</b>Open period apps, change the wallpaper, pull down notifications, find the hidden easter egg.</div>
+  </div>
+</section>
+
+<footer>
+  All artwork drawn from scratch. Version names are historical references only.<br>
+  OS Rewind is a fan-made museum and is not affiliated with or endorsed by Google.
+</footer>
+
+<script>
+const versions = [
+  ["1.0","The original","2008","#8b9bb4","v1.0/"],
+  ["1.5","Cupcake","2009","#e0a3a3",null],
+  ["1.6","Donut","2009","#e0c6a3",null],
+  ["2.0","Eclair","2009","#e0e0a3",null],
+  ["2.2","Froyo","2010","#b7e0a3",null],
+  ["2.3","Gingerbread","2010","#a3e0bb",null],
+  ["3.0","Honeycomb","2011","#a3d2e0",null],
+  ["4.0","Ice Cream Sandwich","2011","#a3b8e0",null],
+  ["4.1","Jelly Bean","2012","#b0a3e0",null],
+  ["4.4","KitKat","2013","#d3a3e0",null],
+  ["5.0","Lollipop","2014","#e0a3c8",null],
+  ["6.0","Marshmallow","2015","#f2f2f2",null],
+  ["7.0","Nougat","2016","#c8a97e",null],
+  ["8.0","Oreo","2017","#4a4a4a",null],
+  ["9","Pie","2018","#e08f8f",null],
+  ["10","Q","2019","#8fd6e0",null],
+  ["11","R","2020","#9db8f0",null],
+  ["12","Snow Cone","2021","#cfe3ff",null],
+  ["13","Tiramisu","2022","#d6b08f",null],
+  ["14","Upside Down Cake","2023","#f0d58f",null],
+  ["15","Vanilla Ice Cream","2024","#fdf3d8",null],
+  ["16","Baklava","2025","#caa06a",null],
+  ["17","Latest","2026","#7ee0a3",null],
+];
+const grid = document.getElementById('grid');
+versions.forEach(([v,n,y,c,href])=>{
+  const el = document.createElement(href ? 'a' : 'div');
+  el.className = 'card' + (href ? '' : ' soon');
+  if (href) el.href = href;
+  el.innerHTML = `<div class="phone" style="background:linear-gradient(160deg, ${c}, #141a24)"><div class="bar"></div></div>
+    <div class="v">${v}</div><div class="n">${n}</div><div class="y">${y}</div>
+    <span class="tag ${href?'play':'wait'}">${href?'Play':'Soon'}</span>`;
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
