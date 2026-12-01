@@ -15,11 +15,12 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .foot{color:#4a5360;font-size:11px;text-align:center;max-width:380px;line-height:1.5}.foot a{color:#6b7a8c}
 
 /* phone body */
-.phone{width:min(390px,96vw);background:linear-gradient(160deg,#2b2e33,#15171a 45%,#222529);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
+.phone{width:min(390px,96vw);background:linear-gradient(160deg,#191b1e,#0a0b0d 45%,#141518);border-radius:20px 20px 26px 26px;padding:20px 14px 16px;
   box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;position:relative}
 .speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin:0 auto 12px}
 .screen{position:relative;width:100%;aspect-ratio:2/3;background:#000;border-radius:4px;overflow:hidden;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036}
 .glare{position:absolute;inset:0;pointer-events:none;z-index:90;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 36%)}
+.devname{text-align:center;color:#7a7d83;font-size:11px;letter-spacing:2px;margin-top:9px;text-transform:uppercase}
 .keys{display:flex;gap:6px;margin-top:14px;padding:0 4px}
 .key{flex:1;height:34px;border:1px solid #0b0c0e;border-radius:17px;cursor:pointer;font-family:inherit;font-size:10.5px;letter-spacing:.8px;color:#cfd3d8;
   background:linear-gradient(#4a4e55,#23262a);box-shadow:0 2px 0 #060708,0 1px 0 rgba(255,255,255,.12) inset}
@@ -231,6 +232,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
     </div>
     <div class="glare"></div>
   </div>
+  <div class="devname">OS Rewind Droid &middot; Android 2.0</div>
   <div class="keys">
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
@@ -240,7 +242,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v20a';
-let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+let S={wall:'live',lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
@@ -435,7 +437,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
   function sub(w){b.innerHTML='';back=()=>openApp('settings');
     if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});const lvc=el('div',S.wall==='live'?'s':'');lvc.style.background='linear-gradient(130deg,#0a1a2a,#2a6a9a)';lvc.innerHTML='<div style="color:#dff;font-size:17px;text-align:center;padding-top:44%">Nexus<br>(live)</div>';lvc.onclick=()=>{S.wall='live';save();wall();sub('wall');};g.appendChild(lvc);b.appendChild(g);}
     if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:'live',lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
     if(w==='acct'){$('at').textContent=bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync';const r0=el('div','row','<div>dulaldastk@gmail.com<small>Google</small></div>');r0.style.cursor='default';b.appendChild(r0);const a2=el('div','row',(bn?'+ অ্যাকাউন্ট যোগ করো':'+ Add account'));a2.onclick=()=>toast(t('na'));b.appendChild(a2);}
     if(w==='batt'){$('at').textContent=bn?'ব্যাটারি ব্যবহার':'Battery use';[[bn?'স্ক্রিন':'Screen',64],[bn?'সেল স্ট্যান্ডবাই':'Cell standby',18],[bn?'ফোন আইডল':'Phone idle',10],['Android System',8]].forEach(([nm2,p])=>{const r=el('div','row','<div style="flex:1">'+nm2+'<div style="height:12px;background:#222;border-radius:6px;margin-top:8px"><div style="height:12px;width:'+p+'%;background:#8cc63f;border-radius:6px"></div></div></div><span style="margin-left:14px">'+p+'%</span>');r.style.cursor='default';b.appendChild(r);});}
     if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
