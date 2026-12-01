@@ -5,283 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>OS Rewind - Android 1.0 (2008)</title>
 <style>
-:root{
-  --wall-a:#3a4a5a; --wall-b:#141a22;
-  --ink:#e8eaed; --dim:#9aa0a6;
-  --green:#7ec242; --green-d:#5a9430;
-  --chrome1:#3c4043; --chrome2:#202124;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;}
-body{
-  font-family:'Droid Sans','Segoe UI',Roboto,'Noto Sans Bengali',Arial,sans-serif;
-  background:#0b0e14;color:var(--ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:100vh;padding:14px;gap:10px;
-  user-select:none;-webkit-user-select:none;
-}
-.crumb{color:#5f6b7a;font-size:12px;text-decoration:none;}
-.crumb:hover{color:#7ee0a3;}
+@font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans.ttf);font-weight:400}
+@font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#18202c,#07090d 70%);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:12px;gap:10px;user-select:none;-webkit-user-select:none}
+.crumb{color:#5f6b7a;font-size:13px;text-decoration:none}.crumb:hover{color:#7ee0a3}
+.foot{color:#4a5360;font-size:11px;text-align:center;max-width:380px;line-height:1.5}.foot a{color:#6b7a8c}
 
-/* ---------- phone ---------- */
-.phone{
-  width:min(380px,96vw);background:#1b1d1f;border-radius:26px;
-  padding:16px 12px 12px;box-shadow:0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 #333;
-  border:1px solid #2c2f33;
-}
-.speaker{width:54px;height:5px;background:#0c0d0e;border-radius:3px;margin:0 auto 10px;border:1px solid #2a2c2e;}
-.screen{
-  position:relative;width:100%;aspect-ratio:320/500;background:#000;
-  border-radius:6px;overflow:hidden;border:2px solid #0a0b0c;
-}
-.keys{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:0 8px;}
-.key{
-  border:none;cursor:pointer;font-family:inherit;
-  background:linear-gradient(#3a3d40,#26282b);color:#cfd3d8;
-  border-radius:8px;border:1px solid #141518;box-shadow:0 2px 0 #0c0d0e;
-  font-size:11px;padding:8px 10px;letter-spacing:.5px;
-}
-.key:active{transform:translateY(2px);box-shadow:none;}
-.key.call{color:#8fd07a;}
-.key.end{color:#e08a8a;}
+/* phone body */
+.phone{width:min(390px,96vw);background:linear-gradient(160deg,#2b2e33,#15171a 45%,#222529);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
+  box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;position:relative}
+.speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin:0 auto 12px}
+.screen{position:relative;width:100%;aspect-ratio:2/3;background:#000;border-radius:4px;overflow:hidden;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:90;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 36%)}
+.keys{display:flex;gap:6px;margin-top:14px;padding:0 4px}
+.key{flex:1;height:34px;border:1px solid #0b0c0e;border-radius:17px;cursor:pointer;font-family:inherit;font-size:10.5px;letter-spacing:.8px;color:#cfd3d8;
+  background:linear-gradient(#4a4e55,#23262a);box-shadow:0 2px 0 #060708,0 1px 0 rgba(255,255,255,.12) inset}
+.key:active{transform:translateY(2px);box-shadow:none}
+.key.call{background:linear-gradient(#5aa63a,#2d6a17);color:#eaffdc}.key.end{background:linear-gradient(#b04a4a,#6d1d1d);color:#ffe3e3}
 
-/* ---------- screens ---------- */
-.layer{position:absolute;inset:0;display:none;flex-direction:column;}
-.layer.on{display:flex;}
-
-/* boot */
-#boot{background:#000;align-items:center;justify-content:center;}
-#boot .logo{font-size:30px;letter-spacing:6px;color:#fff;font-weight:300;font-family:'Courier New',monospace;}
-#boot .cur{display:inline-block;width:14px;height:26px;background:#fff;vertical-align:-3px;animation:blink 0.8s steps(1) infinite;}
-@keyframes blink{50%{opacity:0;}}
-
-/* lock */
-#lock{color:#fff;text-align:center;padding-top:14%;background:#10151b center/cover;}
-#lock .time{font-size:52px;font-weight:300;text-shadow:0 2px 6px rgba(0,0,0,.6);}
-#lock .date{font-size:14px;color:#cdd5dd;margin-top:4px;}
-#lock .carrier{position:absolute;top:8px;left:0;right:0;font-size:12px;color:#9fb0c0;}
-#lock .hint{position:absolute;bottom:18%;left:0;right:0;font-size:13px;color:#cfd8e0;}
-#lock .menukey{display:inline-block;margin-top:8px;border:1px solid #6b7c8c;border-radius:6px;padding:4px 14px;font-size:12px;background:rgba(255,255,255,.08);cursor:pointer;}
-#lock .emergency{position:absolute;bottom:6%;left:0;right:0;font-size:12px;color:#8fa0b0;}
+/* 480x720 canvas */
+#cv{position:absolute;left:0;top:0;width:480px;height:720px;transform-origin:0 0;overflow:hidden;background:#000;font-size:24px;color:#fff}
+.layer{position:absolute;inset:0;display:none}
+.layer.on{display:block;animation:fi .25s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
 
 /* status bar */
-.statusbar{
-  height:22px;flex:0 0 22px;background:#1d2126;color:#dfe3e6;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 6px;font-size:11px;cursor:pointer;z-index:5;
-}
-.statusbar .r{display:flex;align-items:center;gap:5px;}
-.sic{display:inline-block;width:13px;height:10px;position:relative;}
-.sic svg{display:block;}
-
+#sb{position:absolute;left:0;right:0;top:0;height:38px;z-index:50;background:linear-gradient(#fafafa,#d4d4d4 60%,#b8b8b8);border-bottom:1px solid #6d6d6d;display:flex;align-items:center;justify-content:space-between;color:#000;cursor:pointer}
+#sb .l,#sb .r{display:flex;align-items:center;height:38px}
+#sb img{width:38px;height:38px}
+#sb .t{font-weight:700;font-size:24px;margin:0 8px 0 4px;letter-spacing:-.3px}
+/* boot */
+#boot{background:#000}
+#boot .word{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:64px;font-weight:700;letter-spacing:6px;
+  background:linear-gradient(100deg,#222 0%,#222 35%,#fff 50%,#222 65%,#222 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-100% 0}}
+/* lock */
+#lock .dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45))}
+#lock .time{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:92px;font-weight:700;text-shadow:0 2px 6px #000}
+#lock .date{position:absolute;top:185px;left:0;right:0;text-align:center;font-size:28px;text-shadow:0 1px 4px #000}
+#lock .car{position:absolute;top:240px;left:0;right:0;text-align:center;font-size:22px;color:#ddd}
+#lock .slider{position:absolute;left:24px;right:24px;bottom:70px;height:110px;border-radius:16px;background:linear-gradient(rgba(60,60,60,.85),rgba(15,15,15,.9));border:2px solid #666;overflow:hidden}
+#lock .slider .txt{position:absolute;left:130px;right:0;top:0;bottom:0;display:flex;align-items:center;font-size:26px;color:#ddd}
+#lock .knob{position:absolute;left:10px;top:10px;width:90px;height:86px;border-radius:12px;background:linear-gradient(#8bd24a,#3f7a18);border:2px solid #1f4a0a;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+#lock .knob img{width:54px;height:54px}
+#lock .emg{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:22px;color:#bbb}
 /* home */
-#home{color:#fff;}
-.wallpaper{position:absolute;inset:0;background:linear-gradient(160deg,var(--wall-a),var(--wall-b));transition:background .3s;}
-.home-inner{position:relative;flex:1;display:flex;flex-direction:column;}
-.gsearch{
-  margin:10px;background:rgba(236,238,240,.92);border-radius:4px;
-  display:flex;align-items:center;padding:6px 8px;gap:6px;
-  box-shadow:0 1px 3px rgba(0,0,0,.4);cursor:text;
-}
-.gsearch input{border:none;outline:none;background:transparent;flex:1;font-size:14px;color:#333;font-family:inherit;}
-.gsearch .mag{color:#777;font-size:14px;}
-.home-hint{position:absolute;bottom:34px;width:100%;text-align:center;font-size:11px;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.5);}
-
-/* drawer */
-.drawer{
-  position:absolute;left:0;right:0;bottom:0;height:86%;
-  background:#2a2d31;border-radius:10px 10px 0 0;
-  transform:translateY(calc(100% - 30px));transition:transform .28s ease;
-  box-shadow:0 -4px 16px rgba(0,0,0,.5);z-index:6;
-}
-.drawer.open{transform:translateY(0);}
-.drawer-handle{
-  height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  background:#3a3d42;border-radius:10px 10px 0 0;
-}
-.drawer-handle .grip{width:34px;height:10px;border-radius:5px;background:#22252a;border:1px solid #14161a;display:flex;gap:3px;align-items:center;justify-content:center;}
-.drawer-handle .grip i{width:3px;height:3px;background:#6a7078;border-radius:1px;}
-.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 2px;padding:12px 8px;overflow-y:auto;}
-.appicon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;cursor:pointer;border-radius:8px;}
-.appicon:active{background:rgba(255,255,255,.08);}
-.appicon .ic{
-  width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(#4a4e55,#33363c);border:1px solid #22242a;box-shadow:0 2px 4px rgba(0,0,0,.4);
-}
-.appicon svg{width:26px;height:26px;}
-.appicon .lbl{font-size:10.5px;color:#dfe3e6;text-align:center;line-height:1.15;}
-
-/* notification shade */
-.shade{
-  position:absolute;left:0;right:0;top:0;max-height:70%;
-  background:#1d2126;transform:translateY(-102%);transition:transform .25s ease;
-  z-index:8;display:flex;flex-direction:column;border-radius:0 0 8px 8px;box-shadow:0 4px 14px rgba(0,0,0,.5);
-}
-.shade.open{transform:translateY(0);}
-.shade .carrier{font-size:12px;color:#9aa4b0;padding:8px 10px;border-bottom:1px solid #2c3138;}
-.shade .ntitle{font-size:12px;letter-spacing:1px;color:#7c858f;padding:8px 10px 2px;text-transform:uppercase;}
-.notif{display:flex;gap:8px;padding:8px 10px;font-size:12.5px;color:#dfe3e6;align-items:flex-start;}
-.notif .dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex:0 0 8px;}
-.notif small{display:block;color:#8a939e;margin-top:2px;}
-.shade .clear{margin:6px 10px 8px;align-self:flex-end;background:#33383f;border:1px solid #262b31;color:#cfd5db;border-radius:4px;font-size:11px;padding:4px 12px;cursor:pointer;}
-.shade .nogrip{height:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.shade .nogrip i{width:36px;height:4px;border-radius:2px;background:#3c4249;}
-
-/* generic app window */
-.appwin{background:#e8e9ea;color:#1c1e20;display:none;}
-.appwin.on{display:flex;}
-.apptitle{
-  flex:0 0 40px;background:linear-gradient(#565b63,#3a3f46);color:#fff;
-  display:flex;align-items:center;padding:0 12px;font-size:15px;gap:8px;
-  text-shadow:0 1px 1px rgba(0,0,0,.5);
-}
-.appbody{flex:1;overflow-y:auto;position:relative;display:flex;flex-direction:column;}
-.btn{
-  background:linear-gradient(#fdfdfd,#dfe1e3);border:1px solid #b9bcbf;border-radius:4px;
-  color:#1c1e20;font-size:14px;padding:8px 12px;cursor:pointer;font-family:inherit;
-  box-shadow:0 1px 0 #fff inset;
-}
-.btn:active{background:linear-gradient(#d5d8da,#c6c9cc);}
-.btn.green{background:linear-gradient(#9ad363,#6fae3c);border-color:#5a9430;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3);}
-.btn.red{background:linear-gradient(#e08a8a,#c65b5b);border-color:#a84545;color:#fff;}
-.field{border:1px solid #b9bcbf;border-radius:4px;padding:8px 10px;font-size:14px;font-family:inherit;outline:none;background:#fff;color:#1c1e20;}
-.listrow{padding:10px 12px;border-bottom:1px solid #d2d4d6;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
-.listrow:active{background:#dce4ee;}
-.listrow small{color:#6a6e73;display:block;font-size:11.5px;margin-top:2px;}
-
+#home .hint{position:absolute;bottom:56px;width:100%;text-align:center;font-size:20px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
+.sc{position:absolute;width:120px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000;font-size:20px}
+.sc img{width:72px;height:72px;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
+#tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
+#tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
+#drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:rgba(0,0,0,.97);z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
+#drawer.open{transform:translateY(0)}
+#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0}
+.ai{text-align:center;cursor:pointer;font-size:20px;text-shadow:0 1px 2px #000}.ai img{width:84px;height:84px;display:block;margin:0 auto 2px;transition:transform .12s}.ai:active img{transform:scale(.88)}
+#dtab{position:absolute;left:50%;top:0;margin-left:-48px;width:96px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
+/* shade */
+#shade{position:absolute;left:0;right:0;top:38px;background:#111;border-bottom:3px solid #888;z-index:60;transform:translateY(-130%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:480px;overflow:auto}
+#shade.open{transform:translateY(0)}
+#shade .h{background:linear-gradient(#777,#444);padding:10px 14px;font-size:22px;font-weight:700}
+.n{display:flex;gap:14px;align-items:center;padding:14px;background:linear-gradient(#e8e8e8,#bdbdbd);color:#000;border-bottom:1px solid #777}.n img{width:48px;height:48px}.n b{display:block;font-size:24px}.n small{font-size:20px;color:#333}
+#shade .clr{display:block;margin:10px;padding:10px 20px;font-size:22px;font-family:inherit;border-radius:6px;border:1px solid #666;background:linear-gradient(#777,#444);color:#fff;cursor:pointer}
+/* apps */
+#app{background:#000}
+#app .tb{position:absolute;left:0;right:0;top:38px;height:46px;background:linear-gradient(#cfcfcf,#8a8a8a);border-bottom:2px solid #444;font-weight:700;font-size:26px;display:flex;align-items:center;padding:0 10px;text-shadow:0 1px 0 #ddd;color:#000}
+#app .bd{position:absolute;left:0;right:0;top:84px;bottom:0;overflow-y:auto;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:18px;padding:0 18px;min-height:78px;border-bottom:1px solid #333;font-size:28px;cursor:pointer}.row:active{background:#334}
+.row img{width:44px;height:44px;flex:0 0 44px}.row small{display:block;font-size:20px;color:#999}
+.sect{background:#333;padding:6px 14px;font-size:20px;color:#bbb}
+.btn{background:linear-gradient(#777,#3a3a3a);border:1px solid #111;border-radius:8px;color:#fff;font-family:inherit;font-size:26px;padding:12px 24px;cursor:pointer}.btn.g{background:linear-gradient(#7cc43c,#3d7a14)}.btn.r{background:linear-gradient(#d66,#933)}.btn:active{filter:brightness(.8)}
+.fld{background:#fff;color:#000;border:2px solid #888;border-radius:6px;font-family:inherit;font-size:26px;padding:10px 12px;outline:none}
 /* dialer */
-.dial-display{background:#fff;border-bottom:1px solid #c9cccf;padding:14px;font-size:26px;min-height:62px;text-align:right;letter-spacing:1px;word-break:break-all;}
-.dial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#c9cccf;flex:1;}
-.dial-grid button{border:none;background:#f4f5f6;font-size:22px;cursor:pointer;font-family:inherit;color:#1c1e20;}
-.dial-grid button small{display:block;font-size:9px;color:#8a8e93;letter-spacing:2px;}
-.dial-grid button:active{background:#dce4ee;}
-.dial-actions{display:flex;gap:8px;padding:8px;}
-.dial-actions .btn{flex:1;}
-
-/* calculator */
-.calc-display{background:#fff;border-bottom:1px solid #c9cccf;padding:16px 14px;font-size:30px;min-height:66px;text-align:right;word-break:break-all;}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#c9cccf;flex:1;}
-.calc-grid button{border:none;background:#f4f5f6;font-size:20px;cursor:pointer;font-family:inherit;}
-.calc-grid button:active{background:#dce4ee;}
-.calc-grid .op{background:#e9edf3;color:#2c5f8a;font-weight:700;}
-.calc-grid .eq{background:#9ad363;color:#fff;font-weight:700;}
-
-/* clock */
-.clock-big{font-size:46px;text-align:center;margin-top:36px;font-weight:300;color:#1c1e20;}
-.clock-date{text-align:center;color:#6a6e73;font-size:14px;margin-top:4px;}
-.clock-alarm{margin:26px 16px 0;display:flex;gap:8px;align-items:center;justify-content:center;}
-.clock-alarm input{width:110px;}
-
+.dd{height:96px;background:#111;border-bottom:2px solid #333;font-size:44px;text-align:right;padding:22px 20px;word-break:break-all}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);flex:1}.dg button{border:1px solid #222;background:linear-gradient(#444,#161616);color:#fff;font-family:inherit;font-size:44px;cursor:pointer}.dg button small{display:block;font-size:14px;color:#aaa;letter-spacing:3px}.dg button:active{background:#357}
+.da{display:flex;gap:10px;padding:10px;background:#111}.da .btn{flex:1}
 /* messaging */
-.msg-thread{display:flex;flex-direction:column;gap:6px;padding:10px;flex:1;overflow-y:auto;}
-.bubble{max-width:78%;padding:7px 10px;border-radius:10px;font-size:13.5px;line-height:1.35;}
-.bubble.them{background:#fff;border:1px solid #cfd3d7;align-self:flex-start;border-bottom-left-radius:2px;}
-.bubble.me{background:#cfe6b8;border:1px solid #a8c987;align-self:flex-end;border-bottom-right-radius:2px;}
-.msg-input{display:flex;gap:6px;padding:8px;border-top:1px solid #cfd3d7;background:#f0f1f2;}
-.msg-input input{flex:1;}
-
+.th{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bb{max-width:75%;padding:12px 16px;border-radius:14px;font-size:24px}.bb.t{background:#fff;color:#000;align-self:flex-start}.bb.m{background:#8cc63f;color:#000;align-self:flex-end}
+.mi{display:flex;gap:8px;padding:10px;background:#222}.mi .fld{flex:1}
 /* browser */
-.browser-bar{display:flex;gap:6px;padding:8px;background:#dfe2e5;border-bottom:1px solid #c4c8cc;}
-.browser-bar input{flex:1;}
-.browser-page{flex:1;padding:18px 14px;background:#fff;overflow-y:auto;}
-.browser-page h3{font-size:18px;margin-bottom:8px;}
-.browser-page p{font-size:13.5px;color:#4a4e52;line-height:1.5;margin-bottom:8px;}
-.browser-page .fakesearch{font-size:26px;font-weight:700;color:#3a6ea5;text-align:center;margin:26px 0 14px;letter-spacing:-1px;}
-
+.bar{display:flex;gap:8px;padding:8px;background:#ccc}.bar .fld{flex:1;font-size:22px}
+.pg{flex:1;background:#fff;color:#222;padding:30px 20px;overflow:auto}.pg .gg{font-size:64px;text-align:center;margin:30px 0;font-weight:700;letter-spacing:-2px}.pg .gg b:nth-child(1){color:#3366cc}.pg .gg b:nth-child(2){color:#dc3912}.pg .gg b:nth-child(3){color:#ff9900}.pg .gg b:nth-child(4){color:#3366cc}.pg .gg b:nth-child(5){color:#109618}.pg .gg b:nth-child(6){color:#dc3912}
+.pg p{font-size:22px;line-height:1.5;margin-bottom:12px;color:#444}
+/* calc */
+.cd{height:110px;background:#111;font-size:56px;text-align:right;padding:28px 20px;border-bottom:2px solid #333;word-break:break-all}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);flex:1}.cg button{border:1px solid #222;background:linear-gradient(#555,#222);color:#fff;font-family:inherit;font-size:38px;cursor:pointer}.cg .o{background:linear-gradient(#e89a2a,#a8620c)}.cg .e{background:linear-gradient(#7cc43c,#3d7a14)}.cg button:active{filter:brightness(1.4)}
 /* camera */
-.cam-view{flex:1;position:relative;overflow:hidden;background:linear-gradient(180deg,#7fb2d9 0%,#b8d7ec 55%,#8aa86a 56%,#5d7a44 100%);}
-.cam-sun{position:absolute;top:12%;right:16%;width:44px;height:44px;border-radius:50%;background:radial-gradient(#fff7d6,#ffd94d);box-shadow:0 0 24px #ffe97a;}
-.cam-hill{position:absolute;bottom:28%;left:-10%;width:70%;height:34%;background:#6d8f52;border-radius:50% 50% 0 0;}
-.cam-hill2{position:absolute;bottom:24%;right:-14%;width:80%;height:40%;background:#7d9d60;border-radius:50% 50% 0 0;}
-.cam-shutter{display:flex;justify-content:center;padding:10px;background:#111;}
-.cam-shutter button{width:52px;height:52px;border-radius:50%;border:4px solid #888;background:#ddd;cursor:pointer;}
-.cam-shutter button:active{background:#fff;}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;}
-
+.cam{flex:1;position:relative;background:#000 center/cover}.sh{background:#111;display:flex;justify-content:center;padding:14px}.sh button{width:86px;height:86px;border-radius:50%;border:6px solid #aaa;background:radial-gradient(#fff,#bbb);cursor:pointer}.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 /* gallery */
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px;}
-.gal-item{aspect-ratio:1;border-radius:4px;border:1px solid #c4c8cc;cursor:pointer;position:relative;overflow:hidden;}
-.gal-empty{text-align:center;color:#6a6e73;font-size:13px;padding:30px 10px;}
-
-/* settings */
-.sect{font-size:11px;letter-spacing:1px;color:#6a6e73;text-transform:uppercase;padding:12px 12px 4px;}
-.wallopts{display:flex;gap:8px;padding:8px 12px;flex-wrap:wrap;}
-.wallopt{width:52px;height:78px;border-radius:6px;border:2px solid transparent;cursor:pointer;}
-.wallopt.sel{border-color:#6fae3c;}
-.langrow{display:flex;gap:8px;padding:8px 12px;}
-.about-tap{padding:10px 12px;border-bottom:1px solid #d2d4d6;font-size:14px;cursor:pointer;}
-.about-tap small{color:#6a6e73;display:block;font-size:11.5px;margin-top:2px;}
-
-/* easter egg */
-#egg{background:radial-gradient(ellipse at 50% 120%,#1d3a24,#05080a);align-items:center;justify-content:center;z-index:20;cursor:pointer;}
-#egg .stars{position:absolute;inset:0;}
-#egg .stars i{position:absolute;width:2px;height:2px;background:#cfe6ff;border-radius:50%;opacity:.8;}
-#egg .rocket{position:relative;width:60px;height:130px;animation:hover 2.2s ease-in-out infinite;}
-@keyframes hover{50%{transform:translateY(-10px);}}
-#egg .r-body{width:34px;height:80px;background:linear-gradient(90deg,#cfd3d8,#f4f6f8,#cfd3d8);margin:0 auto;border-radius:17px 17px 6px 6px;position:relative;}
-#egg .r-nose{width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:24px solid #7ec242;margin:0 auto;}
-#egg .r-win{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#3a6ea5;border:2px solid #9aa0a6;}
-#egg .r-fin{position:absolute;bottom:0;width:14px;height:26px;background:#7ec242;}
-#egg .r-fin.l{left:4px;border-radius:10px 0 0 4px;}
-#egg .r-fin.r{right:4px;border-radius:0 10px 4px 0;}
-#egg .r-fire{width:14px;height:26px;background:linear-gradient(#ffd94d,#ff7a1a,transparent);margin:0 auto;border-radius:0 0 8px 8px;animation:flame .18s infinite alternate;}
-@keyframes flame{to{height:34px;}}
-#egg .txt{position:absolute;bottom:14%;width:100%;text-align:center;color:#bfe6a8;font-size:13px;line-height:1.6;}
-
-/* toast */
-.toast{
-  position:absolute;bottom:46px;left:50%;transform:translateX(-50%);
-  background:rgba(20,22,24,.92);color:#dfe3e6;font-size:12px;padding:7px 14px;border-radius:14px;
-  opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;white-space:nowrap;
-}
-.toast.show{opacity:1;}
-
-/* ===== polish layer ===== */
-body{background:radial-gradient(ellipse at 50% 0%,#18202c,#07090d 70%);}
-.phone{
-  background:linear-gradient(160deg,#2b2e33 0%,#15171a 45%,#222529 100%);
-  border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
-  box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;
-  position:relative;
-}
-.phone::before{content:"";position:absolute;inset:3px;border-radius:31px 31px 43px 43px;border:1px solid rgba(255,255,255,.06);pointer-events:none;}
-.speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin-bottom:12px;}
-.screen{border-radius:4px;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036,0 0 30px rgba(0,0,0,.8) inset;}
-.screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:40;background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 38%);}
-.keys{margin-top:14px;padding:0 4px;gap:6px;}
-.key{flex:1;height:34px;padding:0 4px;font-size:10.5px;letter-spacing:.8px;border-radius:17px;
-  background:linear-gradient(#4a4e55,#23262a);border:1px solid #0b0c0e;box-shadow:0 2px 0 #060708,0 1px 0 rgba(255,255,255,.12) inset;}
-.key.call{background:linear-gradient(#5aa63a,#2d6a17);color:#eaffdc;}
-.key.end{background:linear-gradient(#b04a4a,#6d1d1d);color:#ffe3e3;}
-.crumb{font-size:13px;letter-spacing:.3px;}
-body{font-family:'Droid Sans','Open Sans','Noto Sans','Noto Sans Bengali',Roboto,'Segoe UI',Arial,sans-serif;}
-
-.statusbar{background:linear-gradient(#000,#16181b);height:20px;flex-basis:20px;border-bottom:1px solid #000;font-size:11px;font-weight:600;}
-.layer.on{animation:fadein .28s ease both;}
-@keyframes fadein{from{opacity:0;}to{opacity:1;}}
-.appwin.on{animation:appopen .26s cubic-bezier(.2,.8,.2,1) both;}
-@keyframes appopen{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
-#boot .logo{animation:glow 1.6s ease-in-out infinite alternate;}
-@keyframes glow{from{text-shadow:0 0 4px #7ec242;}to{text-shadow:0 0 22px #9be25a,0 0 4px #fff;}}
-#boot::after{content:"";position:absolute;bottom:22%;left:50%;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:linear-gradient(90deg,transparent,#7ec242,transparent);background-size:200% 100%;animation:sweep 1.2s linear infinite;}
-@keyframes sweep{from{background-position:200% 0;}to{background-position:-200% 0;}}
-.wallpaper{background-size:cover;background-position:center;}
-.gsearch{border-radius:22px;background:linear-gradient(#fdfdfd,#e1e4e8);box-shadow:0 2px 6px rgba(0,0,0,.45),0 1px 0 #fff inset;padding:7px 12px;}
-.drawer{background:linear-gradient(#34383e,#1d2024);border-top:1px solid #4a4f57;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
-.drawer-handle{background:linear-gradient(#4a4e55,#2d3035);}
-.appicon .ic{width:52px;height:52px;background:none;border:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55));transition:transform .12s;}
-.appicon:active .ic{transform:scale(.9);}
-.appicon svg{width:52px;height:52px;}
-.appicon .lbl{font-size:11px;text-shadow:0 1px 2px #000;}
-.shade{background:linear-gradient(#26292e,#17191c);transition:transform .32s cubic-bezier(.2,.8,.2,1);}
-.apptitle{background:linear-gradient(#6a707a,#3a3f46);border-bottom:1px solid #1b1d20;font-weight:600;height:42px;flex-basis:42px;}
-.btn{border-radius:6px;}
-.listrow,.about-tap{transition:background .15s;}
-.wallopt{width:56px;height:84px;background-size:cover!important;box-shadow:0 2px 6px rgba(0,0,0,.35);}
-.bubble{box-shadow:0 1px 2px rgba(0,0,0,.15);}
-.toast{border:1px solid #333;}
-#lock .time{font-weight:200;letter-spacing:-2px;}
-.lock-slide{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}.gal div{aspect-ratio:1;background:#222 center/cover;border:1px solid #444;cursor:pointer}
+.vw{position:absolute;inset:0;background:#000 center/contain no-repeat;z-index:5}
+/* alarm */
+.al{padding:40px 20px;text-align:center}.al .big{font-size:96px;font-weight:700}.al .fld{width:220px;margin:20px 8px;text-align:center}
+/* contacts */
+.ct{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid #333;font-size:28px;cursor:pointer}.ct .av{width:60px;height:60px;border-radius:8px;background:linear-gradient(#bbb,#666);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700}.ct small{display:block;color:#999;font-size:20px}
+/* wallpaper picker */
+.wp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}.wp div{aspect-ratio:2/3;background:center/cover;border:4px solid transparent;cursor:pointer;border-radius:4px}.wp div.s{border-color:#8cc63f}
+/* egg */
+#egg{background:radial-gradient(ellipse at 50% 100%,#134d22,#020604);z-index:80;cursor:pointer}
+#egg img{position:absolute;left:50%;top:210px;width:180px;height:180px;margin-left:-90px;animation:spin 3s ease-in-out infinite;image-rendering:auto}
+@keyframes spin{50%{transform:rotate(15deg) scale(1.1)}}
+#egg p{position:absolute;bottom:90px;left:0;right:0;text-align:center;color:#bfe6a8;font-size:24px;line-height:1.6}
+#toast{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.94);border:1px solid #666;padding:10px 22px;border-radius:30px;font-size:22px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:95;white-space:nowrap}#toast.s{opacity:1}
 </style>
 </head>
 <body>
@@ -289,427 +119,177 @@ body{font-family:'Droid Sans','Open Sans','Noto Sans','Noto Sans Bengali',Roboto
 <div class="phone">
   <div class="speaker"></div>
   <div class="screen" id="screen">
-
-    <!-- boot -->
-    <div class="layer on" id="boot">
-      <div class="logo">OS&nbsp;REWIND<span class="cur"></span></div>
-    </div>
-
-    <!-- lock -->
-    <div class="layer" id="lock">
-      <div class="carrier" data-i18n="carrier">OS Rewind Wireless</div>
-      <div class="time" id="lockTime">9:41</div>
-      <div class="date" id="lockDate">Tuesday, September 23, 2008</div>
-      <div class="hint">
-        <span data-i18n="unlockhint">Press</span>
-        <span class="menukey" id="lockMenu">MENU</span>
-        <span data-i18n="unlockhint2">to unlock</span>
+    <div id="cv">
+      <div class="layer on" id="boot"><div class="word">android</div></div>
+      <div class="layer" id="lock">
+        <div class="bg" id="lockbg"></div><div class="dim"></div>
+        <div class="time" id="lt">9:41</div><div class="date" id="ld"></div><div class="car" data-i="car">OS Rewind Wireless</div>
+        <div class="slider" id="sl"><div class="knob" id="kn"><img src="assets/fw/ic_lock_idle_lock.png" alt=""></div><div class="txt" data-i="slide">Slide to unlock</div></div>
+        <div class="emg" data-i="emg">Emergency call</div>
       </div>
-      <div class="emergency" data-i18n="emergency">Emergency dialer</div>
-    </div>
-
-    <!-- home -->
-    <div class="layer" id="home">
-      <div class="wallpaper" id="wallpaper"></div>
-      <div class="home-inner">
-        <div class="statusbar" id="statusbar">
-          <span id="sbNotifs"></span>
-          <span class="r">
-            <span class="sic"><svg viewBox="0 0 13 10"><rect x="0" y="6" width="2.6" height="4" fill="#9ad363"/><rect x="3.4" y="4" width="2.6" height="6" fill="#9ad363"/><rect x="6.8" y="2" width="2.6" height="8" fill="#9ad363"/><rect x="10.2" y="0" width="2.6" height="10" fill="#9ad363"/></svg></span>
-            <span class="sic"><svg viewBox="0 0 14 10"><rect x="1" y="2" width="10" height="7" rx="1.5" fill="none" stroke="#9ad363" stroke-width="1.2"/><rect x="2.4" y="3.4" width="6" height="4.2" fill="#9ad363"/><rect x="11.6" y="4" width="1.8" height="3" fill="#9ad363"/></svg></span>
-            <span id="sbTime">9:41</span>
-          </span>
-        </div>
-        <div class="gsearch" id="gsearch">
-          <span class="mag">&#9906;</span>
-          <input id="gsearchInput" data-i18n-ph="searchph" placeholder="Search the web (2008)" readonly>
-        </div>
-        <div class="home-hint" data-i18n="drawerhint">Tap the tab below for all applications</div>
+      <div class="layer" id="home">
+        <div class="bg" id="hbg"></div>
+        <div id="shortcuts"></div>
+        <div class="hint" data-i="hint">Tap the tab below for all applications</div>
+        <div id="tab"><i></i><i></i><i></i></div>
+        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
       </div>
-      <div class="drawer" id="drawer">
-        <div class="drawer-handle" id="drawerHandle"><span class="grip"><i></i><i></i><i></i></span></div>
-        <div class="app-grid" id="appGrid"></div>
-      </div>
+      <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
+      <div class="layer" id="egg"><img src="assets/fw/sym_def_app_icon.png" alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
+      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
+      <div id="shade"><div class="h" data-i="notifs">Notifications</div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
+      <div id="toast"></div>
     </div>
-
-    <!-- app window -->
-    <div class="layer appwin" id="appwin">
-      <div class="apptitle" id="appTitle">App</div>
-      <div class="appbody" id="appBody"></div>
-    </div>
-
-    <!-- notification shade -->
-    <div class="shade" id="shade">
-      <div class="carrier" data-i18n="carrier">OS Rewind Wireless</div>
-      <div class="ntitle" data-i18n="notifs">Notifications</div>
-      <div id="notifList"></div>
-      <button class="clear" id="clearNotifs" data-i18n="clear">Clear</button>
-      <div class="nogrip" id="shadeGrip"><i></i></div>
-    </div>
-
-    <!-- easter egg -->
-    <div class="layer" id="egg">
-      <div class="stars" id="eggStars"></div>
-      <div class="rocket">
-        <div class="r-nose"></div>
-        <div class="r-body"><div class="r-win"></div><div class="r-fin l"></div><div class="r-fin r"></div></div>
-        <div class="r-fire"></div>
-      </div>
-      <div class="txt" data-i18n="eggtxt">You found the launch pad.<br>Built from scratch &mdash; 2008 meets 2026.<br>Tap anywhere to go back.</div>
-    </div>
-
-    <div class="toast" id="toast"></div>
+    <div class="glare"></div>
   </div>
   <div class="keys">
-    <button class="key call" id="kCall">&#9990;</button>
-    <button class="key" id="kHome" data-i18n="home">HOME</button>
-    <button class="key" id="kMenu">MENU</button>
-    <button class="key" id="kBack" data-i18n="back">BACK</button>
-    <button class="key end" id="kEnd" data-i18n="power">POWER</button>
+    <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
 </div>
+<div class="foot">Icons, wallpapers and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script>
-/* ================= state ================= */
-const LS='osrw_v10';
+const $=id=>document.getElementById(id);
+const LS='osrw_v10b';
 let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false};
-try{const raw=localStorage.getItem(LS); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
+const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
+const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
 
-const T={
-en:{carrier:'OS Rewind Wireless',unlockhint:'Press',unlockhint2:'to unlock',emergency:'Emergency dialer',
-  searchph:'Google search',drawerhint:'Tap the tab below for all applications',
-  notifs:'Notifications',clear:'Clear',home:'HOME',back:'BACK',power:'POWER',
-  welcome:'Welcome to 2008!',welcomesub:'Your phone just booted Android 1.0.',
-  nonotifs:'No notifications',eggtxt:'You found the launch pad.<br>Built from scratch &mdash; 2008 meets 2026.<br>Tap anywhere to go back.',
-  saved:'Saved',resetdone:'Phone reset. Rebooting...',callend:'Call ended',calling:'Calling',mobile:'Mobile',
-  alarmset:'Alarm set for',alarmring:'Alarm ringing!',ok:'OK',
-  browserNote:'The museum has no internet. In 2008 this page would crawl in over 3G at about a minute per photo.',
-  momHi:'Hi! Trying out this new phone thing',momOk:'ok',momReply:'Nice! Call me later :)',
-  versiontap:'You are {n} taps away from the launch pad',wallpaper:'Wallpaper',language:'Language'},
-bn:{carrier:'ওএস রিওইন্ড ওয়্যারলেস',unlockhint:'আনলক করতে',unlockhint2:'চাপুন',emergency:'জরুরি ডায়ালার',
-  searchph:'গুগলে খোঁজো',drawerhint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',
-  notifs:'নোটিফিকেশন',clear:'মুছে ফেলো',home:'হোম',back:'ব্যাক',power:'পাওয়ার',
-  welcome:'২০০৮ এ স্বাগতম!',welcomesub:'তোমার ফোন এইমাত্র Android 1.0 বুট করলো।',
-  nonotifs:'কোনো নোটিফিকেশন নেই',eggtxt:'লঞ্চ প্যাটা খুঁজে পেয়েছ!<br>একদম শূন্য থেকে বানানো &mdash; ২০০৮ এর সঙ্গে ২০২৬।<br>ফিরে যেতে যেকোনো জায়গায় চাপ দাও।',
-  saved:'সেভ হয়েছে',resetdone:'ফোন রিসেট হলো। আবার চালু হচ্ছে...',callend:'কল শেষ',calling:'কল হচ্ছে',mobile:'মোবাইল',
-  alarmset:'অ্যালার্ম দেওয়া হলো',alarmring:'অ্যালার্ম বাজছে!',ok:'ঠিক আছে',
-  browserNote:'মিউজিয়ামে ইন্টারনেট নেই। ২০০৮ সালে এই পেজ ৩জি নেটে আসতে প্রায় এক মিনিট লাগত।',
-  momHi:'হাই! নতুন ফোনের জিনিসটা ট্রাই করছি',momOk:'আচ্ছা',momReply:'সুন্দর! পরে ফোন করিস :)',
-  versiontap:'লঞ্চ প্যাড থেকে আর {n} ট্যাপ দূরে',wallpaper:'ওয়ালপেপার',language:'ভাষা'}
-};
-const t=k=>T[S.lang][k]||T.en[k]||k;
-function applyI18n(){
-  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
-  if(S.lang==='bn'){document.querySelector('#egg [data-i18n="eggtxt"]').innerHTML=t('eggtxt');}
-  else{document.querySelector('#egg [data-i18n="eggtxt"]').innerHTML=T.en.eggtxt;}
-}
+/* scale canvas */
+function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+addEventListener('resize',fit);
 
-/* ================= navigation ================= */
-const layers={boot:gel('boot'),lock:gel('lock'),home:gel('home'),app:gel('appwin'),egg:gel('egg')};
-let cur='boot', prevApp=null;
-function gel(id){return document.getElementById(id);}
-function show(name){
-  Object.entries(layers).forEach(([k,el])=>el.classList.toggle('on',k===name));
-  cur=name;
-  if(name!=='home'){gel('drawer').classList.remove('open');}
-  if(name!=='app'){prevApp=null;}
-}
-function toast(msg,ms=1800){const el=gel('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),ms);}
+/* i18n */
+const T={en:{car:'OS Rewind Wireless',slide:'Slide to unlock',emg:'Emergency call',hint:'Tap the tab below for all applications',notifs:'Notifications',clear:'Clear notifications',
+ egg:'You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.',welcome:'Welcome to 2008',welcomesub:'Android 1.0 is running.',none:'No notifications',na:'Not available in this museum',
+ ringing:'Alarm',saved:'Picture saved',calling:'Calling...',end:'End',call:'Call',send:'Send',go:'Go',setalarm:'Set alarm',reset:'Phone reset. Restarting...',
+ reply:'Nice! Call me later :)',hi:'Hi! Trying out this new phone thing',net:'The museum has no internet. In 2008 this page would crawl in over 3G.',
+ tapsleft:'{n} more taps to the launch pad'},
+ bn:{car:'ওএস রিওইন্ড ওয়্যারলেস',slide:'আনলক করতে স্লাইড করো',emg:'জরুরি কল',hint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',notifs:'নোটিফিকেশন',clear:'নোটিফিকেশন মুছো',
+ egg:'লঞ্চ প্যাড খুঁজে পেয়েছ!<br>একদম শূন্য থেকে বানানো।<br>ফিরতে যেকোনো জায়গায় চাপ দাও।',welcome:'২০০৮ এ স্বাগতম',welcomesub:'Android 1.0 চলছে।',none:'কোনো নোটিফিকেশন নেই',na:'এই মিউজিয়ামে নেই',
+ ringing:'অ্যালার্ম',saved:'ছবি সেভ হয়েছে',calling:'কল হচ্ছে...',end:'শেষ',call:'কল',send:'পাঠাও',go:'যাও',setalarm:'অ্যালার্ম দাও',reset:'ফোন রিসেট। আবার চালু হচ্ছে...',
+ reply:'সুন্দর! পরে ফোন করিস :)',hi:'হাই! নতুন ফোনটা ট্রাই করছি',net:'মিউজিয়ামে ইন্টারনেট নেই। ২০০৮ এ এই পেজ ৩জিতে ধীরে আসত।',tapsleft:'লঞ্চ প্যাড থেকে আর {n} ট্যাপ'}};
+const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
+function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
-/* clock */
-function pad(n){return n<10?'0'+n:''+n;}
-function tick(){
-  const d=new Date();const h=d.getHours()%12||12;const hm=h+':'+pad(d.getMinutes());
-  gel('sbTime').textContent=hm;gel('lockTime').textContent=hm;
-  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  gel('lockDate').textContent=days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
-  const c=gel('liveClock');if(c){c.textContent=hm;}
-  if(S.alarm && hm===S.alarm){ringAlarm();S.alarm=null;save();}
-}
+/* apps registry */
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
+const nm=a=>S.lang==='bn'?a[2]:a[1];
+
+/* layers */
+const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')};let cur='boot';
+function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');}
+function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
+const pad=n=>n<10?'0'+n:''+n;
+function tick(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
+  $('st').textContent=hm+' '+ap;$('lt').textContent=hm;
+  const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  $('ld').textContent=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();
+  const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
+  if(S.alarm&&hm===S.alarm.replace(/^0/,'')){const a=S.alarm;S.alarm=null;save();ring(a);}}
 setInterval(tick,1000);
 
-/* ================= notifications ================= */
-let notifs=[];
-function pushNotif(title,sub){notifs.push({title,sub});renderNotifs();}
-function renderNotifs(){
-  const list=gel('notifList');list.innerHTML='';
-  if(!notifs.length){list.innerHTML=`<div class="notif"><span style="color:#8a939e">${t('nonotifs')}</span></div>`;gel('sbNotifs').textContent='';return;}
-  notifs.forEach(n=>{const d=document.createElement('div');d.className='notif';d.innerHTML=`<span class="dot"></span><span><b>${n.title}</b><small>${n.sub}</small></span>`;list.appendChild(d);});
-  gel('sbNotifs').innerHTML='<span class="sic"><svg viewBox="0 0 13 10"><circle cx="6.5" cy="5" r="4" fill="#9ad363"/></svg></span>';
-}
-gel('statusbar').onclick=()=>gel('shade').classList.add('open');
-gel('shadeGrip').onclick=()=>gel('shade').classList.remove('open');
-gel('clearNotifs').onclick=()=>{notifs=[];renderNotifs();};
+/* notifications */
+let N=[];
+function pushN(icon,title,sub){N.push({icon,title,sub});rn();}
+function rn(){const l=$('nl');l.innerHTML='';if(!N.length){l.innerHTML='<div class="n" style="background:#222;color:#aaa">'+t('none')+'</div>';}
+  N.forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<img src="assets/status/'+n.icon+'.png" alt=""><span><b>'+n.title+'</b><small>'+n.sub+'</small></span>';l.appendChild(d);});
+  $('sbl').innerHTML=N.map(n=>'<img src="assets/status/'+n.icon+'.png" alt="">').join('');
+  $('sba').innerHTML=S.alarm?'<img src="assets/status/stat_notify_alarm.png" alt="" style="width:38px;height:38px">':'';}
+$('sb').onclick=()=>$('shade').classList.toggle('open');
+$('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
+function ring(a){pushN('stat_notify_alarm',t('ringing'),a);$('shade').classList.add('open');}
 
-/* ================= boot & lock ================= */
-function boot(){
-  notifs=[];renderNotifs();show('boot');
-  setTimeout(()=>{show('lock');},2200);
-}
-gel('lockMenu').onclick=unlock;
-function unlock(){show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushNotif(t('welcome'),t('welcomesub')),600);}}
-gel('kMenu').onclick=()=>{if(cur==='lock')unlock();};
-gel('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');};
-gel('kBack').onclick=()=>{
-  if(cur==='egg'){show('home');return;}
-  if(cur==='app'){show('home');return;}
-  if(gel('drawer').classList.contains('open'))gel('drawer').classList.remove('open');
-};
-gel('kEnd').onclick=()=>{save();show('lock');};
-gel('kCall').onclick=()=>{if(cur==='home'||cur==='lock'){unlock();openApp('dialer');}};
-gel('gsearch').onclick=()=>openApp('browser');
+/* boot / lock */
+function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
+function unlock(){show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
+(function(){const kn=$('kn'),sl=$('sl');let dr=false,x0=0;
+  const scale=()=>$('screen').clientWidth/480;
+  kn.addEventListener('pointerdown',e=>{dr=true;x0=e.clientX;kn.setPointerCapture(e.pointerId);});
+  kn.addEventListener('pointermove',e=>{if(!dr)return;const dx=Math.max(0,Math.min((e.clientX-x0)/scale(),sl.clientWidth-110));kn.style.transform='translateX('+dx+'px)';kn.dataset.dx=dx;});
+  const up=()=>{if(!dr)return;dr=false;if((+kn.dataset.dx||0)>sl.clientWidth-200){kn.style.transform='';kn.dataset.dx=0;unlock();}else{kn.style.transition='transform .25s';kn.style.transform='';setTimeout(()=>kn.style.transition='',260);kn.dataset.dx=0;}};
+  kn.addEventListener('pointerup',up);kn.addEventListener('pointercancel',up);})();
+$('kMenu').onclick=()=>{if(cur==='lock')unlock();else if(cur==='app')toast(t('na'));};
+$('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='home')$('drawer').classList.remove('open');};
+$('kBack').onclick=()=>{if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))$('drawer').classList.remove('open');};
+$('kEnd').onclick=()=>{save();show('lock');};
+$('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
+$('egg').onclick=()=>show('home');
 
-/* ================= drawer ================= */
-const drawer=gel('drawer');
-gel('drawerHandle').onclick=()=>drawer.classList.toggle('open');
+/* home + drawer */
+function build(){const s=$('shortcuts');s.innerHTML='';
+  [['phone',30,70],['contacts',170,70],['messaging',310,70],['browser',30,230]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>openApp(id);s.appendChild(d);});
+  const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
+$('tab').onclick=()=>$('drawer').classList.add('open');$('dtab').onclick=()=>$('drawer').classList.remove('open');
+function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
 
-const ICONS={
-dialer:`<svg viewBox="0 0 48 48"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd14f"/><stop offset="1" stop-color="#3f7d1d"/></linearGradient><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#ga)" stroke="#000" stroke-opacity=".35"/><path d="M15 14h5l2.5 6-3 2a15 15 0 0 0 6.5 6.5l2-3 6 2.5v5a3 3 0 0 1-3 3C21 36 12 27 12 17a3 3 0 0 1 3-3z" fill="#fff"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#ha)"/></svg>`,
-contacts:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c76a"/><stop offset="1" stop-color="#b57d1d"/></linearGradient><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gb)" stroke="#000" stroke-opacity=".35"/><circle cx="24" cy="19" r="6" fill="#fff"/><path d="M12 37c0-7 5-11 12-11s12 4 12 11z" fill="#fff"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hb)"/></svg>`,
-messaging:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ab7ee"/><stop offset="1" stop-color="#2a5f9e"/></linearGradient><linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gc)" stroke="#000" stroke-opacity=".35"/><path d="M11 14h26a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H21l-7 6v-6h-3a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" fill="#fff"/><g fill="#2a5f9e"><circle cx="17" cy="23" r="2"/><circle cx="24" cy="23" r="2"/><circle cx="31" cy="23" r="2"/></g><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hc)"/></svg>`,
-browser:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb0f0"/><stop offset="1" stop-color="#1d4f96"/></linearGradient><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gd)" stroke="#000" stroke-opacity=".35"/><circle cx="24" cy="24" r="13" fill="#fff"/><g fill="none" stroke="#1d4f96" stroke-width="1.6"><ellipse cx="24" cy="24" rx="6" ry="13"/><path d="M11 24h26M13 17h22M13 31h22"/></g><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hd)"/></svg>`,
-calculator:`<svg viewBox="0 0 48 48"><defs><linearGradient id="ge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8aeb6"/><stop offset="1" stop-color="#4b5058"/></linearGradient><linearGradient id="he" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#ge)" stroke="#000" stroke-opacity=".35"/><rect x="12" y="10" width="24" height="9" rx="2" fill="#bfe8a0"/><g fill="#fff"><rect x="12" y="23" width="6" height="5" rx="1"/><rect x="21" y="23" width="6" height="5" rx="1"/><rect x="30" y="23" width="6" height="5" rx="1"/><rect x="12" y="31" width="6" height="5" rx="1"/><rect x="21" y="31" width="6" height="5" rx="1"/><rect x="30" y="31" width="6" height="5" rx="1" fill="#f0a040"/></g><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#he)"/></svg>`,
-clock:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a8a"/><stop offset="1" stop-color="#a53434"/></linearGradient><linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gf)" stroke="#000" stroke-opacity=".35"/><circle cx="24" cy="25" r="13" fill="#fff"/><path d="M24 16v9l6 4" stroke="#a53434" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 12l4-3M35 12l-4-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hf)"/></svg>`,
-camera:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a919b"/><stop offset="1" stop-color="#30343b"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gg)" stroke="#000" stroke-opacity=".35"/><rect x="9" y="15" width="30" height="21" rx="4" fill="#fff"/><rect x="17" y="11" width="14" height="6" rx="2" fill="#fff"/><circle cx="24" cy="26" r="7" fill="#30343b"/><circle cx="24" cy="26" r="4" fill="#5fa8e0"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hg)"/></svg>`,
-gallery:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0a0"/><stop offset="1" stop-color="#2f7a43"/></linearGradient><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gi)" stroke="#000" stroke-opacity=".35"/><rect x="9" y="11" width="30" height="26" rx="3" fill="#fff"/><path d="M9 32l9-9 7 7 6-7 8 9v2a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#2f7a43"/><circle cx="18" cy="19" r="3" fill="#f2c040"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hi)"/></svg>`,
-settings:`<svg viewBox="0 0 48 48"><defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b4"/><stop offset="1" stop-color="#46505c"/></linearGradient><linearGradient id="hj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#gj)" stroke="#000" stroke-opacity=".35"/><g fill="#fff"><path d="M24 9l2.4 4.2 4.8-1 1 4.8 4.2 2.4-2.4 4.2 2.4 4.2-4.2 2.4-1 4.8-4.8-1L24 39l-2.4-4.2-4.8 1-1-4.8-4.2-2.4 2.4-4.2-2.4-4.2 4.2-2.4 1-4.8 4.8 1z"/></g><circle cx="24" cy="24" r="5.5" fill="#46505c"/><path d="M5 14Q5 5 14 5H34Q43 5 43 14V19Q24 28 5 19Z" fill="url(#hj)"/></svg>`
-};
-const APPS=[
- ['dialer',{en:'Dialer',bn:'ডায়ালার'}],
- ['contacts',{en:'Contacts',bn:'কন্টাক্ট'}],
- ['messaging',{en:'Messaging',bn:'মেসেজ'}],
- ['browser',{en:'Browser',bn:'ব্রাউজার'}],
- ['calculator',{en:'Calculator',bn:'ক্যালকুলেটর'}],
- ['clock',{en:'Alarm Clock',bn:'অ্যালার্ম'}],
- ['camera',{en:'Camera',bn:'ক্যামেরা'}],
- ['gallery',{en:'Pictures',bn:'ছবি'}],
- ['settings',{en:'Settings',bn:'সেটিংস'}],
-];
-const grid=gel('appGrid');
-APPS.forEach(([id,name])=>{
-  const d=document.createElement('div');d.className='appicon';
-  d.innerHTML=`<span class="ic">${ICONS[id]}</span><span class="lbl">${name[S.lang]||name.en}</span>`;
-  d.onclick=()=>{drawer.classList.remove('open');openApp(id);};
-  d.dataset.app=id;grid.appendChild(d);
-});
-function refreshAppLabels(){document.querySelectorAll('.appicon').forEach(el=>{const a=APPS.find(x=>x[0]===el.dataset.app);el.querySelector('.lbl').textContent=a[1][S.lang]||a[1].en;});}
+/* app framework */
+let back=null;
+const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
+function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+const B={};
 
-/* ================= app framework ================= */
-function openApp(id){
-  const names=Object.fromEntries(APPS.map(([i,n])=>[i,n]));
-  gel('appTitle').textContent=names[id][S.lang]||names[id].en;
-  const body=gel('appBody');body.innerHTML='';
-  APPBUILD[id](body);
-  show('app');
-}
-const APPBUILD={};
+B.phone=b=>{let n='';const d=el('div','dd');const g=el('div','dg');
+  [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(([k,s])=>{const x=el('button','',k+(s?'<small>'+s+'</small>':''));x.onclick=()=>{n+=k;d.textContent=n;};g.appendChild(x);});
+  const a=el('div','da');const c=el('button','btn g',t('call'));const de=el('button','btn','&#9003;');de.onclick=()=>{n=n.slice(0,-1);d.textContent=n;};
+  c.onclick=()=>{if(!n)return;b.innerHTML='';const v=el('div','',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:100%;padding-top:140px"><div style="font-size:26px;color:#aaa">${t('calling')}</div><div style="font-size:50px">${n}</div></div>`);
+    const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
+  a.append(c,de);b.append(d,g,a);};
 
-/* ----- dialer ----- */
-APPBUILD.dialer=body=>{
-  let num='';
-  const disp=el('div','dial-display');disp.textContent='';
-  const g=el('div','dial-grid');
-  const keys=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
-  keys.forEach(([d,s])=>{const b=document.createElement('button');b.innerHTML=d+(s?`<small>${s}</small>`:'');b.onclick=()=>{num+=d;disp.textContent=num;};g.appendChild(b);});
-  const act=el('div','dial-actions');
-  const call=document.createElement('button');call.className='btn green';call.textContent='☎ '+t('calling').replace('ing','');
-  call.textContent=S.lang==='bn'?'কল করো':'Call';
-  const del=document.createElement('button');del.className='btn';del.textContent='⌫';
-  del.onclick=()=>{num=num.slice(0,-1);disp.textContent=num;};
-  call.onclick=()=>{
-    if(!num)return;
-    body.innerHTML='';
-    const c=el('div');c.style.cssText='flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;';
-    c.innerHTML=`<div style="font-size:15px;color:#6a6e73">${t('calling')}...</div><div style="font-size:28px">${num}</div><div style="font-size:12px;color:#8a8e93">${t('mobile')}</div>`;
-    const end=document.createElement('button');end.className='btn red';end.textContent='End';end.style.marginTop='18px';
-    end.onclick=()=>{toast(t('callend'));openApp('dialer');};
-    c.appendChild(end);body.appendChild(c);
-  };
-  act.append(call,del);
-  body.append(disp,g,act);
-};
+B.contacts=b=>{[['Rafi','College friend','555-0134'],['Mom','Home','555-0101'],['Pizza House','Delivery','555-0142'],['Tamim','Work','555-0177']].forEach(([n,tag,num])=>{
+  const r=el('div','ct','<div class="av">'+n[0]+'</div><div>'+n+'<small>'+tag+' &middot; '+num+'</small></div>');r.onclick=()=>openApp('phone');b.appendChild(r);});};
 
-/* ----- contacts ----- */
-APPBUILD.contacts=body=>{
-  const list=[['Rafi',{en:'College friend',bn:'কলেজের বন্ধu'},'555-0134'],['Mom',{en:'Home',bn:'বাড়ি'},'555-0101'],['Dulal (me)',{en:'This phone',bn:'এই ফোন'},'555-0199'],['Pizza Hut 2008',{en:'Delivery',bn:'ডেলিভারি'},'555-0142']];
-  list.forEach(([n,tag,num])=>{
-    const r=el('div','listrow');r.innerHTML=`<span>${n}<small>${tag[S.lang]||tag.en} · ${num}</small></span><span style="color:#6fae3c">☎</span>`;
-    r.onclick=()=>{openApp('dialer');const d=body.parentElement.querySelector('.dial-display');};
-    body.appendChild(r);
-  });
-};
+B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi')}];const th=el('div','th');
+  const r=()=>{th.innerHTML='';S.msgs.forEach(m=>th.appendChild(el('div','bb '+(m.m?'m':'t'),'')).textContent=m.x);th.scrollTop=th.scrollHeight;};r();
+  const bar=el('div','mi');const i=el('input','fld');i.placeholder='SMS';const s=el('button','btn g',t('send'));
+  const go=()=>{const v=i.value.trim();if(!v)return;S.msgs.push({m:1,x:v});save();i.value='';r();setTimeout(()=>{S.msgs.push({m:0,x:t('reply')});save();r();},1300);};
+  s.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};bar.append(i,s);b.append(th,bar);};
 
-/* ----- messaging ----- */
-APPBUILD.messaging=body=>{
-  if(!S.msgs)S.msgs=[{me:false,txt:T.en.momHi}];
-  const th=el('div','msg-thread');
-  const render=()=>{th.innerHTML='';S.msgs.forEach(m=>{const b=el('div','bubble '+(m.me?'me':'them'));b.textContent=m.txt;th.appendChild(b);});th.scrollTop=th.scrollHeight;};
-  render();
-  const bar=el('div','msg-input');
-  const inp=document.createElement('input');inp.className='field';inp.placeholder='SMS';
-  const send=document.createElement('button');send.className='btn green';send.textContent=S.lang==='bn'?'পাঠাও':'Send';
-  const go=()=>{const v=inp.value.trim();if(!v)return;S.msgs.push({me:true,txt:v});save();inp.value='';render();
-    setTimeout(()=>{S.msgs.push({me:false,txt:t('momReply')});save();render();},1400);};
-  send.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
-  bar.append(inp,send);
-  body.append(th,bar);
-};
+B.browser=b=>{const bar=el('div','bar');const i=el('input','fld');i.value='www.google.com';const g=el('button','btn',t('go'));bar.append(i,g);
+  const pg=el('div','pg');const r=q=>{pg.innerHTML='<div class="gg"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>'+(q&&q!=='www.google.com'?'<p>'+q.replace(/</g,'&lt;')+'</p>':'')+'<p>'+t('net')+'</p><p>3G &middot; 236 kbps</p>';};r('');
+  g.onclick=()=>r(i.value);i.onkeydown=e=>{if(e.key==='Enter')r(i.value);};b.append(bar,pg);};
 
-/* ----- browser ----- */
-APPBUILD.browser=body=>{
-  const bar=el('div','browser-bar');
-  const inp=document.createElement('input');inp.className='field';inp.value='www.google.com (2008)';
-  const goB=document.createElement('button');goB.className='btn';goB.textContent='Go';
-  bar.append(inp,goB);
-  const page=el('div','browser-page');
-  const renderPage=q=>{
-    page.innerHTML=`<div class="fakesearch">Google</div>
-    <p style="text-align:center;color:#8a8e93">${q?`Results for “${q}”`:''}</p>
-    <h3>Simulated page</h3><p>${t('browserNote')}</p>
-    <p>● ${S.lang==='bn'?'গতি: 236.8 kbps':'Speed: 236.8 kbps'}<br>● ${S.lang==='bn'?'রেন্ডারিং: ধৈর্য ধরো':'Rendering: be patient'}<br>● ${S.lang==='bn'?'ফ্ল্যাশ: সাপোর্ট নেই':'Flash: not supported'}</p>`;
-  };
-  renderPage('');
-  goB.onclick=()=>renderPage(inp.value);
-  inp.onkeydown=e=>{if(e.key==='Enter')renderPage(inp.value);};
-  body.append(bar,page);
-};
+B.calculator=b=>{let x='';const d=el('div','cd','0');const g=el('div','cg');
+  ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','&#9003;','='].forEach(k=>{const e=el('button','',k);if('/*-+'.includes(k))e.className='o';if(k==='=')e.className='e';
+    e.onclick=()=>{if(k==='C')x='';else if(k==='&#9003;')x=x.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent='Error';return;}}else x+=k;d.textContent=x||'0';};g.appendChild(e);});
+  b.append(d,g);};
 
-/* ----- calculator ----- */
-APPBUILD.calculator=body=>{
-  let expr='';
-  const disp=el('div','calc-display');disp.textContent='0';
-  const g=el('div','calc-grid');
-  const keys=['C','±','%','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','⌫','='];
-  keys.forEach(k=>{
-    const b=document.createElement('button');
-    b.textContent=k;
-    if('/ *-+'.includes(k)&&k.length===1&&'/*-+'.includes(k))b.className='op';
-    if(k==='=')b.className='eq';
-    b.onclick=()=>{
-      if(k==='C'){expr='';}
-      else if(k==='⌫'){expr=expr.slice(0,-1);}
-      else if(k==='±'){expr=expr.startsWith('-')?expr.slice(1):'-'+expr;}
-      else if(k==='%'){try{expr=String(eval(expr)/100);}catch(e){}}
-      else if(k==='='){try{const r=eval(expr);expr=String(Math.round(r*1e10)/1e10);}catch(e){expr='';disp.textContent='Error';return;}}
-      else expr+=k;
-      disp.textContent=expr||'0';
-    };
-    g.appendChild(b);
-  });
-  body.append(disp,g);
-};
+B.alarmclock=b=>{const w=el('div','al');w.innerHTML='<div class="big" id="liveclock"></div>';const i=el('input','fld');i.type='time';const s=el('button','btn g',t('setalarm'));
+  s.onclick=()=>{if(!i.value)return;S.alarm=i.value;save();rn();toast(i.value);};w.append(i,s);b.appendChild(w);tick();};
 
-/* ----- clock / alarm ----- */
-APPBUILD.clock=body=>{
-  const big=el('div','clock-big');big.id='liveClock';
-  const dt=el('div','clock-date');dt.textContent=new Date().toDateString();
-  const row=el('div','clock-alarm');
-  const inp=document.createElement('input');inp.className='field';inp.type='time';
-  const set=document.createElement('button');set.className='btn green';set.textContent=S.lang==='bn'?'অ্যালার্ম দাও':'Set alarm';
-  set.onclick=()=>{if(!inp.value)return;S.alarm=inp.value;save();toast(t('alarmset')+' '+inp.value);};
-  row.append(inp,set);
-  body.append(big,dt,row);tick();
-};
-function ringAlarm(){pushNotif('⏰ '+t('alarmring'),S.alarm);gel('shade').classList.add('open');}
+B.camera=b=>{const c=el('div','cam');c.style.backgroundImage='url("'+wpu(S.wall)+'")';const f=el('div','fl');c.appendChild(f);const sh=el('div','sh');const bt=el('button');
+  bt.onclick=()=>{f.style.transition='none';f.style.opacity=.9;setTimeout(()=>{f.style.transition='opacity .4s';f.style.opacity=0;},60);S.shots.push(S.wall);save();toast(t('saved'));};sh.appendChild(bt);b.append(c,sh);};
 
-/* ----- camera ----- */
-APPBUILD.camera=body=>{
-  const v=el('div','cam-view');
-  v.innerHTML='<div class="cam-sun"></div><div class="cam-hill"></div><div class="cam-hill2"></div>';
-  const flash=el('div','flash');v.appendChild(flash);
-  const bar=el('div','cam-shutter');
-  const sh=document.createElement('button');
-  sh.onclick=()=>{
-    flash.style.transition='none';flash.style.opacity=.9;
-    setTimeout(()=>{flash.style.transition='opacity .4s';flash.style.opacity=0;},60);
-    S.shots.push(Date.now());save();toast(t('saved'));
-  };
-  bar.appendChild(sh);
-  body.append(v,bar);
-};
+B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots);
+  all.forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{const v=el('div','vw');v.style.backgroundImage='url("'+wpu(i)+'")';v.onclick=()=>{v.remove();back=null;};b.appendChild(v);back=()=>{v.remove();back=null;};};g.appendChild(d);});b.appendChild(g);};
 
-/* ----- gallery ----- */
-APPBUILD.gallery=body=>{
-  const g=el('div','gal-grid');
-  const stock=[['#7fb2d9','#5d7a44'],['#e8c07d','#a8623a'],['#3a4a5a','#141a22'],['#c98ba6','#5a3a52'],['#8fd07a','#3f6b2a'],['#f0f2f4','#8a8e93']];
-  const make=(a,b2)=>{const d=el('div','gal-item');d.style.background=`linear-gradient(160deg,${a},${b2})`;g.appendChild(d);};
-  stock.forEach(([a,b2])=>make(a,b2));
-  S.shots.forEach(()=>make('#7fb2d9','#5d7a44'));
-  if(!S.shots.length){}
-  body.appendChild(g);
-};
+/* settings */
+B.settings=b=>{const R=(ic,tx,fn,sub)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub?'<small>'+sub+'</small>':'')+'</div>');r.onclick=fn;b.appendChild(r);};
+  const na=()=>toast(t('na'));const bn=S.lang==='bn';
+  R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
+  R('sound_display',bn?'সাউন্ড ও ডিসপ্লে':'Sound & display',()=>sub('wall'));R('security',bn?'লোকেশন ও সিকিউরিটি':'Location & security',na);
+  R('applications',bn?'অ্যাপ্লিকেশন':'Applications',na);R('sync',bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync',na);R('privacy',bn?'প্রাইভেসি':'Privacy',()=>sub('priv'));
+  R('storage',bn?'SD কার্ড ও ফোন স্টোরেজ':'SD card & phone storage',na);R('date_time',bn?'তারিখ ও সময়':'Date & time',na);R('language',bn?'ভাষা বাছাই':'Select language',()=>sub('lang'));
+  R('about',bn?'ফোন সম্পর্কে':'About phone',()=>sub('about'));
+  function sub(w){b.innerHTML='';back=()=>openApp('settings');
+    if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
+    if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false};save();wall();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
+      const rows=[[bn?'মডেল':'Model','OS Rewind One'],[bn?'Android ভার্সন':'Android version','1.0'],[bn?'বিল্ড':'Build number','museum-2008'],['Baseband','n/a']];
+      rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});}}};
 
-/* ----- settings ----- */
-
-const SVGW=[
-`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 480' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1d3f72'/><stop offset='.55' stop-color='#5fa0d8'/><stop offset='1' stop-color='#cfe6f5'/></linearGradient><radialGradient id='g' cx='.7' cy='.5' r='.5'><stop offset='0' stop-color='#fff6c8' stop-opacity='.9'/><stop offset='1' stop-color='#fff6c8' stop-opacity='0'/></radialGradient></defs><rect width='320' height='480' fill='url(#s)'/><circle cx='230' cy='170' r='90' fill='url(#g)'/><path d='M0 330 Q60 270 130 320 T260 300 T320 320 V480 H0Z' fill='#4f8a3c'/><path d='M0 380 Q80 330 170 372 T320 360 V480 H0Z' fill='#3b7230'/><path d='M0 430 Q100 395 200 428 T320 420 V480 H0Z' fill='#2c5a24'/></svg>`,
-`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 480' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2a1b4d'/><stop offset='.5' stop-color='#c2476b'/><stop offset='1' stop-color='#ffb347'/></linearGradient></defs><rect width='320' height='480' fill='url(#s)'/><circle cx='160' cy='330' r='54' fill='#ffd36b'/><path d='M0 360 L70 290 L120 340 L190 265 L260 335 L320 300 V480 H0Z' fill='#2a1740'/><path d='M0 410 L90 350 L150 395 L230 340 L320 400 V480 H0Z' fill='#160b26'/></svg>`,
-`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 480' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0b1d3a'/><stop offset='1' stop-color='#1f6f8b'/></linearGradient></defs><rect width='320' height='480' fill='url(#s)'/><g fill='none' stroke='#7fe0e8' stroke-opacity='.35'><path d='M-20 300 Q80 220 170 300 T360 280'/><path d='M-20 330 Q80 250 170 330 T360 310'/><path d='M-20 360 Q80 280 170 360 T360 340'/><path d='M-20 390 Q80 310 170 390 T360 370'/></g><g fill='#cff'><circle cx='50' cy='80' r='1.5'/><circle cx='120' cy='40' r='1'/><circle cx='250' cy='90' r='1.5'/><circle cx='200' cy='150' r='1'/><circle cx='290' cy='30' r='1'/></g></svg>`,
-`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 480' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='s' cx='.5' cy='.35' r='.9'><stop offset='0' stop-color='#6bd06b'/><stop offset='.6' stop-color='#1f6b34'/><stop offset='1' stop-color='#0a2a18'/></radialGradient></defs><rect width='320' height='480' fill='url(#s)'/><g fill='#fff' fill-opacity='.07'><circle cx='80' cy='120' r='70'/><circle cx='250' cy='260' r='90'/><circle cx='120' cy='400' r='60'/></g></svg>`,
-`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 480' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3a3d44'/><stop offset='1' stop-color='#0c0d10'/></linearGradient></defs><rect width='320' height='480' fill='url(#s)'/><path d='M0 200 Q160 120 320 220 V250 Q160 160 0 250Z' fill='#fff' fill-opacity='.05'/></svg>`
-];
-const WALLS=SVGW.map(x=>'data:image/svg+xml;utf8,'+encodeURIComponent(x));
-APPBUILD.settings=body=>{
-  const s1=el('div','sect');s1.textContent=t('wallpaper');body.appendChild(s1);
-  const w=el('div','wallopts');
-  WALLS.forEach((a,i)=>{
-    const d=el('div','wallopt'+(S.wall===i?' sel':''));d.style.background=`center/cover url("${a}")`;
-    d.onclick=()=>{S.wall=i;applyWall();save();openApp('settings');};
-    w.appendChild(d);
-  });
-  body.appendChild(w);
-
-  const s2=el('div','sect');s2.textContent=t('language');body.appendChild(s2);
-  const lr=el('div','langrow');
-  const en=document.createElement('button');en.className='btn';en.textContent='English';
-  const bn=document.createElement('button');bn.className='btn';bn.textContent='বাংলা';
-  if(S.lang==='en')en.classList.add('green');else bn.classList.add('green');
-  en.onclick=()=>{S.lang='en';save();applyI18n();refreshAppLabels();renderNotifs();openApp('settings');};
-  bn.onclick=()=>{S.lang='bn';save();applyI18n();refreshAppLabels();renderNotifs();openApp('settings');};
-  lr.append(en,bn);body.appendChild(lr);
-
-  const s3=el('div','sect');s3.textContent=S.lang==='bn'?'ফোন সম্পর্কে':'About phone';body.appendChild(s3);
-  let taps=0;
-  const ver=el('div','about-tap');
-  ver.innerHTML=(S.lang==='bn'?'Android ভার্সন':'Android version')+'<small>1.0 &mdash; 2008</small>';
-  ver.onclick=()=>{
-    taps++;
-    if(taps>=5){taps=0;show('egg');}
-    else if(taps>=2)toast(t('versiontap').replace('{n}',5-taps));
-  };
-  body.appendChild(ver);
-  const model=el('div','about-tap');model.innerHTML=(S.lang==='bn'?'মডেল':'Model')+'<small>OS Rewind One &mdash; museum unit</small>';body.appendChild(model);
-
-  const s4=el('div','sect');s4.textContent=S.lang==='bn'?'ডেটা':'Data';body.appendChild(s4);
-  const rst=el('div','langrow');
-  const rb=document.createElement('button');rb.className='btn red';rb.textContent=S.lang==='bn'?'ফোন রিসেট করো':'Reset phone';
-  rb.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false};save();applyWall();toast(t('resetdone'),2500);setTimeout(boot,900);};
-  rst.appendChild(rb);body.appendChild(rst);
-};
-
-/* helpers */
-function el(tag,cls){const d=document.createElement(tag);if(cls)d.className=cls;return d;}
-function applyWall(){const lk=gel('lock');if(lk)lk.style.backgroundImage='url("'+(WALLS[S.wall]||WALLS[0])+'")';const wp=gel('wallpaper');wp.style.backgroundImage='url("'+(WALLS[S.wall]||WALLS[0])+'")';}
-
-/* egg stars + dismiss */
-(function(){const s=gel('eggStars');for(let i=0;i<40;i++){const st=document.createElement('i');st.style.left=Math.random()*100+'%';st.style.top=Math.random()*100+'%';st.style.opacity=.3+Math.random()*.7;s.appendChild(st);}})();
-gel('egg').onclick=()=>show('home');
-
-/* deep link for testing: #lock #home #egg #app-<id> */
-function fromHash(){
+/* init */
+function init(){fit();i18n();build();wall();rn();tick();
   const h=location.hash.slice(1);
-  if(h==='lock'){layers.boot.classList.remove('on');show('lock');}
-  else if(h==='home'){show('home');}
-  else if(h==='drawer'){show('home');drawer.classList.add('open');}
-  else if(h==='egg'){show('egg');}
-  else if(h.startsWith('app-')){show('home');openApp(h.slice(4));}
-}
-
-applyWall();document.getElementById('lock').style.backgroundImage='url("'+WALLS[S.wall]+'")';applyI18n();refreshAppLabels();renderNotifs();tick();
-if(location.hash)fromHash();else boot();
+  if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
+  else if(h.startsWith('app-')){show('home');openApp(h.slice(4));}else if(h==='shade'){show('home');pushN('stat_notify_chat',t('welcome'),t('welcomesub'));$('shade').classList.add('open');}
+  else if(h.startsWith('wall')){show('home');openApp('settings');}
+  else boot();}
+init();
 </script>
 </body>
 </html>
