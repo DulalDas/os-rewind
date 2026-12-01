@@ -207,6 +207,11 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 @keyframes spin{50%{transform:rotate(15deg) scale(1.1)}}
 #egg p{position:absolute;bottom:90px;left:0;right:0;text-align:center;color:#bfe6a8;font-size:24px;line-height:1.6}
 #toast{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.94);border:1px solid #666;padding:10px 22px;border-radius:30px;font-size:22px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:95;white-space:nowrap}#toast.s{opacity:1}
+
+@media (orientation:landscape) and (max-height:620px){
+ body{padding-top:6px}
+ .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
+}
 </style>
 </head>
 <body>
