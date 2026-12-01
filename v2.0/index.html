@@ -351,7 +351,7 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
-  [['phone',30,120],['contacts',170,120],['messaging',30,300],['browser',170,300]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+  [['messaging',30,120],['contacts',170,120]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
   const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
 $('bbGrid').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>$('drawer').classList.remove('open');

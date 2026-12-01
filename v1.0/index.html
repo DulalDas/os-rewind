@@ -211,7 +211,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v10c';
-let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true};
+let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
@@ -293,7 +293,6 @@ $('kMenu').onclick=()=>{if(cur==='lock'){unlock();return;}
   }else if(cur==='app')toast(t('na'));};
 function addHomeMenu(){hmenu(true,[
   ['ic_menu_add',t('shortcuts'),()=>toast(t('na'))],
-  ['ic_menu_compose',t('widgets')+' - '+t('analog'),()=>{S.wclock=!S.wclock;save();placeWidget();toast(t('analog')+' '+(S.wclock?'ON':'OFF'));}],
   ['ic_menu_gallery',t('wallpapers'),()=>{wallpaperSub();}]],t('addhome'));}
 let lpT=null;
 $('home').addEventListener('pointerdown',e=>{if(e.target.closest('.sc,#tab,#drawer,#wsearch,.aclock,.hmenu'))return;
@@ -382,7 +381,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
   function sub(w){b.innerHTML='';back=()=>openApp('settings');
     if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
     if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
     if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
       const rows=[[bn?'মডেল':'Model','OS Rewind One'],[bn?'Android ভার্সন':'Android version','1.0'],[bn?'বিল্ড':'Build number','museum-2008'],['Baseband','n/a']];
       rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});}}};
