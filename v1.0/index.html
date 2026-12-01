@@ -332,7 +332,7 @@ function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 
 const T={
 en:{carrier:'OS Rewind Wireless',unlockhint:'Press',unlockhint2:'to unlock',emergency:'Emergency dialer',
-  searchph:'Search the web (2008)',drawerhint:'Tap the tab below for all applications',
+  searchph:'Google search',drawerhint:'Tap the tab below for all applications',
   notifs:'Notifications',clear:'Clear',home:'HOME',back:'BACK',power:'POWER',
   welcome:'Welcome to 2008!',welcomesub:'Your phone just booted Android 1.0.',
   nonotifs:'No notifications',eggtxt:'You found the launch pad.<br>Built from scratch &mdash; 2008 meets 2026.<br>Tap anywhere to go back.',
@@ -342,7 +342,7 @@ en:{carrier:'OS Rewind Wireless',unlockhint:'Press',unlockhint2:'to unlock',emer
   momHi:'Hi! Trying out this new phone thing',momOk:'ok',momReply:'Nice! Call me later :)',
   versiontap:'You are {n} taps away from the launch pad',wallpaper:'Wallpaper',language:'Language'},
 bn:{carrier:'ওএস রিওইন্ড ওয়্যারলেস',unlockhint:'আনলক করতে',unlockhint2:'চাপুন',emergency:'জরুরি ডায়ালার',
-  searchph:'ওয়েবে খোঁজো (২০০৮)',drawerhint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',
+  searchph:'গুগলে খোঁজো',drawerhint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',
   notifs:'নোটিফিকেশন',clear:'মুছে ফেলো',home:'হোম',back:'ব্যাক',power:'পাওয়ার',
   welcome:'২০০৮ এ স্বাগতম!',welcomesub:'তোমার ফোন এইমাত্র Android 1.0 বুট করলো।',
   nonotifs:'কোনো নোটিফিকেশন নেই',eggtxt:'লঞ্চ প্যাটা খুঁজে পেয়েছ!<br>একদম শূন্য থেকে বানানো &mdash; ২০০৮ এর সঙ্গে ২০২৬।<br>ফিরে যেতে যেকোনো জায়গায় চাপ দাও।',
@@ -515,12 +515,12 @@ APPBUILD.messaging=body=>{
 /* ----- browser ----- */
 APPBUILD.browser=body=>{
   const bar=el('div','browser-bar');
-  const inp=document.createElement('input');inp.className='field';inp.value='www.osrewind.example/2008';
+  const inp=document.createElement('input');inp.className='field';inp.value='www.google.com (2008)';
   const goB=document.createElement('button');goB.className='btn';goB.textContent='Go';
   bar.append(inp,goB);
   const page=el('div','browser-page');
   const renderPage=q=>{
-    page.innerHTML=`<div class="fakesearch">WebSearch 2008</div>
+    page.innerHTML=`<div class="fakesearch">Google</div>
     <p style="text-align:center;color:#8a8e93">${q?`Results for “${q}”`:''}</p>
     <h3>Simulated page</h3><p>${t('browserNote')}</p>
     <p>● ${S.lang==='bn'?'গতি: 236.8 kbps':'Speed: 236.8 kbps'}<br>● ${S.lang==='bn'?'রেন্ডারিং: ধৈর্য ধরো':'Rendering: be patient'}<br>● ${S.lang==='bn'?'ফ্ল্যাশ: সাপোর্ট নেই':'Flash: not supported'}</p>`;
