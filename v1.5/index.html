@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>OS Rewind - Android 1.5 Cupcake (2009)</title>
+<style>
+@font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans.ttf);font-weight:400}
+@font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#18202c,#07090d 70%);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:12px;gap:10px;user-select:none;-webkit-user-select:none}
+.crumb{color:#5f6b7a;font-size:13px;text-decoration:none}.crumb:hover{color:#7ee0a3}
+.foot{color:#4a5360;font-size:11px;text-align:center;max-width:380px;line-height:1.5}.foot a{color:#6b7a8c}
+
+/* phone body */
+.phone{width:min(390px,96vw);background:linear-gradient(160deg,#2b2e33,#15171a 45%,#222529);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
+  box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;position:relative}
+.speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin:0 auto 12px}
+.screen{position:relative;width:100%;aspect-ratio:2/3;background:#000;border-radius:4px;overflow:hidden;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036}
+.glare{position:absolute;inset:0;pointer-events:none;z-index:90;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 36%)}
+.keys{display:flex;gap:6px;margin-top:14px;padding:0 4px}
+.key{flex:1;height:34px;border:1px solid #0b0c0e;border-radius:17px;cursor:pointer;font-family:inherit;font-size:10.5px;letter-spacing:.8px;color:#cfd3d8;
+  background:linear-gradient(#4a4e55,#23262a);box-shadow:0 2px 0 #060708,0 1px 0 rgba(255,255,255,.12) inset}
+.key:active{transform:translateY(2px);box-shadow:none}
+.key.call{background:linear-gradient(#5aa63a,#2d6a17);color:#eaffdc}.key.end{background:linear-gradient(#b04a4a,#6d1d1d);color:#ffe3e3}
+
+/* 480x720 canvas */
+#cv{position:absolute;left:0;top:0;width:480px;height:720px;transform-origin:0 0;overflow:hidden;background:#000;font-size:24px;color:#fff}
+.layer{position:absolute;inset:0;display:none}
+.layer.on{display:block;animation:fi .25s ease both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+
+/* status bar */
+#sb{position:absolute;left:0;right:0;top:0;height:38px;z-index:50;background:linear-gradient(#fafafa,#d4d4d4 60%,#b8b8b8);border-bottom:1px solid #6d6d6d;display:flex;align-items:center;justify-content:space-between;color:#000;cursor:pointer}
+#sb .l,#sb .r{display:flex;align-items:center;height:38px}
+#sb img{width:38px;height:38px}
+#sb .t{font-weight:700;font-size:24px;margin:0 8px 0 4px;letter-spacing:-.3px}
+
+/* boot: real AOSP android-logo mask + sweeping shine (SVG mask) */
+#boot{background:#000}
+#boot svg{position:absolute;left:50%;top:40%;width:330px;height:88px;margin-left:-165px}
+
+/* lock */
+#lock .dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45))}
+#lock .time{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:92px;font-weight:700;text-shadow:0 2px 6px #000}
+#lock .date{position:absolute;top:185px;left:0;right:0;text-align:center;font-size:28px;text-shadow:0 1px 4px #000}
+#lock .car{position:absolute;top:240px;left:0;right:0;text-align:center;font-size:22px;color:#ddd}
+#lock .slider{position:absolute;left:24px;right:24px;bottom:70px;height:110px;border-radius:16px;background:linear-gradient(rgba(60,60,60,.85),rgba(15,15,15,.9));border:2px solid #666;overflow:hidden}
+#lock .slider .txt{position:absolute;left:130px;right:0;top:0;bottom:0;display:flex;align-items:center;font-size:26px;color:#ddd}
+#lock .knob{position:absolute;left:10px;top:10px;width:90px;height:86px;border-radius:12px;background:linear-gradient(#8bd24a,#3f7a18);border:2px solid #1f4a0a;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+#lock .knob img{width:54px;height:54px}
+#lock .emg{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:22px;color:#bbb}
+
+/* home */
+#home .hint{position:absolute;bottom:56px;width:100%;text-align:center;font-size:20px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
+.sc{position:absolute;width:120px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000;font-size:20px}
+.sc img{width:72px;height:72px;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
+/* google search widget (era look, text only) */
+#wsearch{position:absolute;left:14px;right:14px;top:46px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#wsearch .gl{font-weight:700;font-size:26px;letter-spacing:-1px}
+#wsearch .gl b:nth-child(1){color:#3366cc}#wsearch .gl b:nth-child(2){color:#dc3912}#wsearch .gl b:nth-child(3){color:#ff9900}#wsearch .gl b:nth-child(4){color:#3366cc}#wsearch .gl b:nth-child(5){color:#109618}#wsearch .gl b:nth-child(6){color:#dc3912}
+#wsearch .ph{color:#8a8a8a;font-size:22px;flex:1}
+#wsearch img{width:34px;height:34px}
+/* analog clock widget (real AOSP art) */
+.aclock{position:absolute;width:190px;height:190px;cursor:pointer}
+.aclock img{position:absolute;top:0;width:100%;height:100%}
+.aclock .hH,.aclock .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
+#tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
+#tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
+#drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:rgba(0,0,0,.97);z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
+#drawer.open{transform:translateY(0)}
+#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0}
+.ai{text-align:center;cursor:pointer;font-size:20px;text-shadow:0 1px 2px #000}.ai img{width:84px;height:84px;display:block;margin:0 auto 2px;transition:transform .12s}.ai:active img{transform:scale(.88)}
+#dtab{position:absolute;left:50%;top:0;margin-left:-48px;width:96px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
+/* home menus (long-press / MENU key) */
+.hmenu{position:absolute;left:36px;right:36px;bottom:110px;background:rgba(30,30,30,.97);border:2px solid #7a7a7a;border-radius:12px;z-index:45;display:none;overflow:hidden}
+.hmenu.open{display:block;animation:fi .15s ease both}
+.hmenu .hh{background:linear-gradient(#6a6a6a,#3c3c3c);padding:10px 16px;font-size:22px;font-weight:700;border-bottom:1px solid #111}
+.hmenu .mi2{display:flex;align-items:center;gap:16px;padding:14px 18px;font-size:26px;cursor:pointer;border-bottom:1px solid #222}
+.hmenu .mi2:last-child{border-bottom:none}
+.hmenu .mi2:active{background:#454a55}
+.hmenu .mi2 img{width:40px;height:40px}
+
+/* shade */
+#shade{position:absolute;left:0;right:0;top:38px;background:#111;border-bottom:3px solid #888;z-index:60;transform:translateY(-130%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:480px;overflow:auto}
+#shade.open{transform:translateY(0)}
+#shade .h{background:linear-gradient(#777,#444);padding:10px 14px;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#shade .h small{font-weight:400;font-size:18px;color:#ddd}
+.n{display:flex;gap:14px;align-items:center;padding:14px;background:linear-gradient(#e8e8e8,#bdbdbd);color:#000;border-bottom:1px solid #777}.n img{width:48px;height:48px}.n b{display:block;font-size:24px}.n small{font-size:20px;color:#333}
+#shade .clr{display:block;margin:10px;padding:10px 20px;font-size:22px;font-family:inherit;border-radius:6px;border:1px solid #666;background:linear-gradient(#777,#444);color:#fff;cursor:pointer}
+
+/* apps */
+#app{background:#000}
+#app .tb{position:absolute;left:0;right:0;top:38px;height:46px;background:linear-gradient(#cfcfcf,#8a8a8a);border-bottom:2px solid #444;font-weight:700;font-size:26px;display:flex;align-items:center;padding:0 10px;text-shadow:0 1px 0 #ddd;color:#000}
+#app .bd{position:absolute;left:0;right:0;top:84px;bottom:0;overflow-y:auto;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:18px;padding:0 18px;min-height:78px;border-bottom:1px solid #333;font-size:28px;cursor:pointer}.row:active{background:#334}
+.row img{width:44px;height:44px;flex:0 0 44px}.row small{display:block;font-size:20px;color:#999}
+.sect{background:#333;padding:6px 14px;font-size:20px;color:#bbb}
+.btn{background:linear-gradient(#777,#3a3a3a);border:1px solid #111;border-radius:8px;color:#fff;font-family:inherit;font-size:26px;padding:12px 24px;cursor:pointer}.btn.g{background:linear-gradient(#7cc43c,#3d7a14)}.btn.r{background:linear-gradient(#d66,#933)}.btn:active{filter:brightness(.8)}
+.fld{background:#fff;color:#000;border:2px solid #888;border-radius:6px;font-family:inherit;font-size:26px;padding:10px 12px;outline:none}
+
+/* on-screen keyboard (Cupcake introduced it) */
+.osk{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#424242,#1e1e1e);padding:8px 6px 10px;z-index:12;border-top:2px solid #000}
+.osk .kr{display:flex;gap:5px;justify-content:center;margin:5px 0}
+.osk button{flex:1;max-width:44px;height:58px;border-radius:7px;border:1px solid #000;background:linear-gradient(#777,#3c3c3c);color:#fff;font-size:26px;font-family:inherit;cursor:pointer;text-shadow:0 1px 1px #000}
+.osk button:active{background:linear-gradient(#a4c639,#5e7a1e)}
+.osk button.wide{max-width:220px;flex:6}
+.gal div{position:relative}
+.ply{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;text-shadow:0 2px 8px #000;background:rgba(0,0,0,.28)}
+/* dialer: real AOSP 9-patch textures */
+.dd{height:96px;background:url(assets/apps/btn_dial_textfield_normal.png) 0 0/100% 100%;font-size:44px;text-align:right;padding:24px 26px;word-break:break-all;color:#fff}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);flex:1}
+.dg button{border:none;background:url(assets/apps/btn_dial_normal.png) 0 0/100% 100% no-repeat;color:#fff;font-family:inherit;font-size:44px;cursor:pointer;text-shadow:0 1px 2px #000}
+.dg button small{display:block;font-size:14px;color:#bbb;letter-spacing:3px}
+.dg button:active{background-image:url(assets/apps/btn_dial_pressed.png)}
+.da{display:flex;gap:10px;padding:10px;background:#0d0d0d}.da .btn{flex:1}
+
+/* contacts: real AOSP avatars */
+.ct{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid #333;font-size:28px;cursor:pointer;background:#0a0a0a}
+.ct:active{background:#2c3646}
+.ct .av{width:62px;height:62px;flex:0 0 62px}
+.ct small{display:block;color:#999;font-size:20px}
+
+/* messaging: 2.1 conversation rows (pre-bubble era) */
+.th{flex:1;overflow-y:auto;background:#000}
+.mr{display:flex;gap:14px;padding:14px;border-bottom:1px solid #232323}
+.mr img{width:52px;height:52px;flex:0 0 52px;margin-top:2px}
+.mr .who{font-size:22px;font-weight:700;color:#eee}
+.mr .who span{float:right;font-weight:400;font-size:17px;color:#777}
+.mr .tx{font-size:24px;color:#c8c8c8;margin-top:4px;line-height:1.35}
+.mr.me .who{color:#a5d36a}
+.mi{display:flex;gap:8px;padding:10px;background:#1c1c1c;border-top:1px solid #333}.mi .fld{flex:1}
+
+/* browser */
+.bar{display:flex;gap:8px;padding:8px;background:#ccc}.bar .fld{flex:1;font-size:22px}
+.pg{flex:1;background:#fff;color:#222;padding:30px 20px;overflow:auto}.pg .gg{font-size:64px;text-align:center;margin:30px 0;font-weight:700;letter-spacing:-2px}.pg .gg b:nth-child(1){color:#3366cc}.pg .gg b:nth-child(2){color:#dc3912}.pg .gg b:nth-child(3){color:#ff9900}.pg .gg b:nth-child(4){color:#3366cc}.pg .gg b:nth-child(5){color:#109618}.pg .gg b:nth-child(6){color:#dc3912}
+.pg p{font-size:22px;line-height:1.5;margin-bottom:12px;color:#444}
+
+/* calc */
+.cd{height:110px;background:#111;font-size:56px;text-align:right;padding:28px 20px;border-bottom:2px solid #333;word-break:break-all}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);flex:1}.cg button{border:1px solid #222;background:linear-gradient(#555,#222);color:#fff;font-family:inherit;font-size:38px;cursor:pointer}.cg .o{background:linear-gradient(#e89a2a,#a8620c)}.cg .e{background:linear-gradient(#7cc43c,#3d7a14)}.cg button:active{filter:brightness(1.4)}
+
+/* camera: real shutter art + real click sound */
+.cam{flex:1;position:relative;background:#000 center/cover}
+.cam .vf{position:absolute;inset:0;background:
+  linear-gradient(rgba(255,255,255,.14),transparent 1px) 0 33.3%/100% 33.4% no-repeat,
+  linear-gradient(rgba(255,255,255,.14),transparent 1px) 0 66.6%/100% 33.4% no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.14),transparent 1px) 33.3% 0/33.4% 100% no-repeat,
+  linear-gradient(90deg,rgba(255,255,255,.14),transparent 1px) 66.6% 0/33.4% 100% no-repeat}
+.sh{background:linear-gradient(#1a1a1a,#050505);display:flex;justify-content:center;padding:12px;border-top:1px solid #2a2a2a}
+.sh button{width:92px;height:92px;border:none;background:url(assets/apps/btn_shutter_normal.png) center/contain no-repeat;cursor:pointer}
+.sh button:active{background-image:url(assets/apps/btn_shutter_pressed.png)}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#000;flex:1;align-content:start}.gal div{aspect-ratio:1;background:#222 center/cover;border:2px solid #e8e8e8;cursor:pointer}
+.vw{position:absolute;inset:0;background:#000 center/contain no-repeat;z-index:5}
+
+/* alarm clock: real AOSP analog art */
+.al{padding:26px 20px;text-align:center;flex:1}
+.al .acwrap{position:relative;width:230px;height:230px;margin:6px auto 10px}
+.al .acwrap img{position:absolute;top:0;width:100%;height:100%}
+.al .acwrap .hH,.al .acwrap .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
+.al .big{font-size:52px;font-weight:700;margin-top:8px}
+.alrow{display:flex;align-items:center;justify-content:space-between;border:1px solid #333;border-radius:10px;padding:12px 16px;margin:10px 30px;font-size:28px;background:#0c0c0c}
+
+/* wallpaper picker */
+.wp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}.wp div{aspect-ratio:2/3;background:center/cover;border:4px solid transparent;cursor:pointer;border-radius:4px}.wp div.s{border-color:#8cc63f}
+
+/* egg */
+#egg{background:radial-gradient(ellipse at 50% 100%,#134d22,#020604);z-index:80;cursor:pointer}
+#egg img{position:absolute;left:50%;top:210px;width:180px;height:180px;margin-left:-90px;animation:spin 3s ease-in-out infinite;image-rendering:auto}
+@keyframes spin{50%{transform:rotate(15deg) scale(1.1)}}
+#egg p{position:absolute;bottom:90px;left:0;right:0;text-align:center;color:#bfe6a8;font-size:24px;line-height:1.6}
+#toast{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.94);border:1px solid #666;padding:10px 22px;border-radius:30px;font-size:22px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:95;white-space:nowrap}#toast.s{opacity:1}
+</style>
+</head>
+<body>
+<a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
+<div class="phone">
+  <div class="speaker"></div>
+  <div class="screen" id="screen">
+    <div id="cv">
+      <div class="layer on" id="boot"><svg viewBox="0 0 256 64"><defs><mask id="bm"><image href="assets/boot/android-logo-mask.png" width="256" height="64"/></mask><linearGradient id="bg1" x1="0" y1="0" x2="0.5" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#2a2a2a"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs><image href="assets/boot/android-logo-mask.png" width="256" height="64" opacity=".18"/><rect width="256" height="64" fill="url(#bg1)" mask="url(#bm)"/></svg></div>
+      <div class="layer" id="lock">
+        <div class="bg" id="lockbg"></div><div class="dim"></div>
+        <div class="time" id="lt">9:41</div><div class="date" id="ld"></div><div class="car" data-i="car">OS Rewind Wireless</div>
+        <div class="slider" id="sl"><div class="knob" id="kn"><img src="assets/fw/ic_lock_idle_lock.png" alt=""></div><div class="txt" data-i="slide">Slide to unlock</div></div>
+        <div class="emg" data-i="emg">Emergency call</div>
+      </div>
+      <div class="layer" id="home">
+        <div class="bg" id="hbg"></div>
+        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_menu_search.png" alt=""></div>
+        <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
+        <div id="shortcuts"></div>
+        <div class="hint" data-i="hint">Tap the tab below for all applications</div>
+        <div id="tab"><i></i><i></i><i></i></div>
+        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
+        <div class="hmenu" id="hmenu"></div>
+      </div>
+      <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
+      <div class="layer" id="egg"><img src="assets/fw/sym_def_app_icon.png" alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
+      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
+      <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
+      <div id="toast"></div>
+    </div>
+    <div class="glare"></div>
+  </div>
+  <div class="keys">
+    <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
+  </div>
+</div>
+<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LS='osrw_v15a';
+let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
+const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
+const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
+
+/* real AOSP sounds (ship unlocked after first user gesture) */
+const AU={tick:'assets/audio/Effect_Tick.ogg',sms:'assets/audio/F1_New_SMS.ogg',cam:'assets/audio/camera_click.ogg',alarm:'assets/audio/Alarm_Classic.ogg'};
+function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});}catch(e){}}
+
+/* scale canvas */
+function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+addEventListener('resize',fit);
+
+/* i18n */
+const T={en:{car:'OS Rewind Wireless',slide:'Slide to unlock',emg:'Emergency call',hint:'Tap the tab below for all applications',notifs:'Notifications',clear:'Clear notifications',
+ egg:'You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.',welcome:'Welcome to 2009',welcomesub:'Android 1.5 Cupcake is running.',none:'No notifications',na:'Not available in this museum',
+ ringing:'Alarm',saved:'Picture saved',calling:'Calling...',end:'End',call:'Call',send:'Send',go:'Go',setalarm:'Set alarm',reset:'Phone reset. Restarting...',
+ reply:'Nice! Call me later :)',hi:'Hi! Trying out this new phone thing',net:'The museum has no internet. In 2008 this page would crawl in over 3G.',
+ tapsleft:'{n} more taps to the launch pad',searchhint:'Search',addhome:'Add to Home screen',shortcuts:'Shortcuts',widgets:'Widgets',wallpapers:'Wallpapers',
+ analog:'Analog clock',search:'Search',settings:'Settings',newmsg:'New message',me:'Me',menu:'Add',copied:'Text copied',vidsaved:'Video saved',power:'Power control',listening:'Listening...',silent:'Slide for sound off'},
+ bn:{car:'ওএস রিওইন্ড ওয়্যারলেস',slide:'আনলক করতে স্লাইড করো',emg:'জরুরি কল',hint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',notifs:'নোটিফিকেশন',clear:'নোটিফিকেশন মুছো',
+ egg:'লঞ্চ প্যাড খুঁজে পেয়েছ!<br>একদম শূন্য থেকে বানানো।<br>ফিরতে যেকোনো জায়গায় চাপ দাও।',welcome:'২০০৯ এ স্বাগতম',welcomesub:'Android 1.5 চলছে।',none:'কোনো নোটিফিকেশন নেই',na:'এই মিউজিয়ামে নেই',
+ ringing:'অ্যালার্ম',saved:'ছবি সেভ হয়েছে',calling:'কল হচ্ছে...',end:'শেষ',call:'কল',send:'পাঠাও',go:'যাও',setalarm:'অ্যালার্ম দাও',reset:'ফোন রিসেট। আবার চালু হচ্ছে...',
+ reply:'সুন্দর! পরে ফোন করিস :)',hi:'হাই! নতুন ফোনটা ট্রাই করছি',net:'মিউজিয়ামে ইন্টারনেট নেই। ২০০৮ এ এই পেজ ৩জিতে ধীরে আসত।',tapsleft:'লঞ্চ প্যাড থেকে আর {n} ট্যাপ',
+ searchhint:'সার্চ',addhome:'হোম স্ক্রিনে যোগ করো',shortcuts:'শর্টকাট',widgets:'উইজেট',wallpapers:'ওয়ালপেপার',analog:'অ্যানালগ ঘড়ি',search:'সার্চ',settings:'সেটিংস',newmsg:'নতুন মেসেজ',me:'আমি',menu:'যোগ',copied:'টেক্সট কপি হয়েছে',vidsaved:'ভিডিও সেভ হয়েছে',power:'পাওয়ার কন্ট্রোল',listening:'শুনছি...',silent:'সাউন্ড বন্ধ করতে স্লাইড'}};
+const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
+function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
+
+/* apps registry */
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
+const nm=a=>S.lang==='bn'?a[2]:a[1];
+const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
+
+/* layers */
+const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')};let cur='boot';
+function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');hmenu(false);}
+function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
+const pad=n=>n<10?'0'+n:''+n;
+function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
+  $('st').textContent=hm+' '+ap;$('lt').textContent=hm;
+  const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
+  document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
+  document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
+  const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
+  if(S.alarm&&hm===S.alarm.replace(/^0/,'')){const a=S.alarm;S.alarm=null;save();ring(a);}}
+setInterval(tickClock,1000);
+
+/* notifications */
+let N=[];
+function pushN(icon,title,sub,silent){N.push({icon,title,sub});rn();if(!silent)snd('sms');}
+function rn(){const l=$('nl');l.innerHTML='';if(!N.length){l.innerHTML='<div class="n" style="background:#222;color:#aaa">'+t('none')+'</div>';}
+  N.forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<img src="assets/status/'+n.icon+'.png" alt=""><span><b>'+n.title+'</b><small>'+n.sub+'</small></span>';l.appendChild(d);});
+  $('sbl').innerHTML=N.map(n=>'<img src="assets/status/'+n.icon+'.png" alt="">').join('');
+  $('sba').innerHTML=S.alarm?'<img src="assets/status/stat_notify_alarm.png" alt="" style="width:38px;height:38px">':'';}
+$('sb').onclick=()=>{$('shade').classList.toggle('open');snd('tick');};
+$('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
+function ring(a){pushN('stat_notify_alarm',t('ringing'),a,true);snd('alarm');$('shade').classList.add('open');}
+
+/* boot / lock */
+function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
+function unlock(){snd('tick');show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
+(function(){const kn=$('kn'),sl=$('sl');let dr=false,x0=0;
+  const scale=()=>$('screen').clientWidth/480;
+  kn.addEventListener('pointerdown',e=>{dr=true;x0=e.clientX;kn.setPointerCapture(e.pointerId);});
+  kn.addEventListener('pointermove',e=>{if(!dr)return;const dx=Math.max(0,Math.min((e.clientX-x0)/scale(),sl.clientWidth-110));kn.style.transform='translateX('+dx+'px)';kn.dataset.dx=dx;});
+  const up=()=>{if(!dr)return;dr=false;if((+kn.dataset.dx||0)>sl.clientWidth-200){kn.style.transform='';kn.dataset.dx=0;unlock();}else{kn.style.transition='transform .25s';kn.style.transform='';setTimeout(()=>kn.style.transition='',260);kn.dataset.dx=0;}};
+  kn.addEventListener('pointerup',up);kn.addEventListener('pointercancel',up);})();
+
+/* home menus (long-press + MENU key) */
+function hmenu(open,items,title){const m=$('hmenu');if(!open){m.classList.remove('open');return;}
+  m.innerHTML='<div class="hh">'+title+'</div>';items.forEach(([ic,tx,fn])=>{const d=document.createElement('div');d.className='mi2';d.innerHTML=(ic?'<img src="assets/fw/'+ic+'.png" alt="">':'')+tx;
+    d.onclick=()=>{hmenu(false);fn();};m.appendChild(d);});m.classList.add('open');}
+$('kMenu').onclick=()=>{if(cur==='lock'){unlock();return;}
+  if(cur==='home'){snd('tick');hmenu(true,[
+    ['ic_menu_add',t('addhome'),()=>addHomeMenu()],
+    ['ic_menu_gallery',t('wallpapers'),()=>wallpaperSub()],
+    ['ic_menu_preferences',t('settings'),()=>openApp('settings')]],'OS Rewind Magic');
+  }else if(cur==='app')toast(t('na'));};
+function addHomeMenu(){hmenu(true,[
+  ['ic_menu_add',t('shortcuts'),()=>toast(t('na'))],
+  ['ic_menu_compose',t('widgets')+' - '+t('analog'),()=>{S.wclock=!S.wclock;save();placeWidget();toast(t('analog')+' '+(S.wclock?'ON':'OFF'));}],
+  ['ic_menu_gallery',t('wallpapers'),()=>{wallpaperSub();}]],t('addhome'));}
+let lpT=null;
+$('home').addEventListener('pointerdown',e=>{if(e.target.closest('.sc,#tab,#drawer,#wsearch,.aclock,.hmenu'))return;
+  lpT=setTimeout(()=>{addHomeMenu();snd('tick');},600);});
+['pointerup','pointermove','pointercancel'].forEach(ev=>$('home').addEventListener(ev,()=>clearTimeout(lpT)));
+$('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='home'){$('drawer').classList.remove('open');hmenu(false);}};
+$('kBack').onclick=()=>{if($('hmenu').classList.contains('open')){hmenu(false);return;}
+  if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))$('drawer').classList.remove('open');};
+$('kEnd').onclick=()=>{save();show('lock');};
+$('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
+$('egg').onclick=()=>show('home');
+$('wsearch').onclick=()=>{snd('tick');openApp('browser');};
+function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';}
+$('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
+
+/* home + drawer */
+function build(){const s=$('shortcuts');s.innerHTML='';
+  [['phone',30,120],['contacts',170,120],['messaging',30,300],['browser',170,300]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
+  const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
+$('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
+function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
+
+/* app framework */
+let back=null;
+const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
+let presetNum=null,wallSub=false;
+function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+function wallpaperSub(){wallSub=true;openApp('settings');}
+const B={};
+
+function osk(input){const k=el('div','osk');
+  ['1234567890','qwertyuiop','asdfghjkl','<zxcvbnm.','_'].forEach(rw=>{const r=el('div','kr');
+    rw.split('').forEach(ch=>{let lb=ch;if(ch==='<')lb='&#9003;';if(ch==='_')lb='space';const b2=el('button',ch==='_'?'wide':'',lb);
+      b2.onpointerdown=e=>e.preventDefault();
+      b2.onclick=()=>{snd('tick');if(ch==='<')input.value=input.value.slice(0,-1);else if(ch==='_')input.value+=' ';else input.value+=ch;};
+      r.appendChild(b2);});k.appendChild(r);});return k;}
+
+B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=el('div','dg');
+  [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(([k,s])=>{const x=el('button','',k+(s?'<small>'+s+'</small>':''));x.onclick=()=>{snd('tick');n+=k;d.textContent=n;};g.appendChild(x);});
+  const a=el('div','da');const c=el('button','btn g',t('call'));const de=el('button','btn','&#9003;');de.onclick=()=>{n=n.slice(0,-1);d.textContent=n;};
+  c.onclick=()=>{if(!n)return;snd('tick');b.innerHTML='';const v=el('div','',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:90px"><img src="assets/apps/picture_unknown.png" style="width:120px;height:120px" alt=""><div style="font-size:26px;color:#aaa">${t('calling')}</div><div style="font-size:50px">${n}</div></div>`);
+    const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
+  a.append(c,de);b.append(d,g,a);};
+
+B.contacts=b=>{CONTACTS.forEach(([n,num,av])=>{
+  const r=el('div','ct','<img class="av" src="assets/apps/ic_contact_picture'+(av>1?'_'+av:'')+'.png" alt=""><div>'+n+'<small>'+num+'</small></div>');
+  r.onclick=()=>{snd('tick');presetNum=num;openApp('phone');};b.appendChild(r);});};
+
+B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','th');
+  const now=()=>{const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(d.getMinutes())+' '+ap;};
+  const r=()=>{th.innerHTML='';S.msgs.forEach(m=>{const row=el('div','mr'+(m.m?' me':''),
+    '<img src="assets/apps/ic_contact_picture'+(m.m?'_3':'_2')+'.png" alt=""><div style="flex:1"><div class="who">'+(m.m?t('me'):(m.w||'Rafi'))+'<span>'+(m.at||'')+'</span></div><div class="tx"></div></div>');
+    row.querySelector('.tx').textContent=m.x;th.appendChild(row);});th.scrollTop=th.scrollHeight;};r();
+  const bar=el('div','mi');const i=el('input','fld');i.placeholder='SMS';const s=el('button','btn g',t('send'));
+  const go=()=>{const v=i.value.trim();if(!v)return;S.msgs.push({m:1,x:v,at:now()});save();i.value='';r();snd('tick');
+    setTimeout(()=>{S.msgs.push({m:0,x:t('reply'),at:now()});save();r();pushN('stat_notify_chat',t('newmsg'),'Rafi');},1400);};
+  s.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};bar.append(i,s);b.append(th,bar);b.style.bottom='360px';$('app').appendChild(osk(i));};
+
+B.browser=b=>{const bar=el('div','bar');const i=el('input','fld');i.value='www.google.com';const g=el('button','btn',t('go'));bar.append(i,g);
+  const pg=el('div','pg');const r=q=>{pg.innerHTML='<div class="gg"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>'+(q&&q!=='www.google.com'?'<p>'+q.replace(/</g,'&lt;')+'</p>':'')+'<p>'+t('net')+'</p><p>3G &middot; 236 kbps</p>';};r('');
+  g.onclick=()=>r(i.value);i.onkeydown=e=>{if(e.key==='Enter')r(i.value);};b.append(bar,pg);b.style.bottom='360px';$('app').appendChild(osk(i));let cpt=null;pg.addEventListener('pointerdown',()=>{cpt=setTimeout(()=>toast(t('copied')),600);});['pointerup','pointermove','pointercancel'].forEach(ev=>pg.addEventListener(ev,()=>clearTimeout(cpt)));};
+
+B.calculator=b=>{let x='';const d=el('div','cd','0');const g=el('div','cg');
+  ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','&#9003;','='].forEach(k=>{const e=el('button','',k);if('/*-+'.includes(k))e.className='o';if(k==='=')e.className='e';
+    e.onclick=()=>{snd('tick');if(k==='C')x='';else if(k==='&#9003;')x=x.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent='Error';return;}}else x+=k;d.textContent=x||'0';};g.appendChild(e);});
+  b.append(d,g);};
+
+B.alarmclock=b=>{const w=el('div','al');
+  w.innerHTML='<div class="acwrap"><img src="assets/clock/clock_dial.png" alt=""><img class="hH" src="assets/clock/clock_hour.png" alt=""><img class="hM" src="assets/clock/clock_minute.png" alt=""></div><div class="big" id="liveclock"></div>';
+  const i=el('input','fld');i.type='time';const s=el('button','btn g',t('setalarm'));
+  s.onclick=()=>{if(!i.value)return;S.alarm=i.value;save();rn();toast(i.value);snd('tick');};
+  w.append(i,s);if(S.alarm){const r2=el('div','alrow','<span>'+S.alarm+'</span><span style="color:#8cc63f">ON</span>');w.appendChild(r2);}
+  b.appendChild(w);tickClock();};
+
+B.camera=b=>{let mode='photo';const c=el('div','cam');c.style.backgroundImage='url("'+wpu(S.wall)+'")';c.appendChild(el('div','vf'));const f=el('div','fl');c.appendChild(f);
+  const rec=el('div','','&#9679; REC <span id="rect">0:00</span>');rec.style.cssText='position:absolute;top:16px;left:16px;color:#f44;font-size:26px;display:none;text-shadow:0 1px 3px #000';c.appendChild(rec);
+  
+  const sh=el('div','sh');sh.style.justifyContent='space-between';const tog=el('button','btn','Video');tog.style.cssText='align-self:center;font-size:20px;padding:10px 18px;margin-left:10px';
+  tog.onclick=()=>{snd('tick');mode=mode==='photo'?'video':'photo';tog.textContent=mode==='photo'?'Video':'Photo';bt.style.filter=mode==='video'?'hue-rotate(310deg) saturate(1.6)':'';};
+  const bt=el('button');
+  bt.onclick=()=>{if(mode==='photo'){snd('cam');f.style.transition='none';f.style.opacity=.9;setTimeout(()=>{f.style.transition='opacity .4s';f.style.opacity=0;},60);S.shots.push(S.wall);save();toast(t('saved'));}
+    else{snd('cam');rec.style.display='block';let sec=0;const rt=rec.querySelector('#rect');const iv=setInterval(()=>{sec++;rt.textContent='0:0'+sec;},1000);setTimeout(()=>{clearInterval(iv);rec.style.display='none';S.vids.push(S.wall);save();toast(t('vidsaved'));},2600);}};
+  sh.appendChild(tog);sh.appendChild(bt);b.append(c,sh);};
+
+B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots);
+  const view=(i,vid)=>{snd('tick');const v=el('div','vw');v.style.backgroundImage='url("'+wpu(i)+'")';if(vid)v.innerHTML='<div class="ply">&#9654;</div>';v.onclick=()=>{v.remove();back=null;};b.appendChild(v);back=()=>{v.remove();back=null;};};
+  all.forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>view(i,false);g.appendChild(d);});
+  (S.vids||[]).forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.innerHTML='<div class="ply">&#9654;</div>';d.onclick=()=>view(i,true);g.appendChild(d);});b.appendChild(g);};
+
+/* settings */
+B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
+  const na=()=>toast(t('na'));const bn=S.lang==='bn';
+  R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
+  R('sound_display',bn?'সাউন্ড ও ডিসপ্লে':'Sound & display',()=>sub('wall'));R('security',bn?'লোকেশন ও সিকিউরিটি':'Location & security',na);
+  R('applications',bn?'অ্যাপ্লিকেশন':'Applications',na);R('sync',bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync',na);R('privacy',bn?'প্রাইভেসি':'Privacy',()=>sub('priv'));
+  R('storage',bn?'SD কার্ড ও ফোন স্টোরেজ':'SD card & phone storage',na);R('date_time',bn?'তারিখ ও সময়':'Date & time',na);R('language',bn?'ভাষা বাছাই':'Select language',()=>sub('lang'));
+  R('about',bn?'ফোন সম্পর্কে':'About phone',()=>sub('about'));
+  if(wallSub){wallSub=false;sub('wall');}
+  function sub(w){b.innerHTML='';back=()=>openApp('settings');
+    if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
+    if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
+      const rows=[[bn?'মডেল':'Model','OS Rewind Magic'],[bn?'Android ভার্সন':'Android version','1.5'],[bn?'বিল্ড':'Build number','cupcake-2009'],[bn?'কার্নেল':'Kernel version','2.6.27'],['Baseband','n/a']];
+      rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});}}};
+
+/* init */
+function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
+  const h=location.hash.slice(1);
+  if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
+  else if(h.startsWith('app-')){show('home');openApp(h.slice(4));}else if(h==='shade'){show('home');pushN('stat_notify_chat',t('welcome'),t('welcomesub'),true);$('shade').classList.add('open');}
+  else if(h==='menu'){show('home');addHomeMenu();}
+  else if(h.startsWith('wall')){show('home');openApp('settings');}
+  else boot();}
+init();
+</script>
+</body>
+</html>
