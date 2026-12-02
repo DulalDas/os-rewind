@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android 4.4 KitKat — OS Rewind</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:#0a0e16;font-family:Roboto,'Droid Sans',Helvetica,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:12px 10px 24px;color:#e8eef4}
+.crumb{color:#8a97ab;font-size:13px;letter-spacing:2px;text-decoration:none;margin-bottom:10px}
+.phone{width:min(94vw,400px);width:min(94vw,400px,calc((100svh - 190px)*0.52));background:linear-gradient(170deg,#14161a,#0a0b0d 50%,#0e1013);border-radius:30px 30px 30px 30px;
+ padding:4.5% 3% 3%;box-shadow:0 24px 70px rgba(0,0,0,.8),inset 0 0 0 2px #26292e;position:relative}
+.speaker{width:18%;height:6px;border-radius:3px;background:#000;box-shadow:inset 0 1px 2px #333;margin:0 auto 8px}
+.scr{position:relative;aspect-ratio:360/640;background:#000;border-radius:3px;overflow:hidden;
+ box-shadow:0 0 0 1.5px #000,inset 0 0 30px rgba(0,0,0,.6)}
+.scaler{width:360px;height:640px;position:absolute;top:0;left:0;transform-origin:0 0}
+.devname{color:#c8cfd8;font-size:11px;letter-spacing:2px;text-align:center;margin-top:9px;font-weight:500}
+.foot{max-width:640px;color:#6b7686;font-size:12px;line-height:1.5;margin-top:10px;text-align:center}
+.foot a{color:#33b5ff}
+/* ---------- shared screen layers ---------- */
+.wall{position:absolute;inset:0;background-size:cover;background-position:center}
+.layer{position:absolute;inset:0;display:none}
+.layer.on{display:block}
+/* status bar */
+#sb{position:absolute;top:0;left:0;right:0;height:25px;z-index:50;display:flex;align-items:center;
+ padding:0 6px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0))}
+#sb .r{margin-left:auto;display:flex;align-items:center;gap:4px}
+#sb img{height:17px}
+#sb .t{font-size:14px;font-weight:500;color:#fff}
+/* nav bar */
+#nav{position:absolute;left:0;right:0;bottom:0;height:48px;z-index:50;display:flex;align-items:center;
+ justify-content:space-around;background:rgba(10,12,16,.65)}
+#nav button{all:unset;cursor:pointer;width:64px;height:100%;display:flex;align-items:center;justify-content:center}
+#nav img{height:22px;}
+#nav button:active img{filter:drop-shadow(0 0 6px #ffffff) brightness(1.3)}
+/* ---------- lock ---------- */
+#lock{z-index:60;}
+#lock .ltime{position:absolute;top:56px;left:22px;font-size:64px;font-weight:300;color:#fff;
+ text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#lock .ldate{position:absolute;top:126px;left:24px;font-size:15px;color:#eee;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#lock .lcar{position:absolute;top:148px;left:24px;font-size:13px;color:#ccc;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ring{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:190px;height:190px;cursor:pointer}
+.ring .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:pulse 2s infinite}
+.ring .pulse.p2{animation-delay:1s}
+@keyframes pulse{0%{transform:scale(.35);opacity:0}40%{opacity:.85}100%{transform:scale(1.15);opacity:0}}
+.ring .disc{position:absolute;inset:41%;border-radius:50%;background:rgba(20,30,40,.75);
+ border:2px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(51,181,229,.6)}
+.ring .disc svg{width:50%;height:50%;fill:#fff}
+.unlockhint{position:absolute;left:0;right:0;top:calc(62% + 100px);text-align:center;color:#ddd;font-size:13px;
+ text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* ---------- home ---------- */
+#qsb{position:absolute;top:31px;left:8px;right:8px;height:42px;display:flex;align-items:center;gap:8px;
+ padding:0 12px;background:rgba(255,255,255,.94);border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#qsb .g{font-size:17px;font-weight:500;color:#4285f4}
+#qsb .ph{font-size:15px;color:#888}
+#qsb .mic{margin-left:auto;height:22px;filter:grayscale(1) brightness(.4)}
+#home .icons{position:absolute;top:86px;left:0;right:0;bottom:140px;display:grid;
+ grid-template-columns:repeat(4,1fr);grid-auto-rows:86px;align-content:start}
+.ai{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.ai img{width:52px;height:52px}
+.ai span{font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+/* dock */
+#dock{position:absolute;left:0;right:0;bottom:48px;height:64px;display:flex;align-items:center;
+ justify-content:space-around;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28))}
+#dock .di{cursor:pointer;display:flex;align-items:center;justify-content:center}
+#dock .di img{width:50px;height:50px}
+#dock #allappsBtn img{}
+/* ---------- drawer ---------- */
+#drawer{z-index:40;background:rgba(255,255,255,.97)}
+#dtabs{position:absolute;top:25px;left:0;right:0;height:40px;display:flex;border-bottom:1px solid #e0e0e0}
+#dtabs div{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:1px;color:#777}
+#dtabs .on{border-bottom:3px solid #4285f4;color:#4285f4}
+#dgrid{position:absolute;top:68px;left:0;right:0;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr);
+ grid-auto-rows:92px;align-content:start;padding:6px 4px;overflow:hidden}
+#dgrid .ai img{width:56px;height:56px}
+#dgrid .ai span{color:#333;text-shadow:none}
+#ddots{position:absolute;bottom:52px;left:0;right:0;display:flex;gap:8px;justify-content:center}
+#ddots i{width:6px;height:6px;border-radius:50%;background:#556}
+#ddots i.on{background:#ffffff;box-shadow:0 0 6px #ffffff}
+/* ---------- app view ---------- */
+#appv{z-index:45;background:#10151c}
+#abar{height:52px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#f5f5f5;border-bottom:1px solid #ddd}
+#abar .ttl{font-size:19px;font-weight:400;color:#333}
+#abody{position:absolute;top:52px;left:0;right:0;bottom:48px;overflow:hidden;background:#f0f0f0;color:#111}
+/* calculator */
+.calc{height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1px;background:#d8d8d8}
+.calc .dsp{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;
+ font-size:40px;font-weight:300;background:#fff;border-bottom:1px solid #ccc}
+.calc button{all:unset;background:#fafafa;font-size:22px;text-align:center;cursor:pointer;color:#222}
+.calc button:active{background:#cce8f6}
+/* dialer */
+.dial{height:100%;display:flex;flex-direction:column;background:#fff}
+.dial .num{padding:14px;font-size:30px;text-align:center;min-height:62px;color:#111}
+.dial .pad{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+.dial .pad button{all:unset;text-align:center;font-size:24px;color:#333;cursor:pointer;border-top:1px solid #e3e3e3;border-left:1px solid #e3e3e3}
+.dial .pad button small{display:block;font-size:10px;letter-spacing:2px;color:#999}
+.dial .pad button:active{background:#cce8f6}
+.dial .callbtn{height:52px;background:#2d9d47;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
+/* messages */
+.mlist{background:#fff;height:100%}
+.mrow{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #e6e6e6;cursor:pointer}
+.mrow .av{width:42px;height:42px;border-radius:50%;background:#9fc5e8;display:flex;align-items:center;justify-content:center;font-weight:600;color:#234}
+.mrow .tx .n{font-weight:600;font-size:15px}
+.mrow .tx .p{font-size:13px;color:#777}
+/* contacts */
+.clist2{background:#fff;height:100%}
+.crow2{display:flex;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid #e6e6e6;font-size:16px}
+.crow2 .av{width:38px;height:38px;border-radius:50%;background:#b7d3ec;display:flex;align-items:center;justify-content:center;color:#234;font-weight:600}
+/* settings */
+.slist{background:#f0f0f0;height:100%;padding-top:6px}
+.shead{font-size:13px;color:#777;padding:10px 16px 4px;text-transform:uppercase;letter-spacing:.5px}
+.srow{background:#fff;border-top:1px solid #e3e3e3;padding:13px 16px;font-size:16px}
+.srow:last-child{border-bottom:1px solid #e3e3e3}
+/* clock */
+.bigc{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#10151c;color:#fff}
+.bigc .t{font-size:64px;font-weight:300}
+.bigc .d{color:#9ab;margin-top:6px}
+/* browser */
+.brow2{height:100%;display:flex;flex-direction:column;background:#fff}
+.burl2{display:flex;gap:8px;padding:8px;border-bottom:1px solid #ddd}
+.burl2 .u{flex:1;border:1px solid #ccc;border-radius:2px;padding:6px 10px;color:#555;font-size:13px}
+.bpage2{flex:1;display:flex;align-items:center;justify-content:center;color:#888;font-size:14px;padding:0 20px;text-align:center}
+/* camera */
+.cam2{height:100%;background:#000;position:relative}
+.cam2 .vf{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(120,170,255,.16),transparent 45%),#04060a}
+.cam2 .sh{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;
+ border:3px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cam2 .sh i{width:40px;height:40px;border-radius:50%;background:#fff;opacity:.85}
+/* gallery */
+.gal2{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#111;height:100%;padding:3px;align-content:start}
+.gal2 .th{aspect-ratio:1;background-size:cover;background-position:center;cursor:pointer}
+/* ---------- shade ---------- */
+#shade{position:absolute;top:0;left:0;right:0;bottom:48px;z-index:55;display:none;flex-direction:column;background:rgba(245,245,245,.98)}
+#shade.on{display:flex}
+#shade .sh-h{padding:12px 14px;font-size:15px;display:flex;color:#333}
+#shade .sh-h small{margin-left:auto;color:#999}
+#shade .nrow{display:flex;gap:10px;padding:12px 14px;border-top:1px solid rgba(120,150,180,.25);font-size:14px;align-items:center}
+#shade .nrow img{width:28px;height:28px}
+/* ---------- eggs ---------- */
+#egg{z-index:70;background:#0b0d12;cursor:pointer}
+.eggnyan{position:absolute;inset:0;overflow:hidden;background:#024}
+.nyancat{position:absolute;top:38%;left:20%;animation:fly 4s linear infinite}
+@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(30px,-16px)}50%{transform:translate(60px,0)}75%{transform:translate(30px,16px)}100%{transform:translate(0,0)}}
+.rainbow{position:absolute;top:47%;left:-10%;width:34%;height:34px;background:repeating-linear-gradient(0deg,#f00 0 6px,#f90 6px 12px,#ff0 12px 18px,#0c0 18px 24px,#06f 24px 30px,#909 30px 36px);
+ animation:rb .8s linear infinite;opacity:.9}
+@keyframes rb{to{background-position:0 36px}}
+.droidbody{width:74px;height:56px;background:#a4c639;border-radius:14px 14px 8px 8px;position:relative;margin-left:270%}
+.droidbody:before{content:"";position:absolute;top:-16px;left:12px;right:12px;height:22px;background:#a4c639;border-radius:12px 12px 0 0}
+.droidbody:after{content:"• •";position:absolute;top:-12px;left:0;right:0;text-align:center;color:#123;font-size:13px;letter-spacing:8px}
+.eggcap2{position:absolute;bottom:8%;left:0;right:0;text-align:center;color:#9fd8ff;letter-spacing:2px;font-size:13px}
+.beans{position:absolute;inset:0;background:linear-gradient(#fdfdfd,#e8eef4);overflow:hidden}
+.bean{position:absolute;width:44px;height:32px;border-radius:50%;box-shadow:inset -4px -5px 8px rgba(0,0,0,.25);animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.kk{background:#2b2f36;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kk .klogo{font-size:120px;font-weight:700;color:#fff;text-shadow:0 0 30px rgba(255,255,255,.25);letter-spacing:2px}
+.kk .kt{color:#c33;letter-spacing:6px;margin-top:8px;font-size:15px}
+.kk .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:26px;width:80%}
+.kk .tiles i{aspect-ratio:1;border-radius:3px;animation:tileflip 3s infinite}
+@keyframes tileflip{0%,100%{opacity:1}50%{opacity:.35}}
+/* toast */
+#toast{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);background:rgba(20,28,36,.95);color:#eee;
+ padding:8px 16px;border-radius:4px;font-size:13px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none;border:1px solid rgba(120,160,200,.35)}
+@media (orientation:landscape) and (max-height:620px){
+ body{padding-top:6px}
+ .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
+}
+</style>
+</head>
+<body>
+<a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
+<div class="phone">
+  <div class="speaker"></div>
+  <div class="scr" id="scr">
+   <div class="scaler" id="scaler">
+    <div class="wall" id="wall"></div>
+
+    <div class="layer on" id="lock">
+      <div class="ltime" id="lt" style="top:70px;left:0;right:0;text-align:center;font-size:76px">9:41</div>
+      <div class="ldate" id="ld" style="top:160px;left:0;right:0;text-align:center"></div>
+      <div class="lcar" style="top:184px;left:0;right:0;text-align:center">OS Rewind Wireless</div>
+      <div class="unlockhint" style="top:auto;bottom:80px">Swipe to unlock &middot; tap anywhere</div>
+    </div>
+
+    <div class="layer" id="home">
+      <div id="qsb"><span class="g">Google</span><span class="ph">Say "Ok Google"</span><img class="mic" src="assets/icons/mic.png" onerror="this.style.display='none'" alt=""></div>
+      <div class="icons" id="hicons"></div>
+      <div id="dock"></div>
+    </div>
+
+    <div class="layer" id="drawer">
+      <div id="dtabs"><div class="on">Apps</div><div>Widgets</div></div>
+      <div id="dgrid"></div>
+      <div id="ddots"><i class="on"></i><i></i></div>
+    </div>
+
+    <div class="layer" id="appv">
+      <div id="abar"><div class="ttl" id="apptitle">App</div></div>
+      <div id="abody"></div>
+    </div>
+
+    <div class="layer" id="shade">
+      <div class="sh-h"><span id="shcar">OS Rewind Wireless</span><small id="shdate"></small></div>
+      <div class="nrow"><img src="assets/icons/messaging.png" alt=""><div>Android 4.4<div style="color:#8aa;font-size:12px">Welcome to KitKat</div></div></div>
+    </div>
+
+    <div class="layer" id="egg"><div class="kk"><div class="klogo">K</div><div class="kt">KITKAT</div><div class="tiles" id="ktiles"></div><div class="eggcap2" style="color:#889">ANDROID 4.4 &middot; KITKAT</div></div>
+<script>
+(function(){const t=document.getElementById('ktiles');const cols=['#4285f4','#ea4335','#fbbc05','#34a853','#9e9e9e','#ff7043'];
+for(let i=0;i<24;i++){const d=document.createElement('i');d.style.background=cols[i%cols.length];d.style.animationDelay=(i*0.13)+'s';t.appendChild(d);}})();
+</script></div>
+
+    <div id="sb"><div class="r"><img src="assets/status/stat_sys_signal_4_fully.png" alt=""><img src="assets/status/stat_sys_wifi_signal_4_fully.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span class="t" id="st">9:41 AM</span></div></div>
+    <div id="nav">
+      <button id="nb"><img src="assets/nav/ic_sysbar_back.png" alt="Back"></button>
+      <button id="nh"><img src="assets/nav/ic_sysbar_home.png" alt="Home"></button>
+      <button id="nr"><img src="assets/nav/ic_sysbar_recent.png" alt="Recents"></button>
+    </div>
+    <div id="toast"></div>
+   </div>
+  </div>
+  <div class="devname">OS Rewind Nexus 5 &middot; ANDROID 4.4</div>
+</div>
+<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="../index.html#licenses">Licenses &amp; credits</a></div>
+<script>
+const $=id=>document.getElementById(id);
+const ERA={"ver": "4.4", "name": "KitKat", "lockSwipe": true, "dock": ["phone", "contacts", "messaging", "browser"], "homeIcons": ["camera"], "gal": ["wallpaper.jpg", "wp-02.jpg", "wp-03.jpg", "wp-04.jpg", "wp-05.jpg", "wp-08.jpg"]};
+function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);fit();
+$('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
+function tick(){const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');
+ const h12=((h+11)%12)+1,ap=h<12?'AM':'PM';
+ $('st').textContent=h12+':'+m+' '+ap;
+ const lt=$('lt');if(lt)lt.textContent=h12+':'+m;
+ const ld=$('ld');if(ld)ld.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ const sd=$('shdate');if(sd)sd.textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const bt=$('bct');if(bt)bt.textContent=h12+':'+m;}
+tick();setInterval(tick,1000);
+let L='lock';
+function show(x){L=x;
+ ['lock','home','drawer','appv','shade','egg'].forEach(n=>$(n).classList.toggle('on',n===x||(x==='drawer'&&n==='home'&&false)));
+ if(x==='shade'){$('home').classList.add('on');}
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1400);}
+/* nav */
+$('nh').onclick=()=>{homePress();show('home');};
+$('nb').onclick=()=>{if(L==='appv')show('drawer');else if(L==='drawer'||L==='shade'||L==='egg')show('home');};
+$('nr').onclick=()=>toast('No recent apps');
+$('sb').onclick=()=>{if(L==='home')show('shade');};
+/* easter egg: 5 home taps */
+let hc=0,ht=null;
+function homePress(){hc++;clearTimeout(ht);ht=setTimeout(()=>hc=0,1400);if(hc>=5){hc=0;show('egg');}}
+$('egg').onclick=()=>show('home');
+/* lock */
+const ring=$('ring');if(ring)ring.onclick=()=>show('home');
+const lk=$('lock');if(ERA.lockSwipe)lk.onclick=()=>show('home');
+/* apps */
+const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "contacts", "n": "People", "icon": "contacts"}, {"id": "messaging", "n": "Messaging", "icon": "messaging"}, {"id": "browser", "n": "Browser", "icon": "browser"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "settings", "n": "Settings", "icon": "settings"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}];
+const dock=$('dock');
+ERA.dock.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='di';
+ d.innerHTML='<img src="assets/icons/'+a.icon+'.png" alt="'+a.n+'">';d.onclick=()=>openApp(a);dock.appendChild(d);});
+const ab=document.createElement('div');ab.className='di';ab.id='allappsBtn';
+ab.innerHTML='<img src="assets/icons/allapps.png" alt="Apps">';
+ab.onclick=()=>show('drawer');dock.insertBefore(ab,dock.children[2]);
+const hi=$('hicons');
+ERA.homeIcons.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='ai';
+ d.innerHTML='<img src="assets/icons/'+a.icon+'.png" alt=""><span>'+a.n+'</span>';d.onclick=()=>openApp(a);hi.appendChild(d);});
+const dg=$('dgrid');
+APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';
+ d.innerHTML='<img src="assets/icons/'+a.icon+'.png" alt=""><span>'+a.n+'</span>';d.onclick=()=>openApp(a);dg.appendChild(d);});
+const VIEWS={
+ phone:()=>'<div class="dial"><div class="num" id="dnum"></div><div class="pad">'+[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]].map(k=>'<button data-k="'+k[0]+'">'+k[0]+'<small>'+k[1]+'</small></button>').join('')+'</div><div class="callbtn" onclick="toast(\'No carrier in the museum\')">Call</div></div>',
+ messaging:()=>'<div class="mlist">'+[['Android Team','Welcome to '+ERA.name+'!'],['Bugdroid','Have you found my easter egg?'],['Museum','This thread is a demo.']].map(m=>'<div class="mrow"><div class="av">'+m[0][0]+'</div><div class="tx"><div class="n">'+m[0]+'</div><div class="p">'+m[1]+'</div></div></div>').join('')+'</div>',
+ browser:()=>'<div class="brow2"><div class="burl2"><div class="u">www.google.com</div></div><div class="bpage2">'+ERA.name+' browser demo page.</div></div>',
+ calculator:()=>{const keys=['C','DEL','','/','7','8','9','*','4','5','6','-','1','2','3','+','','0','.','='];
+  return '<div class="calc"><div class="dsp" id="cd">0</div>'+keys.map(k=>k===''?'<span style="background:#fafafa"></span>':'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>';},
+ clock:()=>'<div class="bigc"><div class="t" id="bct"></div><div class="d">No alarms set</div></div>',
+ contacts:()=>'<div class="clist2">'+['Android Team','Bugdroid Fan Club','Ice Cream Social','Open Source Crew','Nexus Support'].map(n=>'<div class="crow2"><div class="av">'+n[0]+'</div>'+n+'</div>').join('')+'</div>',
+ gallery:()=>'<div class="gal2">'+ERA.gal.map(w=>'<div class="th" style="background-image:url(\'assets/wallpapers/'+w+'\')"></div>').join('')+'</div>',
+ settings:()=>'<div class="slist"><div class="shead">Wireless &amp; networks</div>'+['Wi-Fi','Bluetooth','Data usage','More...'].map(s=>'<div class="srow">'+s+'</div>').join('')+'<div class="shead">Device</div>'+['Sound','Display','Storage','Battery','Apps'].map(s=>'<div class="srow">'+s+'</div>').join('')+'<div class="shead">System</div>'+['About phone: Android '+ERA.ver+' ('+ERA.name+')'].map(s=>'<div class="srow">'+s+'</div>').join('')+'</div>',
+ camera:()=>'<div class="cam2"><div class="vf"></div><div class="sh" onclick="toast(\'Photo saved to the museum archive\')"><i></i></div></div>'
+};
+function openApp(a){$('apptitle').textContent=a.n;$('abody').innerHTML=VIEWS[a.id]();show('appv');
+ if(a.id==='calculator')wireCalc();if(a.id==='phone')wireDial();if(a.id==='clock')tick();}
+function wireCalc(){let expr='';document.querySelectorAll('#abody .calc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=$('cd');
+ if(k==='C')expr='';else if(k==='DEL')expr=expr.slice(0,-1);
+ else if(k==='='){try{expr=String(Function('return ('+expr+')')());}catch(e){expr='Error';}}
+ else expr+=k;d.textContent=expr||'0';});}
+function wireDial(){document.querySelectorAll('#abody .pad button').forEach(b=>b.onclick=()=>{const d=$('dnum');if(d.textContent.length<15)d.textContent+=b.dataset.k;});}
+/* deep links: #lock #home #drawer #shade #egg #app-<id> */
+(function(){const h=location.hash.slice(1);if(!h)return;
+ if(['lock','home','drawer','shade','egg'].includes(h))show(h);
+ else if(h.indexOf('app-')===0){const a=APPS.find(x=>x.id===h.slice(4));if(a)openApp(a);}})();
+</script>
+</body>
+</html>
