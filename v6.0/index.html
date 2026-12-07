@@ -165,6 +165,19 @@ body{display:flex;flex-direction:column;align-items:center;padding:12px 10px 24p
  body{padding-top:6px}
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
+
+#dtabs{display:none}
+#ddots{display:none}
+#dgrid{top:78px!important;overflow-y:auto}
+#dsearch{position:absolute;top:28px;left:10px;right:10px;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#888;font-size:15px;z-index:3}
+#allappsBtn img{display:none}
+#allappsBtn{width:50px;height:50px}
+
+#dsearch{background:#fff;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#qsb{border-radius:2px!important;left:8px!important;right:8px!important;top:34px!important}
+#drawer{background:#fff!important}
+#dgrid .ai span{color:#555!important}
+#lock .sc{position:absolute;bottom:22px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -287,6 +300,12 @@ function wireDial(){document.querySelectorAll('#abody .pad button').forEach(b=>b
 (function(){const h=location.hash.slice(1);if(!h)return;
  if(['lock','home','drawer','shade','egg'].includes(h))show(h);
  else if(h.indexOf('app-')===0){const a=APPS.find(x=>x.id===h.slice(4));if(a)openApp(a);}})();
+
+(function(){var d=document.getElementById('drawer');var s=document.createElement('div');s.id='dsearch';
+s.innerHTML='<b style="color:#4285f4">G</b><span>Search apps</span>';d.insertBefore(s,d.firstChild);
+var g=document.getElementById('dgrid');var cells=[].slice.call(g.children);
+cells.sort(function(a,b){return a.textContent.localeCompare(b.textContent)});cells.forEach(function(c){g.appendChild(c)});
+var b=document.getElementById('allappsBtn');b.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M7.4 15.4L12 10.8l4.6 4.6L18 14l-6-6-6 6z" fill="#fff"/></svg>';})();
 </script>
 </body>
 </html>
