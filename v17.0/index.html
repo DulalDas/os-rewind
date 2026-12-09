@@ -429,7 +429,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 <span class="disc">Launcher icons are carried from AOSP art; Android 17 ships adaptive vector icons, so some are simplified redraws. Default wallpaper and palette are recreations. Android 17's larger visual changes shipped in its QPR updates, so this page shows the launch look.</span></div>
 <script>
 const $=id=>document.getElementById(id);
-const ERA={"ver": "17", "name": "Android 17", "dock": ["phone", "messaging", "files", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["L", "Live Updates", ""]]], ["Display", [["Q", "Quick settings", "Edit layout"], ["W", "Wallpaper &amp; style", "Material 3 Expressive"]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["D", "Display", ""]]], ["System", [["L", "Languages", ""], ["G", "Gestures", ""], ["U", "Software update", ""]]], ["", [["I", "About phone", "Android 17"]]]], "wx": "23\u00b0 Clear", "light": true};
+const ERA={"ver": "17", "name": "Android 17", "dev": "OS Rewind Pixel 11", "tag": "android-17.0.0_r1", "dock": ["phone", "messaging", "files", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["L", "Live Updates", ""]]], ["Display", [["Q", "Quick settings", "Edit layout"], ["W", "Wallpaper &amp; style", "Material 3 Expressive"]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["D", "Display", ""]]], ["System", [["L", "Languages", ""], ["G", "Gestures", ""], ["U", "Software update", ""]]], ["", [["I", "About phone", "Android 17"]]]], "wx": "23\u00b0 Clear", "light": true};
 function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
 window.addEventListener('resize',fit);fit();
 $('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
@@ -502,7 +502,13 @@ function settingsRoot(){const rows=[];
      '<span class="si">'+r[0]+'</span><div>'+r[1]+(r[2]?'<div class="sub">'+r[2]+'</div>':'')+'</div><span class="chev">&#8250;</span></div>')});
  });
  return '<div class="slist">'+rows.join('')+'</div>'}
+function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replace('OS Rewind ','')],
+  ['Android version',(ERA.name.indexOf('Android')===0?ERA.name:ERA.ver+' '+ERA.name)],['Build number',ERA.tag],['Build type','AOSP userdebug'],
+  ['Kernel','Linux 4.14 (simulated)'],['Baseband','OS Rewind museum, no radio']];
+ return '<div class="slist"><div class="sback" data-act="back">&#8249; Settings</div><div class="shead">About phone</div>'+
+  rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
+ if(r[1]==='About phone')return aboutView();
  const items=['On','Off','Advanced','Usage','Permissions','Help &amp; feedback'];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; '+(g[0]||'Settings')+'</div>'+
    '<div class="shead">'+r[1]+'</div>'+items.map((x,i)=>'<div class="srow tap" data-act="toast" data-t="'+x+'"><span class="si">'+x[0]+'</span>'+x+'</div>').join('')+'</div>'}

@@ -427,7 +427,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 <span class="disc">Launcher icons are carried from AOSP art; Android 11 and later ship adaptive vector icons, so some are simplified redraws. Default wallpaper is a recreation.</span></div>
 <script>
 const $=id=>document.getElementById(id);
-const ERA={"ver": "11", "name": "Android 11", "dock": ["phone", "messaging", "browser", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"], ["C", "Cast", ""]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["C", "Conversations", ""]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["S", "Sound", ""], ["D", "Display", ""]]], ["System", [["L", "Languages &amp; input", ""], ["G", "Gestures", ""], ["D", "Date &amp; time", ""]]], ["", [["I", "About phone", "Android 11"]]]], "wx": "17\u00b0 Clear", "light": true};
+const ERA={"ver": "11", "name": "Android 11", "dev": "OS Rewind Pixel 4a", "tag": "android-11.0.0_r1", "dock": ["phone", "messaging", "browser", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"], ["C", "Cast", ""]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["C", "Conversations", ""]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["S", "Sound", ""], ["D", "Display", ""]]], ["System", [["L", "Languages &amp; input", ""], ["G", "Gestures", ""], ["D", "Date &amp; time", ""]]], ["", [["I", "About phone", "Android 11"]]]], "wx": "17\u00b0 Clear", "light": true};
 function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
 window.addEventListener('resize',fit);fit();
 $('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
@@ -500,7 +500,13 @@ function settingsRoot(){const rows=[];
      '<span class="si">'+r[0]+'</span><div>'+r[1]+(r[2]?'<div class="sub">'+r[2]+'</div>':'')+'</div><span class="chev">&#8250;</span></div>')});
  });
  return '<div class="slist">'+rows.join('')+'</div>'}
+function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replace('OS Rewind ','')],
+  ['Android version',(ERA.name.indexOf('Android')===0?ERA.name:ERA.ver+' '+ERA.name)],['Build number',ERA.tag],['Build type','AOSP userdebug'],
+  ['Kernel','Linux 4.14 (simulated)'],['Baseband','OS Rewind museum, no radio']];
+ return '<div class="slist"><div class="sback" data-act="back">&#8249; Settings</div><div class="shead">About phone</div>'+
+  rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
+ if(r[1]==='About phone')return aboutView();
  const items=['On','Off','Advanced','Usage','Permissions','Help &amp; feedback'];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; '+(g[0]||'Settings')+'</div>'+
    '<div class="shead">'+r[1]+'</div>'+items.map((x,i)=>'<div class="srow tap" data-act="toast" data-t="'+x+'"><span class="si">'+x[0]+'</span>'+x+'</div>').join('')+'</div>'}
