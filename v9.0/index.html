@@ -367,7 +367,9 @@ img[src$="/settings.png"]{filter:brightness(.42)}
  body{padding-top:6px}
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
-</style>
+.ai .plate,#dockwrap .di .plate{background:transparent!important;box-shadow:none!important}
+.ai .plate img,#dgrid .ai .plate img{width:56px!important;height:56px!important;border-radius:0!important}
+#dockwrap .di .plate img{width:50px!important;height:50px!important;border-radius:24%!important}</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -428,13 +430,13 @@ img[src$="/settings.png"]{filter:brightness(.42)}
     <div id="toast"></div>
    </div>
   </div>
-  <div class="devname">OS Rewind Nexus 5X &middot; ANDROID 9</div>
-</div>
+  </div>
+<div class="devname">OS Rewind Nexus 5X &middot; ANDROID 9</div>
 <div class="foot">Android names and the robot are trademarks of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="../index.html#licenses">Licenses &amp; credits</a>
-<span class="disc">Launcher icons are re-masked from AOSP art; Android 8.0 and later ship adaptive vector icons, so some are simplified redraws. Default wallpaper is a recreation.</span></div>
+<span class="disc">Launcher icons are drawn in this version's own style from Apache-2.0 Material Symbols glyphs (flat circles on 8.0-11, tonal squircles on 12-17); Android 8.0 keeps the original AOSP launcher art for Contacts, Gallery and Files. Wallpapers are recreations. These are not the shipped Google app icons, which are proprietary.</span></div>
 <script>
 const $=id=>document.getElementById(id);
-const ERA={"ver": "9", "name": "Pie", "dev": "OS Rewind Nexus 5X", "tag": "android-9.0.0_r1", "dock": ["phone", "messaging", "browser", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"], ["D", "Data usage", ""]]], ["Connected devices", [["B", "Bluetooth", "On"], ["C", "Cast", ""]]], ["Apps &amp; notifications", [["A", "Apps", ""], ["N", "Notifications", ""], ["S", "Screen time", "Digital Wellbeing"]]], ["Device", [["S", "Sound", ""], ["P", "Display", ""], ["V", "Advanced", ""]]], ["System", [["L", "Languages &amp; input", ""], ["G", "Gestures", ""], ["D", "Date &amp; time", ""], ["B", "Backup", ""]]], ["", [["I", "About phone", "Android 9 Pie"]]]], "wx": "18\u00b0 Clear", "light": true};
+const ERA={"ver": "9", "name": "Pie", "dev": "OS Rewind Nexus 5X", "tag": "android-9.0.0_r1", "dock": ["phone", "messaging", "files", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"], ["D", "Data usage", ""]]], ["Connected devices", [["B", "Bluetooth", "On"], ["C", "Cast", ""]]], ["Apps &amp; notifications", [["A", "Apps", ""], ["N", "Notifications", ""], ["S", "Screen time", "Digital Wellbeing"]]], ["Device", [["S", "Sound", ""], ["P", "Display", ""], ["V", "Advanced", ""]]], ["System", [["L", "Languages &amp; input", ""], ["G", "Gestures", ""], ["D", "Date &amp; time", ""], ["B", "Backup", ""]]], ["", [["I", "About phone", "Android 9 Pie"]]]], "wx": "18\u00b0 Clear", "light": true};
 function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
 window.addEventListener('resize',fit);fit();
 $('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
@@ -474,7 +476,7 @@ $('pillwrap').onclick=()=>show('drawer');
 $('dsearch').onclick=()=>toast('Search is a demo in this museum');
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
-const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "browser", "n": "Browser", "icon": "browser"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
+const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
 const dock=$('dockwrap');
 ERA.dock.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='di';
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt="'+a.n+'"></div>';
@@ -509,7 +511,7 @@ function settingsRoot(){const rows=[];
  return '<div class="slist">'+rows.join('')+'</div>'}
 function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replace('OS Rewind ','')],
   ['Android version',(ERA.name.indexOf('Android')===0?ERA.name:ERA.ver+' '+ERA.name)],['Build number',ERA.tag],['Build type','AOSP userdebug'],
-  ['Kernel','Linux 4.14 (simulated)'],['Baseband','OS Rewind museum, no radio']];
+  ['Baseband','OS Rewind museum, no radio']];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; Settings</div><div class="shead">About phone</div>'+
   rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
