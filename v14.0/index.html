@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6750a4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>Android 14 — OS Rewind</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
@@ -353,13 +356,20 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 /* toast */
 #toast{position:absolute;left:50%;bottom:calc(var(--navh) + 90px);transform:translateX(-50%);background:rgba(28,32,38,.94);
  color:#eef2f6;padding:8px 16px;border-radius:18px;font-size:12px;opacity:0;transition:opacity .25s;z-index:80;pointer-events:none;max-width:300px;text-align:center}
+@media (max-width:560px){
+ body{padding:4px 6px 14px}
+ .crumb{font-size:11px;letter-spacing:1.4px;margin-bottom:5px}
+ .phone{width:min(98vw,calc((100svh - 152px)*0.5625));border-radius:26px;padding:4% 2.6% 2.6%}
+ .devname{font-size:10px;margin-top:6px}
+ .foot{font-size:10.5px;margin-top:6px;padding:0 4px}
+}
 @media (orientation:landscape) and (max-height:620px){
  body{padding-top:6px}
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
 .ai .plate,#dockwrap .di .plate{background:transparent!important;box-shadow:none!important}
-.ai .plate img,#dgrid .ai .plate img{width:56px!important;height:56px!important;border-radius:50%}
-#dockwrap .di .plate img{width:50px!important;height:50px!important;border-radius:50%}</style>
+.ai .plate img,#dgrid .ai .plate img{width:56px!important;height:56px!important;border-radius:24%!important}
+#dockwrap .di .plate img{width:50px!important;height:50px!important;border-radius:24%!important}</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
