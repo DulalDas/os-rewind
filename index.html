@@ -44,6 +44,17 @@
     border:3px solid #2a3442; position:relative; overflow:hidden;
   }
   .phone .bar { position:absolute; top:0; left:0; right:0; height:10px; background:rgba(0,0,0,.35); }
+  .tri { display:flex; gap:3px; justify-content:center; margin-bottom:10px; }
+  .tri i { width:31px; height:58px; border-radius:5px; display:block; position:relative;
+    background-size:cover; background-position:center; box-shadow:0 1px 3px rgba(0,0,0,.45); overflow:hidden; }
+  .tri i b { position:absolute; top:6px; left:0; right:0; text-align:center; font-size:9px; font-weight:600;
+    color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.7); }
+  .tri i s { position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:6px; color:rgba(255,255,255,.85); text-decoration:none; }
+  .tri i em { position:absolute; inset:12px 3px 6px; display:block;
+    background-image:radial-gradient(circle, rgba(255,255,255,.95) 1.5px, transparent 1.7px);
+    background-size:9px 9px; background-position:1px 1px; opacity:.92; }
+  .tri i.sheet { background:#eef1f6; }
+  .tri i.sheet em { background-image:radial-gradient(circle, rgba(40,48,60,.75) 1.5px, transparent 1.7px); inset:6px 3px 6px; }
   .v { font-size:15px; font-weight:700; }
   .n { font-size:11.5px; color:#9aa4b2; margin-top:2px; }
   .y { font-size:11px; color:#5f6b7a; margin-top:4px; }
@@ -118,7 +129,15 @@ versions.forEach(([v,n,y,c,href])=>{
   const el = document.createElement(href ? 'a' : 'div');
   el.className = 'card' + (href ? '' : ' soon');
   if (href) el.href = href;
-  el.innerHTML = `<div class="phone" style="background:linear-gradient(160deg, ${c}, #141a24)"><div class="bar"></div></div>
+  const wp = href ? `background-image:url('${href}assets/wallpapers/wallpaper.jpg')` : '';
+  const preview = href
+    ? `<div class="tri">
+         <i style="${wp}"><b>9:41</b><s>swipe up</s></i>
+         <i style="${wp}"><em></em></i>
+         <i class="sheet"><em></em></i>
+       </div>`
+    : `<div class="phone" style="background:linear-gradient(160deg, ${c}, #141a24)"><div class="bar"></div></div>`;
+  el.innerHTML = `${preview}
     <div class="v">${v}</div><div class="n">${n}</div><div class="y">${y}</div>
     <span class="tag ${href?'play':'wait'}">${href?'Play':'Soon'}</span>`;
   grid.appendChild(el);
