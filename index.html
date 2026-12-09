@@ -53,6 +53,7 @@
   .tri i em { position:absolute; inset:12px 3px 6px; display:block;
     background-image:radial-gradient(circle, rgba(255,255,255,.95) 1.5px, transparent 1.7px);
     background-size:9px 9px; background-position:1px 1px; opacity:.92; }
+  .tri i { background-color:#1b2230; }
   .tri i.sheet { background:#eef1f6; }
   .tri i.sheet em { background-image:radial-gradient(circle, rgba(40,48,60,.75) 1.5px, transparent 1.7px); inset:6px 3px 6px; }
   .v { font-size:15px; font-weight:700; }
@@ -129,7 +130,7 @@ versions.forEach(([v,n,y,c,href])=>{
   const el = document.createElement(href ? 'a' : 'div');
   el.className = 'card' + (href ? '' : ' soon');
   if (href) el.href = href;
-  const wp = href ? `background-image:url('${href}assets/wallpapers/wallpaper.jpg')` : '';
+  const wp = href ? `background-image:url('${href}assets/wallpapers/wallpaper.jpg'),linear-gradient(160deg, ${c}, #141a24)` : '';
   const preview = href
     ? `<div class="tri">
          <i style="${wp}"><b>9:41</b><s>swipe up</s></i>
