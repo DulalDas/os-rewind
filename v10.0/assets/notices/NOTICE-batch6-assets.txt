@@ -1,0 +1,6 @@
+Batch 6 asset sources
+Settings, Calendar, Messaging and Gallery launcher PNGs: AOSP tags android-8.0.0_r1, android-9.0.0_r1, android-10.0.0_r1
+ (platform/packages/apps/Settings, Calendar, Messaging, Gallery2), Apache License 2.0.
+Phone, Contacts, Camera, Clock, Calculator, Browser icons and the status/nav bar icons: AOSP tag android-7.0.0_r1,
+ carried forward because the newer tags ship adaptive vector icons (mipmap-anydpi-v26) instead of PNGs. Apache License 2.0.
+White circular icon plates, the quick-settings glyphs and the default wallpaper are original to OS Rewind.

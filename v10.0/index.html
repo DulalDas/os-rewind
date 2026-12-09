@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android 10 — OS Rewind</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:#0a0e16;font-family:Roboto,'Droid Sans',Helvetica,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:12px 10px 24px;color:#e8eef4}
+.crumb{color:#8a97ab;font-size:13px;letter-spacing:2px;text-decoration:none;margin-bottom:10px}
+.phone{width:min(94vw,400px);width:min(94vw,400px,calc((100svh - 190px)*0.52));background:linear-gradient(170deg,#141719,#090a0b 50%,#0d0f11);border-radius:32px;
+ padding:4.5% 3% 3%;box-shadow:0 24px 70px rgba(0,0,0,.8),inset 0 0 0 2px #26292e;position:relative}
+.speaker{width:18%;height:6px;border-radius:3px;background:#000;box-shadow:inset 0 1px 2px #333;margin:0 auto 8px}
+.scr{position:relative;aspect-ratio:360/640;background:#000;border-radius:3px;overflow:hidden;
+ box-shadow:0 0 0 1.5px #000,inset 0 0 30px rgba(0,0,0,.6)}
+.scaler{width:360px;height:640px;position:absolute;top:0;left:0;transform-origin:0 0;
+ --navh:24px;--accent:#3ec1b4;--sheet:#161a1e;--ink:#eef2f6;--subtle:#9aa7b2;--field:#232a30;--line:#2c343b}
+.devname{color:#c8cfd8;font-size:11px;letter-spacing:2px;text-align:center;margin-top:9px;font-weight:500}
+.foot{max-width:640px;color:#6b7686;font-size:12px;line-height:1.5;margin-top:10px;text-align:center}
+.foot a{color:#33b5ff}
+.foot .disc{display:block;margin-top:6px;color:#5b6675;font-size:11px}
+.wall{position:absolute;inset:0;background-size:cover;background-position:center}
+.layer{position:absolute;inset:0;display:none}
+.layer.on{display:block}
+/* status bar */
+#sb{position:absolute;top:0;left:0;right:0;height:24px;z-index:58;display:flex;align-items:center;
+ padding:0 12px 0 10px;}
+#sb .t{font-size:12px;font-weight:500;color:#fff}
+#sb .r{margin-left:auto;display:flex;align-items:center;gap:3px}
+#sb img{height:12px;filter:brightness(0) invert(1)}
+#sb.inv .t{color:#202124;text-shadow:none}
+#sb.inv img{filter:none}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:var(--navh);z-index:50;display:flex;align-items:center;
+ justify-content:space-around;background:transparent}
+#nav button{all:unset;cursor:pointer;width:70px;height:100%;display:flex;align-items:center;justify-content:center}
+#nav img{height:20px;filter:brightness(0) invert(1);opacity:.92}
+#nav .npill{width:42px;height:14px;border-radius:7px;background:#fff;opacity:.92}
+#nav .gpill{width:112px;height:5px;border-radius:3px;background:#fff;opacity:.75}
+#nav button:active img{opacity:1}
+/* lock */
+#lock{z-index:60}
+#lock .ltime{position:absolute;top:96px;left:0;right:0;text-align:center;font-size:76px;font-weight:200;color:#fff;
+ text-shadow:0 1px 8px rgba(0,0,0,.45);letter-spacing:-2px}
+#lock .ldate{position:absolute;top:186px;left:0;right:0;text-align:center;font-size:15px;color:#f2f4f6;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#lock .lwx{position:absolute;top:208px;left:0;right:0;text-align:center;font-size:13px;color:#e6ebf0;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+#lock .lcar{position:absolute;top:40px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:1.5px;color:#dbe3ea;opacity:.85}
+#lock .lockicon{position:absolute;top:66px;left:50%;transform:translateX(-50%);opacity:.9}
+#lock .unlockhint{position:absolute;left:0;right:0;bottom:calc(var(--navh) + 34px);text-align:center;color:#e8eef4;font-size:12px;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+#lock .ncard{position:absolute;left:16px;right:16px;top:262px;background:rgba(22,26,32,.72);border-radius:14px;padding:12px 14px;color:#eef2f6;
+ backdrop-filter:blur(6px);font-size:13px;display:flex;gap:10px;align-items:center}
+#lock .ncard .d{color:#aab6c2;font-size:11px;margin-top:2px}
+/* home */
+#glance{position:absolute;top:34px;left:20px;right:20px;font-size:12px;color:#fff;opacity:.92;
+ text-shadow:0 1px 5px rgba(0,0,0,.6);letter-spacing:.3px}
+#hicons{position:absolute;left:0;right:0;bottom:calc(var(--navh) + 150px);display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:92px;align-content:end}
+.ai{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.ai .plate{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.ai .plate img{width:44px;height:44px}
+.ai span{font-size:11.5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);max-width:74px;text-align:center;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pillwrap{position:absolute;left:14px;right:14px;bottom:calc(var(--navh) + 92px);height:46px;display:flex;align-items:center;
+ gap:10px;padding:0 16px;background:#232a30;border-radius:23px;box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer}
+#pillwrap .dot{width:18px;height:18px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0);flex:none}
+#pillwrap .ph{font-size:14px;color:#9aa7b2}
+#pillwrap .mic{margin-left:auto;height:18px;opacity:.55;filter:grayscale(1)}
+#chev{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--navh) + 74px);width:44px;height:16px;
+ display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.9}
+#chev i{display:block;width:10px;height:10px;border-left:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg);
+ border-radius:1px;box-shadow:-1px -1px 3px rgba(0,0,0,.25)}
+#dockwrap{position:absolute;left:10px;right:10px;bottom:calc(var(--navh) + 6px);height:64px;;display:flex;
+ align-items:center;justify-content:space-around;padding:0 6px}
+#dockwrap .di{cursor:pointer;display:flex;align-items:center;justify-content:center}
+#dockwrap .di .plate{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#dockwrap .di .plate img{width:36px;height:36px}
+img[src$="/settings.png"]{filter:brightness(.42)}
+/* drawer */
+#drawer{z-index:40;top:96px;background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.4);
+ display:none;flex-direction:column}
+#drawer.on{display:flex}
+#dhandle{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0;flex:none}
+#dsearch{margin:10px 14px 4px;height:40px;border-radius:20px;background:var(--field);display:flex;align-items:center;
+ gap:10px;padding:0 14px;font-size:14px;color:var(--subtle);flex:none}
+#dsearch .dot{width:15px;height:15px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
+#dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px;align-content:start;padding:6px 4px;overflow:hidden}
+#dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px}
+#dgrid .ai .plate{box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#dgrid .ai .plate img{width:44px;height:44px}
+#dclose{position:absolute;left:0;right:0;bottom:0;height:calc(var(--navh) + 2px);background:transparent}
+/* app view */
+#appv{z-index:45;background:var(--sheet)}
+#abar{height:82px;display:flex;align-items:center;gap:12px;padding:26px 16px 0;color:var(--ink);border-bottom:1px solid var(--line)}
+#abar .ttl{font-size:20px;font-weight:400}
+#abody{position:absolute;top:82px;left:0;right:0;bottom:0;overflow:hidden;background:#101417;color:var(--ink)}
+.slist{height:100%;overflow:hidden;padding-bottom:8px}
+.ssearch{margin:8px 14px 10px;height:38px;border-radius:19px;background:var(--field);display:flex;align-items:center;
+ padding:0 14px;font-size:14px;color:var(--subtle)}
+.shead{font-size:12px;color:var(--accent);padding:10px 18px 3px;font-weight:500;letter-spacing:.3px}
+.srow{display:flex;align-items:center;gap:14px;padding:10px 18px;font-size:14.5px}
+.srow .si{width:22px;height:22px;border-radius:6px;background:var(--field);flex:none;display:flex;align-items:center;
+ justify-content:center;font-size:11px;color:var(--accent)}
+.srow .sub{color:var(--subtle);font-size:11.5px;margin-top:2px}
+.mlist{height:100%}
+.mrow{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mrow .av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;
+ justify-content:center;font-weight:500;font-size:15px;flex:none}
+.mrow .n{font-size:14.5px;font-weight:500}
+.mrow .p{font-size:12.5px;color:var(--subtle);margin-top:2px}
+.dial{height:100%;display:flex;flex-direction:column}
+.dial .num{padding:12px;font-size:30px;text-align:center;min-height:58px}
+.dial .pad{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+.dial .pad button{all:unset;text-align:center;font-size:22px;color:var(--ink);cursor:pointer}
+.dial .pad button small{display:block;font-size:9px;letter-spacing:2px;color:var(--subtle)}
+.dial .callbtn{height:54px;margin:8px 40px 16px;border-radius:27px;background:#1a73e8;color:#fff;display:flex;
+ align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.calc{height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1px;background:var(--line)}
+.calc .dsp{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-size:38px;
+ font-weight:300;background:var(--sheet)}
+.calc button{all:unset;background:var(--field);font-size:21px;text-align:center;cursor:pointer;color:var(--ink);
+ display:flex;align-items:center;justify-content:center}
+.bigc{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bigc .t{font-size:64px;font-weight:200}
+.bigc .d{color:var(--subtle);margin-top:6px;font-size:13px}
+.clist{height:100%}
+.crow{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.crow .av{width:36px;height:36px;border-radius:50%;background:var(--field);display:flex;align-items:center;
+ justify-content:center;color:var(--accent);font-weight:500}
+.brow{height:100%;display:flex;flex-direction:column}
+.burl{display:flex;gap:8px;padding:8px 12px}
+.burl .u{flex:1;border-radius:18px;background:var(--field);padding:8px 14px;color:var(--subtle);font-size:12.5px}
+.bpage{flex:1;display:flex;align-items:center;justify-content:center;color:var(--subtle);font-size:13px;padding:0 24px;text-align:center}
+.cam{height:100%;background:#000;position:relative}
+.cam .vf{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(120,170,255,.16),transparent 45%),#04060a}
+.cam .sh{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:58px;height:58px;border-radius:50%;
+ border:3px solid #fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cam .sh i{width:42px;height:42px;border-radius:50%;background:#fff;opacity:.9}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:100%;padding:2px;align-content:start}
+.gal .th{aspect-ratio:1;background-size:cover;background-position:center}
+.calv{height:100%;display:flex;flex-direction:column}
+.calv .m{padding:10px 16px;font-size:13px;color:var(--accent);font-weight:500}
+.calv .g{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:34px;padding:0 8px;font-size:11px;color:var(--subtle)}
+.calv .g i{display:flex;align-items:center;justify-content:center;font-style:normal}
+.calv .g i.on{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;margin:auto}
+/* shade */
+#shade{position:absolute;top:0;left:0;right:0;bottom:var(--navh);z-index:55;display:none;flex-direction:column;
+ background:var(--sheet);border-radius:26px 26px 0 0;}
+#shade.on{display:flex}
+#shade .shh{padding:16px 18px 6px;display:flex;align-items:center;font-size:12px;color:var(--subtle)}
+#shade .shh small{margin-left:auto}
+#shade .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;padding:12px 16px 4px}
+#shade .tile{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;color:var(--subtle);text-align:center}
+#shade .tile .tp{width:44px;height:44px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center}
+#shade .tile.on .tp{background:var(--accent)}
+#shade .tile svg{width:20px;height:20px;fill:var(--subtle)}
+#shade .tile.on svg{fill:#fff}
+#shade .bright{margin:6px 18px 4px;height:34px;border-radius:17px;background:var(--field);display:flex;align-items:center;padding:0 12px}
+#shade .bright .bar{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative}
+#shade .bright .bar i{position:absolute;left:0;top:0;bottom:0;width:68%;border-radius:2px;background:var(--accent)}
+#shade .shfoot{padding:10px 18px 4px;font-size:11.5px;color:var(--accent)}
+#shade .nrow{display:flex;gap:10px;align-items:flex-start;padding:12px 18px;border-top:1px solid var(--line);font-size:13px}
+#shade .nrow .ni{width:26px;height:26px;border-radius:50%;background:var(--field);flex:none;display:flex;align-items:center;
+ justify-content:center;font-size:11px;color:var(--accent)}
+#shade .nrow .d{color:var(--subtle);font-size:11.5px;margin-top:2px}
+/* eggs */
+#egg{z-index:70;cursor:pointer;overflow:hidden}
+.eggcap{position:absolute;bottom:7%;left:0;right:0;text-align:center;letter-spacing:2px;font-size:11px;color:#cfd8e3}
+/* oreo octopus */
+.oreo{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#123a52,#061620 70%)}
+.octo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);animation:bob 3.4s ease-in-out infinite}
+.octo .head{width:112px;height:88px;border-radius:56px 56px 40px 40px;background:linear-gradient(160deg,#7b52c9,#4a2c8f);position:relative}
+.octo .eye{position:absolute;top:34px;width:14px;height:14px;border-radius:50%;background:#fff}
+.octo .eye.l{left:30px}.octo .eye.r{right:30px}
+.octo .eye:after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#1b1030}
+.octo .legs{display:flex;justify-content:center;gap:6px;margin-top:-6px}
+.octo .legs i{width:16px;height:58px;border-radius:9px;background:linear-gradient(#6a45b8,#3a2170);display:block;
+ transform-origin:top center;animation:legs 2.6s ease-in-out infinite}
+@keyframes legs{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
+/* pie paint */
+.pie{position:absolute;inset:0;background:linear-gradient(#f7f9fc,#e8eef7)}
+.pie .canvas{position:absolute;left:26px;right:26px;top:88px;bottom:150px;background:#fff;border-radius:14px;
+ box-shadow:0 8px 24px rgba(20,40,80,.16);overflow:hidden}
+.pie .stroke{position:absolute;height:16px;border-radius:8px;opacity:.9}
+.pie .palette{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;display:flex;gap:12px}
+.pie .palette i{width:30px;height:30px;border-radius:50%;display:block;box-shadow:inset 0 -2px 6px rgba(0,0,0,.15)}
+.pie .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2px;color:#7b8794}
+/* 10 cat puzzle */
+.ten{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#16303c,#070d14 75%)}
+.ten .word{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:30px;font-weight:300;color:#eaf2f8;letter-spacing:.5px}
+.ten .word b{font-weight:500}
+.ten .puz{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;width:205px}
+.ten .puz i{aspect-ratio:1;border-radius:6px;background:#1e2b36;display:block}
+.ten .puz i.c{background:#3ec1b4}
+/* toast */
+#toast{position:absolute;left:50%;bottom:calc(var(--navh) + 90px);transform:translateX(-50%);background:rgba(28,32,38,.94);
+ color:#eef2f6;padding:8px 16px;border-radius:18px;font-size:12px;opacity:0;transition:opacity .25s;z-index:80;pointer-events:none;max-width:300px;text-align:center}
+@media (orientation:landscape) and (max-height:620px){
+ body{padding-top:6px}
+ .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
+}
+</style>
+</head>
+<body>
+<a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
+<div class="phone">
+  <div class="speaker"></div>
+  <div class="scr" id="scr">
+   <div class="scaler" id="scaler">
+    <div class="wall" id="wall"></div>
+
+    <div class="layer on" id="lock"><div class="lcar">OS REWIND</div>
+      <div class="lockicon"><svg width="18" height="22" viewBox="0 0 24 24" fill="#fff" opacity=".9"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-5 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3-9h-6V6a3 3 0 0 1 6 0z"/></svg></div>
+      <div class="ltime" id="lt">9:41</div>
+      <div class="ldate" id="ld"></div>
+      <div class="lwx">14° Clear</div>
+      <div class="ncard"><div><b style="font-weight:500">Now playing</b><div class="d">OS Rewind &middot; Ambient themes</div></div></div>
+      <div class="unlockhint">Swipe up to unlock</div></div>
+
+    <div class="layer" id="home">
+      <div id="glance"></div>
+      <div id="hicons"></div>
+      <div id="pillwrap"><span class="dot"></span><span class="ph">Search</span><img class="mic" src="assets/icons/mic.png" onerror="this.style.display='none'" alt=""></div>
+      <div id="dockwrap"></div>
+    </div>
+
+    <div class="layer" id="drawer">
+      <div id="dhandle"></div>
+      <div id="dsearch"><span class="dot"></span><span>Search apps</span></div>
+      <div id="dgrid"></div>
+    </div>
+
+    <div class="layer" id="appv">
+      <div id="abar"><div class="ttl" id="apptitle">App</div></div>
+      <div id="abody"></div>
+    </div>
+
+    <div class="layer" id="shade">
+      <div class="shh"><span>OS Rewind</span><small id="shdate"></small></div>
+      <div class="tiles"><div class="tile on"><span class="tp"><svg viewBox="0 0 24 24"><path d="M12 18.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 5C8.1 5 4.5 6.5 1.8 9l1.9 2.2A13.2 13.2 0 0 1 12 8a13.2 13.2 0 0 1 8.3 3.2L22.2 9A16.1 16.1 0 0 0 12 5zm0 5.4c-2.3 0-4.5.9-6.1 2.4l1.9 2.2A6.3 6.3 0 0 1 12 13.4c1.6 0 3.1.6 4.2 1.6l1.9-2.2A9 9 0 0 0 12 10.4z"/></svg></span>Wi-Fi</div><div class="tile on"><span class="tp"><svg viewBox="0 0 24 24"><path d="M12 2l5 4.5-4 3.5 4 3.5L12 22v-8l-4 3.5L6.5 16 11 12 6.5 8 8 6.5 12 10V2zm1.6 4.2v3.1l1.7-1.5-1.7-1.6zm0 7.5v3.1l1.7-1.6-1.7-1.5z"/></svg></span>Bluetooth</div><div class="tile"><span class="tp"><svg viewBox="0 0 24 24"><path d="M12.3 3a9 9 0 1 0 8.7 11.4A7.2 7.2 0 0 1 12.3 3z"/></svg></span>Do not disturb</div><div class="tile"><span class="tp"><svg viewBox="0 0 24 24"><path d="M7 2h10v3l-2 2v2H9V7L7 5V2zm2 8h6v12H9V10z"/></svg></span>Flashlight</div><div class="tile on"><span class="tp"><svg viewBox="0 0 24 24"><path d="M12 6V3L8 7l4 4V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></span>Auto-rotate</div><div class="tile"><span class="tp"><svg viewBox="0 0 24 24"><path d="M15.7 4H14V2h-4v2H8.3C7.6 4 7 4.6 7 5.3v15.4c0 .7.6 1.3 1.3 1.3h7.4c.7 0 1.3-.6 1.3-1.3V5.3c0-.7-.6-1.3-1.3-1.3z"/></svg></span>Battery saver</div></div>
+      <div class="bright"><span style="font-size:11px;color:var(--subtle);margin-right:10px">Brightness</span><span class="bar"><i></i></span></div>
+      <div class="shfoot">Manage notifications</div>
+      <div class="nrow"><span class="ni">A</span><div>Android 10<div class="d">Welcome to Android 10</div></div></div>
+      <div class="nrow"><span class="ni">S</span><div>System<div class="d">Update ready to install</div></div></div>
+    </div>
+
+    <div class="layer" id="egg"><div class="ten"><div class="word"><b>Android</b> 10</div><div class="puz"><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i></div><div class="eggcap" style="color:#7f939f">ANDROID 10 &middot; CAT PUZZLE</div></div></div>
+
+    <div id="sb"><span class="t" id="st">9:41</span><div class="r"><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_wifi_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""></div></div>
+    <div id="nav"><button id="nh"><span class="gpill"></span></button></div>
+    <div id="toast"></div>
+   </div>
+  </div>
+  <div class="devname">OS Rewind Pixel 3 &middot; ANDROID 10</div>
+</div>
+<div class="foot">Android names and the robot are trademarks of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="../index.html#licenses">Licenses &amp; credits</a>
+<span class="disc">Launcher icons are re-masked from AOSP art; Android 10 ships adaptive vector icons, so some are simplified redraws. Default wallpaper is a recreation.</span></div>
+<script>
+const $=id=>document.getElementById(id);
+const ERA={"ver": "10", "name": "Android 10", "dock": ["phone", "messaging", "browser", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["S", "Screen time", "Digital Wellbeing"]]], ["Device", [["S", "Sound", ""], ["D", "Display", "Dark theme on"], ["F", "Focus mode", ""]]], ["System", [["G", "Gestures", "Full gesture navigation"], ["L", "Languages &amp; input", ""], ["D", "Date &amp; time", ""]]], ["", [["I", "About phone", "Android 10"]]]], "wx": "14\u00b0 Clear", "light": false};
+function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
+window.addEventListener('resize',fit);fit();
+$('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
+function tick(){const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');
+ const h12=((h+11)%12)+1,ap=h<12?'AM':'PM';
+ $('st').textContent=h12+':'+m;
+ const lt=$('lt');if(lt)lt.textContent=h12+':'+m;
+ const ld=$('ld');if(ld)ld.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+ const gl=$('glance');if(gl)gl.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+(ERA.wx?'   \u00b7   '+ERA.wx:'');
+ const sd=$('shdate');if(sd)sd.textContent=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const bt=$('bct');if(bt)bt.textContent=h12+':'+m;
+ const cm=$('calm');if(cm)cm.textContent=d.toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+tick();setInterval(tick,1000);
+let L='lock';
+function show(x){L=x;
+ ['lock','home','drawer','appv','shade','egg'].forEach(n=>{if($(n))$(n).classList.toggle('on',n===x);});
+ if(x==='shade'){$('home').classList.add('on');}
+ $('sb').classList.toggle('inv', !!ERA.light && x==='appv');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1600);}
+/* nav */
+$('nh').onclick=()=>{homePress();show('home');};
+if($('nb'))$('nb').onclick=()=>{if(L==='appv')show('home');else if(L==='drawer'||L==='shade'||L==='egg')show('home');};
+if($('nr'))$('nr').onclick=()=>toast('No recent apps in the museum');
+$('sb').onclick=()=>{if(L==='home')show('shade');};
+/* easter egg: 5 taps on home */
+let hc=0,ht=null;
+function homePress(){hc++;clearTimeout(ht);ht=setTimeout(()=>hc=0,1600);if(hc>=5){hc=0;show('egg');}}
+$('egg').onclick=()=>show('home');
+$('lock').onclick=()=>show('home');
+if($('chev'))$('chev').onclick=()=>show('drawer');
+$('pillwrap').onclick=()=>show('drawer');
+$('dsearch').onclick=()=>toast('Search is a demo in this museum');
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
+/* apps */
+const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "browser", "n": "Browser", "icon": "browser"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
+const dock=$('dockwrap');
+ERA.dock.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='di';
+ d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt="'+a.n+'"></div>';
+ d.onclick=()=>openApp(a);dock.appendChild(d);});
+const hi=$('hicons');
+ERA.homeIcons.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='ai';
+ d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
+ d.onclick=()=>openApp(a);hi.appendChild(d);});
+const dg=$('dgrid');
+APPS.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(a=>{const d=document.createElement('div');d.className='ai';
+ d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
+ d.onclick=()=>openApp(a);dg.appendChild(d);});
+const VIEWS={
+ phone:()=>'<div class="dial"><div class="num" id="dnum"></div><div class="pad">'+[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]].map(k=>'<button data-k="'+k[0]+'">'+k[0]+'<small>'+k[1]+'</small></button>').join('')+'</div><div class="callbtn" onclick="toast(\'No carrier in the museum\')">Call</div></div>',
+ messaging:()=>'<div class="mlist">'+[['Android Team','Welcome to '+ERA.name+'!'],['Bugdroid','Have you found my easter egg?'],['Museum','This thread is a demo.']].map(m=>'<div class="mrow"><div class="av">'+m[0][0]+'</div><div><div class="n">'+m[0]+'</div><div class="p">'+m[1]+'</div></div></div>').join('')+'</div>',
+ browser:()=>'<div class="brow"><div class="burl"><div class="u">www.google.com</div></div><div class="bpage">'+ERA.name+' browser demo page.</div></div>',
+ calculator:()=>{const keys=['C','DEL','','/','7','8','9','*','4','5','6','-','1','2','3','+','','0','.','='];
+  return '<div class="calc"><div class="dsp" id="cd">0</div>'+keys.map(k=>k===''?'<span style="background:var(--field)"></span>':'<button data-k="'+k+'">'+k+'</button>').join('')+'</div>';},
+ clock:()=>'<div class="bigc"><div class="t" id="bct"></div><div class="d">No alarms set</div></div>',
+ contacts:()=>'<div class="clist">'+['Android Team','Bugdroid Fan Club','Ice Cream Social','Open Source Crew','Nexus Support'].map(n=>'<div class="crow"><div class="av">'+n[0]+'</div>'+n+'</div>').join('')+'</div>',
+ gallery:()=>'<div class="gal">'+[0,1,2,3,4,5,6,7,8].map(i=>'<div class="th" style="background-image:url(\'assets/wallpapers/wallpaper.jpg\');filter:hue-rotate('+(i*38)+'deg)"></div>').join('')+'</div>',
+ calendar:()=>{const d=new Date(),dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay();
+  let cells='';for(let i=0;i<first;i++)cells+='<i></i>';
+  for(let i=1;i<=dim;i++)cells+='<i'+(i===d.getDate()?' class="on"':'')+'>'+i+'</i>';
+  return '<div class="calv"><div class="m" id="calm"></div><div class="g">'+['S','M','T','W','T','F','S'].map(x=>'<i style="color:var(--subtle)">'+x+'</i>').join('')+cells+'</div></div>';},
+ camera:()=>'<div class="cam"><div class="vf"></div><div class="sh" onclick="toast(\'Photo saved to the museum archive\')"><i></i></div></div>',
+ settings:()=>'<div class="slist"><div class="ssearch">Search settings</div>'+ERA.settings.map(g=>'<div class="shead">'+g[0]+'</div>'+g[1].map(r=>'<div class="srow"><span class="si">'+r[0]+'</span><div>'+r[1]+(r[2]?'<div class="sub">'+r[2]+'</div>':'')+'</div></div>').join('')).join('')+'</div>'
+};
+VIEWS.files=()=>'<div class="clist">'+['Downloads','Documents','Pictures','Music','Movies','Archives'].map(n=>'<div class="crow"><div class="av">'+n[0]+'</div>'+n+'</div>').join('')+'</div>';
+VIEWS.email=()=>'<div class="mlist">'+[['Android Team','Your '+ERA.name+' build is ready'],['Museum Curator','Welcome to the archive'],['Bugdroid','Sent from my '+ERA.name+' device']].map(m=>'<div class="mrow"><div class="av">'+m[0][0]+'</div><div><div class="n">'+m[0]+'</div><div class="p">'+m[1]+'</div></div></div>').join('')+'</div>';
+function openApp(a){$('apptitle').textContent=a.n;$('abody').innerHTML=VIEWS[a.id]();show('appv');
+ if(a.id==='calculator')wireCalc();if(a.id==='phone')wireDial();if(a.id==='clock')tick();if(a.id==='calendar')tick();}
+function wireCalc(){let expr='';document.querySelectorAll('#abody .calc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=$('cd');
+ if(k==='C')expr='';else if(k==='DEL')expr=expr.slice(0,-1);
+ else if(k==='='){try{expr=String(Function('return ('+expr+')')());}catch(e){expr='Error';}}
+ else expr+=k;d.textContent=expr||'0';});}
+function wireDial(){document.querySelectorAll('#abody .pad button').forEach(b=>b.onclick=()=>{const d=$('dnum');if(d.textContent.length<15)d.textContent+=b.dataset.k;});}
+/* deep links: #lock #home #drawer #shade #egg #app-<id> */
+(function(){const h=location.hash.slice(1);if(!h)return;
+ if(['lock','home','drawer','shade','egg'].includes(h))show(h);
+ else if(h.indexOf('app-')===0){const a=APPS.find(x=>x.id===h.slice(4));if(a)openApp(a);}})();
+</script>
+</body>
+</html>
