@@ -45,8 +45,9 @@
   }
   .phone .bar { position:absolute; top:0; left:0; right:0; height:10px; background:rgba(0,0,0,.35); }
   .tri { display:flex; gap:3px; justify-content:center; margin-bottom:10px; }
-  .tri i { width:31px; height:58px; border-radius:5px; display:block; position:relative;
-    background-size:cover; background-position:center; box-shadow:0 1px 3px rgba(0,0,0,.45); overflow:hidden; }
+  .tri i { width:31px; height:55px; border-radius:5px; display:block; position:relative;
+    background:#0b0e14; box-shadow:0 1px 3px rgba(0,0,0,.45); overflow:hidden; }
+  .tri i img { width:100%; height:100%; object-fit:cover; display:block; }
   .tri i b { position:absolute; top:6px; left:0; right:0; text-align:center; font-size:9px; font-weight:600;
     color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.7); }
   .tri i s { position:absolute; bottom:4px; left:0; right:0; text-align:center; font-size:6px; color:rgba(255,255,255,.85); text-decoration:none; }
@@ -80,7 +81,6 @@
   <div class="badge">interactive museum &middot; no install</div>
   <h1>OS <span>Rewind</span></h1>
   <div class="sub">Boot every era of Android, from the 2008 original to the latest release, right in your browser.</div>
-  <div class="lang">বাংলা + English &mdash; Settings inside each phone</div>
 </header>
 
 <main class="grid" id="grid"></main>
@@ -130,12 +130,11 @@ versions.forEach(([v,n,y,c,href])=>{
   const el = document.createElement(href ? 'a' : 'div');
   el.className = 'card' + (href ? '' : ' soon');
   if (href) el.href = href;
-  const wp = href ? `background-image:url('${href}assets/wallpapers/wallpaper.jpg'),linear-gradient(160deg, ${c}, #141a24)` : '';
   const preview = href
     ? `<div class="tri">
-         <i style="${wp}"><b>9:41</b><s>swipe up</s></i>
-         <i style="${wp}"><em></em></i>
-         <i class="sheet"><em></em></i>
+         <i><img src="${href}assets/preview/lock.png" alt="${v} lock screen" loading="lazy"></i>
+         <i><img src="${href}assets/preview/home.png" alt="${v} home screen" loading="lazy"></i>
+         <i><img src="${href}assets/preview/drawer.png" alt="${v} app drawer" loading="lazy"></i>
        </div>`
     : `<div class="phone" style="background:linear-gradient(160deg, ${c}, #141a24)"><div class="bar"></div></div>`;
   el.innerHTML = `${preview}
