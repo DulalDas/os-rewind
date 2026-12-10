@@ -110,3 +110,13 @@ Remaining candidates: a `show(<variable>)` call where the variable holds 'lock',
 inside the poster-14/15 patch IIFEs that captured the layer name. Next step: wrap show() to log the
 caller via Error().stack at the moment of the call (the earlier attempt only caught the wrapper).
 Do not ship until this is resolved.
+
+Grep result (parent's instruction): only one timer in the page can reach show('lock') - boot() at
+:566, `setTimeout(()=>show('lock'),2600)`. boot() itself is called from init()'s else branch at load
+(:954) and from the old Settings "Factory data reset" row (:717, `setTimeout(boot,900)`), which our
+v10 interior no longer contains.
+Arithmetic: the lock fires at t=2488, so its 2600 ms timer was scheduled at t=-112, i.e. just before
+the scripted walk started. That points at boot() being called around then, not at the tap.
+Next: wrap window.boot AFTER the page's own scripts have defined it (my earlier wrapper ran in <head>
+when window.boot was still undefined, so it never installed - that is why "BOOT CALLED" never logged),
+and log every call with a timestamp.
