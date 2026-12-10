@@ -215,6 +215,20 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
 
+/* poster 6 lock: the poster draws one ring slider and no second bar, so the
+   sound-off slider is hidden and the unlock slider takes the ring's shape.
+   The knob keeps the page's drag handler; only its skin changes. */
+#lock .slider.left{display:none}
+#lock .slider{left:50%;right:auto;bottom:118px;transform:translateX(-50%);width:330px;height:86px;border-radius:43px;
+  background:linear-gradient(#123006,#0a1c03);border:2px solid #4e8b1f;box-shadow:0 0 22px rgba(110,200,50,.35),inset 0 0 18px rgba(110,200,50,.18)}
+#lock .slider .txt{display:none}
+#lock .slider:before{content:'\2039\2039\2039';position:absolute;left:26px;top:0;bottom:0;display:flex;align-items:center;
+  font-size:34px;letter-spacing:2px;color:#6dbf2c;text-shadow:0 0 10px rgba(120,215,60,.8)}
+#lock .knob{left:auto;right:4px;top:4px;width:78px;height:78px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#16350a,#081603 70%);border:3px solid #7dd23a;
+  box-shadow:0 0 20px rgba(125,210,58,.85),inset 0 0 16px rgba(125,210,58,.45)}
+#lock .knob img{opacity:0}
+
 /* poster 6 (Gingerbread 2.3) geometry */
 #wclock,#shortcuts,#dtab,#tab{display:none}
 #sb img{width:auto;height:26px}
@@ -298,6 +312,9 @@ const $=id=>document.getElementById(id);
 const LS='osrw_v23a';
 /* poster 6's home screen carries the search widget, the dots and the dock, and no
    clock widget, so the clock starts off; the menu's analog-clock toggle adds it. */
+/* poster 6's lock screen prints its own 12:08 and its own date line, and that
+   line is the poster's text ("Friday, Nexus 5 2010"), kept as printed. */
+const LOCKTXT='12:08',LOCKDATE='Friday, Nexus 5 2010';
 let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
@@ -341,9 +358,9 @@ function dclose(){$('drawer').classList.remove('open');$('home').classList.remov
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
-  $('st').textContent=hm;$('lt').textContent=hm;
+  $('st').textContent=hm;$('lt').textContent=LOCKTXT;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
+  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=LOCKDATE;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
   const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
@@ -511,6 +528,9 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   else if(h.startsWith('wall')){show('home');openApp('settings');}
   else boot();}
 init();
+/* poster 6's lock prints "Charging" under the date; the page's carrier line is
+   the same line on that screen, so it carries the poster's word. */
+(function(){var c=document.querySelector('#lock .car');if(c)c.textContent='Charging';})();
 </script>
 </body>
 </html>
