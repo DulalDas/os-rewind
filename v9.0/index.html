@@ -516,10 +516,20 @@ function fit(){const s=$('screen');
   const ph=document.querySelector('.phone');
   if(ph){const h=ph.offsetHeight,cs=getComputedStyle(document.body),
       pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),
-      room=innerHeight-pad-8,k=h>room?room/h:1;
-    if(k<1){ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';
-      document.body.style.justifyContent='flex-start';}
-    else{ph.style.transform='';ph.style.marginBottom='';document.body.style.justifyContent='';}}
+      room=innerHeight-pad-16,k=h>room?room/h:1;
+    /* this handset is fixed to the viewport and centred with translate(-50%,-50%),
+       so a shrunken copy has to keep that horizontal translate and anchor its top */
+    const fixed=getComputedStyle(ph).position==='fixed';
+    if(k<1){ph.style.transformOrigin='top center';
+      ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
+      ph.style.marginBottom=fixed?'':(-(1-k)*h)+'px';
+      if(fixed)ph.style.top=(pad/2)+'px';}
+    else{ph.style.transform='';ph.style.marginBottom='';ph.style.top='';}
+    /* the column can overflow even when the handset itself fits, so decide the
+       alignment from the whole column, not from the handset alone */
+    let need=pad;const gap=parseFloat(cs.rowGap||cs.gap)||0;
+    [...document.body.children].forEach(function(e){if(e.tagName!=='SCRIPT')need+=e.offsetHeight+gap;});
+    document.body.style.justifyContent=need>innerHeight?'flex-start':'';}}
   $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
 

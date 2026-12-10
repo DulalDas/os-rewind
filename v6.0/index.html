@@ -549,10 +549,14 @@ function fit(){const s=$('screen');
   const ph=document.querySelector('.phone');
   if(ph){const h=ph.offsetHeight,cs=getComputedStyle(document.body),
       pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),
-      room=innerHeight-pad-8,k=h>room?room/h:1;
-    if(k<1){ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';
-      document.body.style.justifyContent='flex-start';}
-    else{ph.style.transform='';ph.style.marginBottom='';document.body.style.justifyContent='';}}
+      room=innerHeight-pad-16,k=h>room?room/h:1;
+    if(k<1){ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';}
+    else{ph.style.transform='';ph.style.marginBottom='';}
+    /* the column can overflow even when the handset itself fits, so decide the
+       alignment from the whole column, not from the handset alone */
+    let need=pad;const gap=parseFloat(cs.rowGap||cs.gap)||0;
+    [...document.body.children].forEach(function(e){if(e.tagName!=='SCRIPT')need+=e.offsetHeight+gap;});
+    document.body.style.justifyContent=need>innerHeight?'flex-start':'';}
   $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
 

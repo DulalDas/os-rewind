@@ -280,7 +280,7 @@ function fit(){const s=$('screen');
   const ph=document.querySelector('.phone');
   if(ph){const h=ph.offsetHeight,cs=getComputedStyle(document.body),
       pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),
-      room=innerHeight-pad-8,k=h>room?room/h:1;
+      room=innerHeight-pad-16,k=h>room?room/h:1;
     if(k<1){
       /* too tall for the window: scale the handset down and stop centring the page
          column, so the top of the frame stays on screen and the rest scrolls */
