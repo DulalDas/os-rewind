@@ -159,3 +159,7 @@ Play Movies & TV no longer opens the legacy local video list. Its museum catalog
 - Gmail reflects the September 2019 Android dark theme and search-led inbox: https://workspaceupdates.googleblog.com/2019/09/dark-theme-android-ios.html. Mail is fictional and the composer can save only an in-memory sample draft.
 - Play Store's 2019 bottom navigation separates Games and Apps: https://android-developers.googleblog.com/2019/08/the-google-play-stores-visual-refresh.html. The catalog is fictional and has no installing, purchasing or streaming.
 - Drive's 2019 Material design moves Home, Starred, Shared and Files to a bottom bar: https://9to5google.com/2019/04/08/google-drive-material-theme-dark-mode/. Stars are held only for the open screen.
+
+## Contacts, Messages and YouTube
+
+Replaced inherited screens with simplified, offline Material-era exhibits using the poster status strip. Contacts has a searchable sample directory; Messages can add an unsent reply to a sample thread; YouTube opens fictional video listings without playback. The dark palettes follow documented period availability: Contacts https://9to5google.com/2019/04/18/google-contacts-dark-theme/, Messages https://www.androidpolice.com/2019/10/06/google-messages-5-0-dark-mode-android-10-system-theme-emoji/, YouTube https://9to5google.com/2019/11/22/youtube-android-device-theme/. These screens do not claim pixel parity.

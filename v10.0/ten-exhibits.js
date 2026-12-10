@@ -113,6 +113,35 @@
     list(0);
   };
 
+  B.contacts=function(b){
+    var s=screen(b,'Contacts'),q=textField('Search contacts');
+    var people=[['Alex Rivera','A','#2276ae'],['Jordan Lee','J','#9c477d'],['Sam Patel','S','#417d60'],['Taylor Park','T','#8c573b']];
+    s.bar.replaceChildren(q);q.oninput=list;
+    function list(){s.body.replaceChildren();cap(s.body,'Contacts · sample directory');var hits=people.filter(function(v){return v[0].toLowerCase().includes(q.value.trim().toLowerCase());});if(!hits.length)cap(s.body,'No sample contacts found.');hits.forEach(function(v){var r=row(s.body,v[0],null,function(){detail(v);});var icon=node('span',v[1]);icon.style.cssText='display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;margin-right:16px;background:'+v[2];r.prepend(icon);});back=function(){show('home');};}
+    function detail(v){s.body.replaceChildren();var a=node('article');a.append(node('h2',v[0]),node('p','Sample contact · no linked accounts'),btn('Back to contacts',list));s.body.append(a);back=list;}
+    list();
+  };
+
+  B.messaging=function(b){
+    var s=screen(b,'Messages'),q=textField('Search messages');
+    var conversations=[['Alex',['The museum is open for a preview.']],['Sam',['The poster is ready to compare.']],['Taylor',['Can we check the home screen next?']]];
+    function bubble(text,local){var a=node('p',text);a.style.cssText='max-width:78%;padding:12px 16px;border-radius:22px;background:'+(local?'#a8c7fa;color:#17181c;margin-left:auto':'#303136;color:#e8eaed');return a;}
+    function list(){if(!s.bar.contains(q))s.bar.replaceChildren(q);s.body.replaceChildren();cap(s.body,'Messages · fictional conversations');var hits=conversations.filter(function(m){return (m[0]+' '+m[1].join(' ')).toLowerCase().includes(q.value.trim().toLowerCase());});if(!hits.length)cap(s.body,'No matching sample conversations.');hits.forEach(function(m){row(s.body,m[0],m[1][m[1].length-1],function(){thread(m);});});back=function(){show('home');};}
+    function thread(m){s.bar.replaceChildren(btn('‹',list),node('strong',m[0]));s.body.replaceChildren();cap(s.body,'Demo only · nothing is sent');var a=node('article');m[1].forEach(function(t,i){a.append(bubble(t,i>0));});var reply=textField('Write a sample reply');var controls=node('div','','rwbar');controls.append(reply,btn('Add reply',function(){var value=reply.value.trim();if(value){m[1].push(value);thread(m);}}));s.body.append(a,controls);back=list;}
+    q.oninput=list;list();
+  };
+
+  B.youtube=function(b){
+    var s=screen(b,'YouTube'),mode=0,q=textField('Search videos');
+    var clips=[['A look at Android 10','Museum tech','12:18','#493037'],['A tour of Material Design','Exhibit studio','6:03','#234f6a'],['From Cupcake to Q','Museum tech','9:21','#2d5143']];
+    function list(k){mode=k;if(!s.bar.contains(q))s.bar.replaceChildren(node('strong','YouTube'),q);s.body.replaceChildren();cap(s.body,'Museum video catalog · sample previews');
+      var hits=(k===1?clips.slice(1):k===2?clips.filter(function(c){return c[1]==='Museum tech';}):k===3?[]:clips).filter(function(c){return c[0].toLowerCase().includes(q.value.trim().toLowerCase());});
+      if(!hits.length)cap(s.body,'No videos in this sample view.');hits.forEach(function(c){var r=row(s.body,c[0],c[1]+' · '+c[2],function(){details(c);});var art=node('span','▶');art.style.cssText='display:block;text-align:center;padding:28px;background:'+c[3]+';border-radius:3px;margin-bottom:10px';r.prepend(art);});
+      bottomTabs(s,['Home','Trending','Subscriptions','Inbox','Library'],k,list);back=function(){show('home');};}
+    function details(c){s.body.replaceChildren();var a=node('article');a.append(node('h2',c[0]),node('p',c[1]+' · '+c[2]),node('small','Offline preview. No video is streamed.'),btn('Back to videos',function(){list(mode);}));s.body.append(a);back=function(){list(mode);};}
+    q.oninput=function(){list(mode);};list(0);
+  };
+
   /* Google Calendar dark theme (May 2019) and Play Movies' Home/Library/Watchlist. */
   B.calendar=function(b){
     var s=screen(b,'Calendar'), month=8,year=2019,mode=0,selected=3;
