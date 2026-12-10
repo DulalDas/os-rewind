@@ -347,15 +347,16 @@ const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')}
 function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');hmenu(false);}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
-function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
-  $('st').textContent=hm+' '+ap;const lt=$('lt');if(lt)lt.textContent=hm;
+/* Poster 2 prints 09:09 in every status bar. Use it for both the display and hands. */
+const CUPCAKE_TIME=new Date(2009,3,27,9,9,0);
+function tickClock(){const d=CUPCAKE_TIME;const hm=pad(d.getHours())+':'+pad(d.getMinutes());
+  $('st').textContent=hm;const lt=$('lt');if(lt)lt.textContent=hm;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();const ld=$('ld');if(ld)ld.textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
-  const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
-  if(S.alarm&&hm===S.alarm.replace(/^0/,'')){const a=S.alarm;S.alarm=null;save();ring(a);}}
-setInterval(tickClock,1000);
+  const c=$('liveclock');if(c)c.textContent=hm;
+}
 
 /* notifications */
 let N=[];

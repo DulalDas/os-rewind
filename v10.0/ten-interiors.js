@@ -60,6 +60,21 @@
     b.appendChild(bar);
   }
 
+  /* Android 10 wrapper. The shared builders accept different era traits from each caller. */
+  var material10 = {
+    status: statusBar, notify: toast,
+    theme: {bg:'#17181c',fg:'#e8eaed',bar:'#202125',input:'#303136',dim:'#a9adb4',acc:'#a8c7fa',line:'#35363a',rad:'20px'},
+    address:'android.com/android-10', headline:'Android 10',
+    article:['Android 10 brings a system dark theme and gesture navigation.', 'Privacy controls put app permissions in one place. Location access can be limited to when an app is in use.']
+  };
+  [['phone','phone'],['chrome','chrome'],['gnews','news']].forEach(function(pair){
+    B[pair[0]]=function(b){
+      b.style.background='#17181c';
+      var goBack=RewindMaterial[pair[1]](b,material10);
+      back=function(){if(!goBack())show('home');};
+    };
+  });
+
   B.settings = function (b) {
     b.style.background = '#000';
     var w = document.createElement('div');

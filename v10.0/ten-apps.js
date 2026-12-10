@@ -122,7 +122,7 @@
   mk(sc, 'div', 'left:' + (26 * F) + 'px;top:' + (347 * F) + 'px;width:' + (445 * F) + 'px');
 
   var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'asimaps', 'Maps'],
-              ['c4', 'drive', 'Google D...'], ['c5', 'microsoft', 'Microsoft']];
+              ['c4', 'gnews', 'Google News'], ['c5', 'microsoft', 'Microsoft']];
   var COLS = [33.25, 126, 218.75, 311.5, 404.25];
   CARD.forEach(function (c, i) {
     var cx = COLS[i] + 30, cy = 242, half = 33;
@@ -133,6 +133,10 @@
     var sp = document.createElement('span');
     sp.textContent = c[2]; sp.style.fontSize = '16px';
     sp.style.marginTop = ((287 - 209) * F - 66 * F - 0.13 * 16) + 'px';
+    if (c[1] === 'gnews') {
+      sp.style.left = '0'; sp.style.right = '0';
+      sp.replaceChildren(document.createTextNode('Google'), document.createElement('br'), document.createTextNode('News'));
+    }
     d.append(im, sp);
     d.title = c[2];
     d.onclick = function (e) { e.stopPropagation(); snd('tick'); open(c[1]); };
@@ -165,7 +169,7 @@
   }
 
   /* ---------- apps this poster names that no earlier page has a builder for ---------- */
-  var EXTRA = [['gsearch', 'Google'], ['springs', 'Springs'], ['sounds', 'Sounds'], ['messon', 'Messon'],
+  var EXTRA = [['gnews', 'Google News'], ['gsearch', 'Google'], ['springs', 'Springs'], ['sounds', 'Sounds'], ['messon', 'Messon'],
                ['banano', 'Banano'], ['news', 'News'], ['clocks', 'Clocks'], ['sone', 'Sone'],
                ['voider', 'Play Voider'], ['christibaer', 'Christibaer'], ['allsports', 'All Sports'],
                ['slot', 'Play Slot'], ['stneonts', 'St Neonts'], ['asimaps', 'Asi Maps'], ['microsoft', 'Microsoft'],
@@ -226,6 +230,6 @@
   }
 
   window.tenDrawer = function () { snd('tick'); drawer.classList.add('open'); home.classList.add('dopen'); };
-  tap(home, 24, 838, 432, 56, window.tenDrawer, 'All apps');
-  tap(home, 0, 900, 480, 82, window.tenDrawer, 'All apps');
+  tap(hl, 24, 838, 432, 56, window.tenDrawer, 'All apps');
+  tap(hl, 0, 900, 480, 82, window.tenDrawer, 'All apps');
 })();
