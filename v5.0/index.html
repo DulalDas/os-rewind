@@ -454,7 +454,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
 </div>
-<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
+<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. The drawer icons come from the supplied poster. App interiors are museum reconstructions with sample content; no live accounts, calls, or playback are connected. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script src="ics-apps.js"></script>
 <script src="jb-apps.js"></script>
@@ -502,7 +502,11 @@ function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===
 function dclose(){$('drawer').classList.remove('open');$('home').classList.remove('dopen');}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
-function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
+/* The museum rule: a page's drawn clock reads its own poster's time, it does not tick.
+   This poster draws 12:30, and its drawer crop carries that same clock in the pixels,
+   so the page holds 12:30 rather than following the visitor's watch. */
+const FIXED=new Date(2026,11,10,12,30,0);
+function tickClock(){const d=FIXED;let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
   const hc=$('hct'),hcd=$('hcd');if(hc)hc.textContent=hm;if(hcd)hcd.textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   const jh=document.getElementById('jh'),jm=document.getElementById('jm');
   if(jh)jh.setAttribute('transform','rotate('+((d.getHours()%12)*30+d.getMinutes()*0.5)+' 100 100)');
@@ -514,7 +518,7 @@ function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
   const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
   if(S.alarm&&hm===S.alarm.replace(/^0/,'')){const a=S.alarm;S.alarm=null;save();ring(a);}}
-setInterval(tickClock,1000);
+tickClock();
 
 /* notifications */
 let N=[];
@@ -594,7 +598,7 @@ function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classLis
 let back=null;
 const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
 let presetNum=null,wallSub=false;
-function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.cssText='';$('at').style.display='';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
 
@@ -920,6 +924,8 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
 init();
 </script>
 <script src="lollipop-apps.js"></script>
+<script src="ll-grid.js"></script>
+<script src="ll-apps.js"></script>
 <script>
 /* poster 10 shell patch */
 (function(){
@@ -951,10 +957,6 @@ init();
     hot(parent,340,828,60,52,function(){},'Overview');
   }
   navbar(hm);navbar(dr);
-  var CX=[72,183,294,405],CY=[186,318,450,583,716];
-  DRAWER.forEach(function(id,i){
-    hot(dr,CX[i%4]-38,CY[Math.floor(i/4)]-40,76,100,function(){dclose();openApp(id);},id);
-  });
   hot(dr,8,42,464,66,function(){openApp('browser');},'Search');
 })();
 </script>

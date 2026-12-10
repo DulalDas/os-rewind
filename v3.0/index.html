@@ -55,7 +55,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
  color:#dff2ff;font-size:17px;font-weight:500;letter-spacing:1px;padding:.7% 2.4%;border-radius:6px;
  box-shadow:0 0 16px rgba(51,181,255,.35);cursor:pointer}
 /* ---------- home ---------- */
-.home{position:absolute;inset:0;z-index:10}
+.home{position:absolute;inset:0;z-index:10;visibility:hidden}
 .widgets{position:absolute;top:14%;left:0;right:0;display:flex;justify-content:center;gap:3%}
 .hclock{width:32%;background:rgba(12,28,44,.66);border:1px solid rgba(51,181,255,.45);border-radius:8px;
  padding:1.6% 2%;box-shadow:0 0 18px rgba(51,181,255,.22)}
@@ -73,6 +73,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
 .nav button{all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
 .nav svg{width:100%;height:100%;fill:#9fc8e8}
 .nav button:active svg{fill:#33b5ff;filter:drop-shadow(0 0 6px #33b5ff)}
+.scaler.locked .sclock{visibility:hidden}
 .sclock{margin-left:auto;font-size:16px;color:#dff2ff;letter-spacing:1px}
 .batt{margin-left:14px;width:24px;height:14px;border:1.5px solid #9fc8e8;border-radius:3px;position:relative}
 .batt:after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:#9fc8e8;border-radius:1px}
@@ -155,7 +156,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
 <div class="brand">&larr; OS Rewind &mdash; all eras</div>
 <div class="tab">
  <div class="scr" id="scr">
-  <div class="scaler" id="scaler">
+  <div class="scaler locked" id="scaler">
   <div class="wall" id="wall"><div class="hexgrid"></div></div>
 
   <div class="home" id="home">
@@ -236,6 +237,7 @@ tick();fit();
 let layer='lock'; // lock | home | drawer | app | egg
 function show(L){
  layer=L;
+ $('#scaler').classList.toggle('locked',L==='lock');
  $('#lock').style.display=L==='lock'?'flex':'none';
  $('#drawer').classList.toggle('open',L==='drawer');
  $('#appv').classList.toggle('open',L==='app');
