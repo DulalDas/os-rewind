@@ -227,6 +227,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <div class="devname">OS Rewind Dream &middot; Android 1.0</div>
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
+<script src="../shared/apps.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v10c';
@@ -345,6 +346,9 @@ let presetNum=null,wallSub=false;
 function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
+const ERA={bg:'#0f0f10',fg:'#eaeaea',line:'#262626',acc:'#8cc63f',dim:'#9aa0a6',hdrbg:'rgba(255,255,255,.07)',rad:'3px',fs:'15px',hfs:'17px'};
+function sharedBack(){back=()=>{if(!window.OSApps||!OSApps.back())show('home');};}
+function wallURL(i){return wpu(i);}
 
 B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=el('div','dg');
   [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(([k,s])=>{const x=el('button','',k+(s?'<small>'+s+'</small>':''));x.onclick=()=>{snd('tick');n+=k;d.textContent=n;};g.appendChild(x);});
@@ -353,9 +357,10 @@ B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=
     const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
   a.append(c,de);b.append(d,g,a);};
 
-B.contacts=b=>{CONTACTS.forEach(([n,num,av])=>{
-  const r=el('div','ct','<img class="av" src="assets/apps/ic_contact_picture'+(av>1?'_'+av:'')+'.png" alt=""><div>'+n+'<small>'+num+'</small></div>');
-  r.onclick=()=>{snd('tick');presetNum=num;openApp('phone');};b.appendChild(r);});};
+B.contacts=b=>{OSApps.contacts(b,{lang:S.lang,theme:ERA,onExit:()=>show('home'),tick:()=>snd('tick'),
+  contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,color:['#4a90d9','#c2544a','#7cb342','#e0803a'][i%4]})),
+  onCall:(num)=>{presetNum=num;openApp('phone');},
+  onMessage:()=>openApp('messaging')});sharedBack();};
 
 B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','th');
   const now=()=>{const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(d.getMinutes())+' '+ap;};
@@ -392,25 +397,15 @@ B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots)
   all.forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{snd('tick');const v=el('div','vw');v.style.backgroundImage='url("'+wpu(i)+'")';v.onclick=()=>{v.remove();back=null;};b.appendChild(v);back=()=>{v.remove();back=null;};};g.appendChild(d);});b.appendChild(g);};
 
 /* settings */
-B.maps=b=>{const n=S.lang==='bn'?'অফলাইন ম্যাপ। এই পুনর্নির্মাণে ম্যাপ ডেটা নেই।':'Offline map. This reconstruction has no map data.';
-  b.innerHTML='<img src="assets/apps/mapview.png" style="width:100%;display:block" alt=""><div style="padding:16px 18px;font-size:20px;color:#d8d8d8;line-height:1.45">'+n+'</div>';};
+B.maps=b=>{OSApps.maps(b,{lang:S.lang,theme:ERA,toast:toast});sharedBack();};
 
-B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
-  const na=()=>toast(t('na'));const bn=S.lang==='bn';
-  R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
-  R('sound_display',bn?'সাউন্ড ও ডিসপ্লে':'Sound & display',()=>sub('wall'));R('security',bn?'লোকেশন ও সিকিউরিটি':'Location & security',na);
-  R('applications',bn?'অ্যাপ্লিকেশন':'Applications',na);R('sync',bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync',na);R('privacy',bn?'প্রাইভেসি':'Privacy',()=>sub('priv'));
-  R('storage',bn?'SD কার্ড ও ফোন স্টোরেজ':'SD card & phone storage',na);R('date_time',bn?'তারিখ ও সময়':'Date & time',na);R('language',bn?'ভাষা বাছাই':'Select language',()=>sub('lang'));
-  R('about',bn?'ফোন সম্পর্কে':'About phone',()=>sub('about'));
-  if(wallSub){wallSub=false;sub('wall');}
-  function sub(w){b.innerHTML='';back=()=>openApp('settings');
-    if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
-    if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
-    if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
-      const rows=[[bn?'মডেল':'Model','OS Rewind One'],[bn?'Android ভার্সন':'Android version','1.0'],[bn?'বিল্ড':'Build number','museum-2008'],['Baseband','n/a']];
-      rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});}}};
-
+B.settings=b=>{OSApps.settings(b,{lang:S.lang,theme:ERA,era:'1.0',apps:APPS,state:S,
+  wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,
+  onWall:(i)=>{S.wall=i;save();wall();},
+  onLang:(c)=>{S.lang=c;save();i18n();build();rn();openApp('settings');},
+  onReset:()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);},
+  onExit:()=>show('home'),toast:toast,tick:()=>snd('tick'),
+  about:{model:'OS Rewind One',version:'1.0',build:'museum-2008',kernel:'2.6.25'}});sharedBack();};
 /* init */
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
