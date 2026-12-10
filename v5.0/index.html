@@ -380,6 +380,22 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #dg .ai{font-size:14px !important;color:#3c3c3c !important;text-align:center}
 #dg .ai img{width:64px !important;height:64px !important;margin:0 auto 8px !important;border-radius:0 !important}
 #dg .ai .lb{display:block !important;font-size:13px;color:#4a4a4a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* poster 10 shell: Lollipop panels as the wallpapers, poster-cut icons, poster hotspots */
+#cv{width:480px!important;height:880px!important}
+.screen{aspect-ratio:480/880!important}
+#sb{height:40px;background:transparent!important;border:0!important;padding:0}
+#sb .r img,#sb .t,#sb #sba{display:none!important}
+#lockbg{background:url("assets/wallpapers/ll-lock.jpg") 0 0/480px 880px no-repeat!important}
+#hbg{background:url("assets/wallpapers/ll-home.jpg") 0 0/480px 880px no-repeat!important}
+#livebg,#wsearch,#wclock,#jclock,#dots,#hgoogle,#hplay,#shortcuts{display:none!important}
+#botbar{position:absolute;left:0;top:0;width:480px;height:880px;background:none!important;display:block;z-index:1}
+#botbar>*{display:none!important}
+#drawer{top:0!important;bottom:0!important;padding-top:0!important;background:url("assets/wallpapers/ll-drawer.jpg") 0 0/480px 880px no-repeat!important;background-color:#fff!important;overflow:hidden!important}
+#dtabs,#dg,#wgt{display:none!important}
+#lkm,#lock .dim,#lock .time,#lock .date,#lock .car,#ring,#camlock,#lockchev,#lockhint,#lockmore,#lock .slider{display:none!important}
+#home.on~#navb,#drawer.open~#navb{background:transparent!important;border:0!important}
+#home.on~#navb svg,#drawer.open~#navb svg{opacity:0}
 </style>
 </head>
 <body>
@@ -900,5 +916,43 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
 init();
 </script>
 <script src="lollipop-apps.js"></script>
+<script>
+/* poster 10 shell patch */
+(function(){
+  function hot(parent,l,t,w,h,fn,title){
+    var d=document.createElement('div');
+    d.style.cssText='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;cursor:pointer;z-index:65';
+    if(title)d.title=title;
+    d.onclick=function(e){e.stopPropagation();snd('tick');fn();};
+    parent.appendChild(d);return d;
+  }
+  var lk=$('lock'),hm=$('home'),dr=$('drawer');
+  function openDrawer(){snd('tick');dr.classList.add('open');hm.classList.add('dopen');}
+  hot(lk,215,55,50,48,function(){unlock();},'Unlock');
+  hot(lk,10,352,460,92,function(){openApp('messaging');},'Messages');
+  hot(lk,10,442,460,92,function(){openApp('gmail');},'Gmail');
+  hot(lk,10,542,460,92,function(){openApp('settings');},'Settings');
+  hot(lk,8,810,64,58,function(){openApp('phone');},'Phone');
+  hot(lk,210,810,60,58,function(){unlock();},'Unlock');
+  hot(lk,408,810,64,58,function(){openApp('camera');},'Camera');
+  hot(hm,8,42,464,66,function(){openApp('browser');},'Search');
+  hot(hm,26,566,90,92,function(){openApp('browser');},'Google');
+  hot(hm,360,566,90,92,function(){openApp('play');},'Play Store');
+  [[28,'phone'],[122,'messaging'],[212,null],[300,'chrome'],[388,'camera']].forEach(function(d){
+    hot(hm,d[0],698,60,66,function(){ if(d[1])openApp(d[1]); else openDrawer(); }, d[1]||'Apps');
+  });
+  function navbar(parent){
+    hot(parent,95,828,60,52,function(){},'Back');
+    hot(parent,210,828,60,52,function(){show('home');},'Home');
+    hot(parent,340,828,60,52,function(){},'Overview');
+  }
+  navbar(hm);navbar(dr);
+  var CX=[72,183,294,405],CY=[186,318,450,583,716];
+  DRAWER.forEach(function(id,i){
+    hot(dr,CX[i%4]-38,CY[Math.floor(i/4)]-40,76,100,function(){dclose();openApp(id);},id);
+  });
+  hot(dr,8,42,464,66,function(){openApp('browser');},'Search');
+})();
+</script>
 </body>
 </html>
