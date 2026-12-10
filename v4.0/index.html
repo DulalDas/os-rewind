@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>OS Rewind - Android 3.0 Honeycomb / 4.0 Ice Cream Sandwich (2011)</title>
+<title>OS Rewind - Android 4.0 Ice Cream Sandwich (2011)</title>
 <style>
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans.ttf);font-weight:400}
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
@@ -60,7 +60,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .sc{position:absolute;width:120px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000;font-size:20px}
 .sc img{width:72px;height:72px;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
 /* google search widget (era look, text only) */
-#wsearch{position:absolute;left:14px;right:14px;top:46px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+position:absolute;left:14px;right:14px;top:46px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 #wsearch .gl{font-weight:700;font-size:26px;letter-spacing:-1px}
 #wsearch .gl b:nth-child(1){color:#3366cc}#wsearch .gl b:nth-child(2){color:#dc3912}#wsearch .gl b:nth-child(3){color:#ff9900}#wsearch .gl b:nth-child(4){color:#3366cc}#wsearch .gl b:nth-child(5){color:#109618}#wsearch .gl b:nth-child(6){color:#dc3912}
 #wsearch .ph{color:#8a8a8a;font-size:22px;flex:1}
@@ -239,7 +239,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
 #camlock svg{width:44px;height:44px;fill:#fff}
 /* home: holo search bar, dock, no analog clock */
 #home.dopen #wsearch,#home.dopen #shortcuts,#home.dopen #wpow{visibility:hidden}
-#wsearch{left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,16,20,.72);border:1px solid rgba(120,170,220,.45);
+left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,16,20,.72);border:1px solid rgba(120,170,220,.45);
   box-shadow:0 2px 8px rgba(0,0,0,.5);padding:0 12px;gap:8px}
 #wsearch .gl{font-weight:400;font-size:24px;letter-spacing:0}
 #wsearch .gl b{color:#dfe7ef !important}
@@ -285,6 +285,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
 .btn.g{background:linear-gradient(#3f9dd8,#2a6f9e);color:#fff}
 #shade{top:34px}
 
+#wsearch{position:absolute;left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:linear-gradient(#f2f2f4,#d8dade);border:1px solid #9aa0a8;display:flex;align-items:center;padding:0 12px;gap:9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+#wsearch .gl b{color:#6b7076 !important;font-weight:700 !important;font-size:25px !important}
+#wsearch .ph{color:#8a9099 !important}
+#wsearch img{filter:grayscale(1) brightness(.75);opacity:.9}
 </style>
 </head>
 <body>
@@ -320,7 +324,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
     </div>
     <div class="glare"></div>
   </div>
-  <div class="devname">OS Rewind Nexus S &middot; Android 2.3</div>
+  <div class="devname">OS Rewind Galaxy Nexus &middot; Android 4.0</div>
   <div class="keys">
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
@@ -331,10 +335,10 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v23a';
-let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+let S={wall:11,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
-const WP=[['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
+const WP=[['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair'],['ics','Shards']];
 const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
 
 /* real AOSP sounds (ship unlocked after first user gesture) */
@@ -361,8 +365,8 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','People','পিপল'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস']];
-const DRAWER=['phone','contacts','messaging','browser','calendar','play','email','maps','downloads','calculator','camera','alarmclock','gallery','music','gmail','settings'];
+const APPS=[['phone','Phone','ফোন'],['contacts','People','পিপল'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ']];
+const DRAWER=['chrome','gmail','maps','play','email','calendar','camera','gallery','music','drive','latitude','earth','googleplus','foursquare','bookmark','flash','getjar','astro','benchpi','cfbench','downloads','calculator','alarmclock','contacts','messaging','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -555,9 +559,9 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
 
 /* init */
 /* holo app wiring (ICS.more) */
-['calendar','play','email','maps','downloads','music','calculator','camera','alarmclock','settings'].forEach(function(id){
+['calendar','play','email','maps','downloads','music','calculator','camera','alarmclock','settings','chrome','drive','latitude','earth','googleplus','foursquare','bookmark','flash','getjar','astro','benchpi','cfbench'].forEach(function(id){
   B[id]=function(b){$('at').style.display='none';$('ab').style.top='34px';
-    var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings'}[id];
+    var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings',chrome:'browser',drive:'drive',latitude:'latitude',earth:'earth',googleplus:'googleplus',foursquare:'foursquare',bookmark:'bookmark',flash:'flash',getjar:'getjar',astro:'astro',benchpi:'benchpi',cfbench:'cfbench'}[id];
     var a=ICS.more[fn](b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});
     back=function(){return a.back();};};});
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();

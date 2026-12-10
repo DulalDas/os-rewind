@@ -607,3 +607,202 @@ window.ICS.more = (function () {
   return { play: play, maps: maps, email: email, downloads: downloads, calendar: calendar, music: music,
     calculator: calculator, camera: camera, clock: clock, settings: settings };
 })();
+
+/* Poster 7's remaining drawer apps: Drive, Latitude, Earth, Google+, Foursquare,
+   Bookmark, Flash Player, GetJar, ASTRO and the benchmark tools. Each has a drawn
+   icon in assets/icons/ and a simple working interior in the ICS holo style. */
+(function () {
+  var I = window.ICS, M = I.more, el = I.el, L;
+  function T(en, bn) { return L ? bn : en; }
+  function init(o) { L = o.lang === 'bn'; }
+  function page(host, o, cfg) {
+    init(o);
+    var sh = I.shell(); host.appendChild(sh.root);
+    var open = -1, note = null;
+    function head() {
+      sh.bar.innerHTML = '';
+      if (open >= 0) sh.bar.appendChild(I.act(I.BACK, function () { o.tick(); open = -1; draw(); }));
+      sh.bar.appendChild(el('div', 'ti', open >= 0 ? cfg.items[open][0] : cfg.title));
+      if (open < 0) sh.bar.appendChild(I.act(I.SEARCH, function () { o.tick(); o.toast(cfg.search || T('Search', 'সার্চ')); }));
+    }
+    function draw() {
+      head(); sh.body.className = 'body'; sh.body.innerHTML = '';
+      if (open < 0) {
+        cfg.items.forEach(function (it, i) {
+          var d = el('div', 'grow2');
+          var a = el('div', 'gav2', it[0].charAt(0)); a.style.background = it[2] || cfg.colour || '#2a6a9a';
+          var m = el('div', 'gm2'); m.append(el('div', 'gfrom2', it[0]), el('div', 'gsnip2', it[1]));
+          d.append(a, m);
+          d.onclick = function () { o.tick(); open = i; draw(); };
+          sh.body.appendChild(d);
+        });
+        if (cfg.note) { var n = el('div', 'grow2'); n.style.cursor = 'default'; n.append(el('div', 'gm2', '<div class="gsnip2">' + cfg.note + '</div>')); sh.body.appendChild(n); }
+        return;
+      }
+      var it = cfg.items[open];
+      var big = el('div', 'grow2'); big.style.cssText = 'cursor:default;display:block;padding:16px 14px';
+      var av = el('div', 'gav2', it[0].charAt(0)); av.style.cssText = 'width:64px;height:64px;border-radius:32px;font-size:26px;background:' + (it[2] || cfg.colour || '#2a6a9a');
+      big.append(av, el('div', 'gfrom2', it[0]), el('div', 'gsnip2', it[1]));
+      (cfg.detail ? cfg.detail(it) : []).forEach(function (l) {
+        var r = el('div', '', '<div class="gsnip2" style="margin-top:6px">' + l + '</div>');
+        big.appendChild(r);
+      });
+      sh.body.appendChild(big);
+      var btn = el('div', 'grow2'); btn.style.cssText = 'justify-content:center;cursor:pointer;color:#7fd0f0;font-size:16px';
+      btn.textContent = cfg.cta ? cfg.cta(it) : T('Open', 'খোলো');
+      var done = false;
+      btn.onclick = function () {
+        o.tick();
+        if (cfg.onCta) { cfg.onCta(it, btn, o); return; }
+        done = !done; btn.textContent = done ? T('Done', 'হয়ে গেছে') : (cfg.cta ? cfg.cta(it) : T('Open', 'খোলো'));
+        o.toast(done ? T('Saved', 'সেভ হয়েছে') : T('Undone', 'বাতিল'));
+      };
+      sh.body.appendChild(btn);
+    }
+    draw();
+    return { back: function () { if (open >= 0) { open = -1; draw(); return true; } o.onExit && o.onExit(); return true; } };
+  }
+
+  M.drive = function (host, o) {
+    return page(host, o, {
+      title: T('Drive', 'ড্রাইভ'), colour: '#3f7f4f',
+      items: [[T('Quarterly report.docx', 'কোয়ার্টারলি রিপোর্ট.docx'), T('Edited today · 240 KB', 'আজ এডিট · ২৪০ KB'), '#3f7f4f'],
+        [T('Poster scans', 'পোস্টার স্ক্যান'), T('Folder · 12 items', 'ফোল্ডার · ১২ আইটেম'), '#4a6fa5'],
+        [T('OS Rewind budget.xlsx', 'OS Rewind বাজেট.xlsx'), T('Edited 3 days ago · 88 KB', '৩ দিন আগে · ৮৮ KB'), '#3f7f4f'],
+        [T('Nexus photos', 'নেক্সাস ফটো'), T('Folder · 64 items', 'ফোল্ডার · ৬৪ আইটেম'), '#a5603a']],
+      detail: function (it) { return [T('Shared with 2 people', '২ জনের সাথে শেয়ার করা'), T('Stored in My Drive', 'My Drive-এ রাখা')]; }
+    });
+  };
+  M.latitude = function (host, o) {
+    return page(host, o, {
+      title: T('Latitude', 'ল্যাটিটিউড'), colour: '#3f8fbf', search: T('Find a friend', 'বন্ধু খোঁজো'),
+      items: [[T('Rupa', 'রূপা'), T('Salt Lake, 2 km away', 'সল্টলেক, ২ কিমি দূরে'), '#c2586a'],
+        [T('Sujit', 'সুজিৎ'), T('Park Street, 6 km away', 'পার্ক স্ট্রিট, ৬ কিমি দূরে'), '#4a9e4a'],
+        [T('Ma', 'মা'), T('Behala, 11 km away', 'বেহালা, ১১ কিমি দূরে'), '#b07a2a']],
+      detail: function (it) { return [T('Last seen 4 minutes ago', '৪ মিনিট আগে দেখা'), T('Sharing until I turn it off', 'আমি বন্ধ না করা পর্যন্ত শেয়ার হচ্ছে')]; },
+      cta: function () { return T('Show on map', 'ম্যাপে দেখাও'); },
+      onCta: function (it, btn, o) { o.toast(T('Opening Maps', 'ম্যাপস খুলছে')); }
+    });
+  };
+  M.earth = function (host, o) {
+    init(o);
+    var sh = I.shell(); host.appendChild(sh.root);
+    sh.bar.innerHTML = ''; sh.bar.appendChild(el('div', 'ti', T('Earth', 'আর্থ')));
+    sh.bar.appendChild(I.act(I.SEARCH, function () { o.tick(); o.toast(T('Search the globe', 'গ্লোবে খোঁজো')); }));
+    sh.body.className = 'body';
+    var g = el('div'); g.style.cssText = 'position:relative;height:300px;background:radial-gradient(circle at 34% 30%,#4f9ad4,#1c5f96 55%,#0b2c48);overflow:hidden';
+    var land = el('div'); land.style.cssText = 'position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(110,175,110,.85) 0 18%,transparent 19%),radial-gradient(ellipse at 66% 62%,rgba(110,175,110,.85) 0 15%,transparent 16%),radial-gradient(ellipse at 50% 20%,rgba(140,190,140,.7) 0 9%,transparent 10%)';
+    g.appendChild(land);
+    var places = [[T('Kolkata', 'কলকাতা'), '22.57N 88.36E'], [T('Tokyo', 'টোকিও'), '35.68N 139.69E'], [T('London', 'লন্ডন'), '51.50N 0.12W']];
+    var i = 0;
+    var lbl = el('div'); lbl.style.cssText = 'position:absolute;left:10px;bottom:10px;font-size:15px;color:#eaf4ff';
+    lbl.textContent = places[0][0] + ' · ' + places[0][1];
+    g.appendChild(lbl); sh.body.appendChild(g);
+    places.forEach(function (p) {
+      var d = el('div', 'grow2'); var m = el('div', 'gm2'); m.append(el('div', 'gfrom2', p[0]), el('div', 'gsnip2', p[1]));
+      d.append(m); d.onclick = function () { o.tick(); i = (i + 1) % places.length; lbl.textContent = p[0] + ' · ' + p[1]; land.style.transform = 'rotate(' + (i * 40) + 'deg)'; o.toast(p[0]); };
+      sh.body.appendChild(d);
+    });
+    return { back: function () { o.onExit && o.onExit(); return true; } };
+  };
+  M.googleplus = function (host, o) {
+    return page(host, o, {
+      title: T('Google+', 'গুগল+'), colour: '#c8402f',
+      items: [[T('Rupa Das', 'রূপা দাস'), T('Finally got the Nexus. Jelly Bean is smooth.', 'অবশেষে নেক্সাস। জেলি বিন মসৃণ।'), '#c2586a'],
+        [T('Sujit Roy', 'সুজিৎ রায়'), T('Poster set framed and up on the wall.', 'পোস্টার সেট ফ্রেম করে দেয়ালে দিলাম।'), '#4a9e4a'],
+        [T('Android Developers', 'অ্যান্ড্রয়েড ডেভেলপারস'), T('Holo is the new look for apps.', 'হলো অ্যাপের নতুন চেহারা।'), '#2f6fb5']],
+      detail: function (it) { return [T('Shared publicly', 'সবার সাথে শেয়ার'), T('3 comments', '৩টি কমেন্ট')]; },
+      cta: function () { return '+1'; }
+    });
+  };
+  M.foursquare = function (host, o) {
+    return page(host, o, {
+      title: T('Foursquare', 'ফোরস্কোয়ার'), colour: '#2f7fbf', search: T('Search places', 'জায়গা খোঁজো'),
+      items: [[T('Coffee House', 'কফি হাউস'), T('College Street · 300 m', 'কলেজ স্ট্রিট · ৩০০ মি'), '#2f7fbf'],
+        [T('Blue Sky Cafe', 'ব্লু স্কাই ক্যাফে'), T('Park Street · 2 km', 'পার্ক স্ট্রিট · ২ কিমি'), '#4a9e4a'],
+        [T('Science City', 'সায়েন্স সিটি'), T('Bypass · 9 km', 'বাইপাস · ৯ কিমি'), '#a5603a']],
+      detail: function (it) { return [T('Tips: 12 · Check-ins: 480', 'টিপস: ১২ · চেক-ইন: ৪৮০')]; },
+      cta: function () { return T('Check in', 'চেক ইন'); }
+    });
+  };
+  M.bookmark = function (host, o) {
+    return page(host, o, {
+      title: T('Bookmarks', 'বুকমার্ক'), colour: '#b07a2a',
+      items: [['developer.android.com', T('Design · Holo', 'ডিজাইন · হলো'), '#4a9e4a'],
+        ['gsmarena.com', T('Samsung Galaxy Nexus review', 'স্যামসাং গ্যালাক্সি নেক্সাস রিভিউ'), '#2f6fb5'],
+        ['os-rewind', T('Local museum notes', 'মিউজিয়ামের নোট'), '#a5603a']],
+      detail: function (it) { return [T('Saved in Browser', 'ব্রাউজারে সেভ করা')]; },
+      cta: function () { return T('Open', 'খোলো'); },
+      onCta: function (it, btn, o) { o.tick(); o.toast(T('Opening in Browser', 'ব্রাউজারে খুলছে')); }
+    });
+  };
+  M.flash = function (host, o) {
+    return page(host, o, {
+      title: T('Flash Player', 'ফ্ল্যাশ প্লেয়ার'), colour: '#b0302a',
+      items: [[T('Allow plug-ins', 'প্লাগ-ইন চালু'), T('On demand', 'চাহিদা অনুযায়ী'), '#b0302a'],
+        [T('Clear local storage', 'লোকাল স্টোরেজ মুছো'), T('0 KB used', '০ KB ব্যবহৃত'), '#4a5560'],
+        [T('Version', 'ভার্সন'), '11.1.115.17', '#4a5560']],
+      detail: function (it) { return [T('Set by the browser, not this screen', 'ব্রাউজার থেকেই নিয়ন্ত্রিত')]; }
+    });
+  };
+  M.getjar = function (host, o) {
+    return page(host, o, {
+      title: 'GetJar', colour: '#c8742a',
+      items: [[T('Snake 2', 'সাপ ২'), T('Free · 240 KB', 'ফ্রি · ২৪০ KB'), '#4a9e4a'],
+        [T('Chess Free', 'দাবা ফ্রি'), T('Free · 1.1 MB', 'ফ্রি · ১.১ MB'), '#2f6fb5'],
+        [T('TubeMate', 'টিউবমেট'), T('Free · 900 KB', 'ফ্রি · ৯০০ KB'), '#b0302a']],
+      detail: function (it) { return [T('Downloaded 1M+ times', '১০ লাখ+ বার ডাউনলোড')]; },
+      cta: function () { return T('Download', 'ডাউনলোড'); }
+    });
+  };
+  M.astro = function (host, o) {
+    init(o);
+    var sh = I.shell(); host.appendChild(sh.root);
+    var path = ['sdcard'], open = -1;
+    var tree = { sdcard: [[T('DCIM', 'DCIM'), T('Folder', 'ফোল্ডার')], [T('Download', 'ডাউনলোড'), T('Folder', 'ফোল্ডার')], [T('os-rewind.txt', 'os-rewind.txt'), T('2 KB text', '২ KB টেক্সট')]] };
+    function draw() {
+      sh.bar.innerHTML = '';
+      if (path.length > 1) sh.bar.appendChild(I.act(I.BACK, function () { o.tick(); path.pop(); draw(); }));
+      sh.bar.appendChild(el('div', 'ti', path[path.length - 1]));
+      sh.bar.appendChild(I.act(I.SEARCH, function () { o.tick(); o.toast(T('Search files', 'ফাইল খোঁজো')); }));
+      sh.body.className = 'body'; sh.body.innerHTML = '';
+      (tree[path[path.length - 1]] || []).forEach(function (f) {
+        var d = el('div', 'grow2'); var a = el('div', 'gav2', f[0].charAt(0)); a.style.background = /Folder/.test(f[1]) ? '#c8a02a' : '#4a6fa5';
+        var m = el('div', 'gm2'); m.append(el('div', 'gfrom2', f[0]), el('div', 'gsnip2', f[1]));
+        d.append(a, m);
+        d.onclick = function () { o.tick(); if (tree[f[0]]) { path.push(f[0]); draw(); } else o.toast(T('No viewer for this file', 'এই ফাইল দেখার অ্যাপ নেই')); };
+        sh.body.appendChild(d);
+      });
+    }
+    tree['DCIM'] = [[T('IMG_20120712_1048.jpg', 'IMG_20120712_1048.jpg'), T('1.8 MB image', '১.৮ MB ছবি')], [T('VID_20120712_1052.mp4', 'VID_20120712_1052.mp4'), T('12 MB video', '১২ MB ভিডিও')]];
+    tree['Download'] = [[T('poster-08.jpg', 'poster-08.jpg'), T('640 KB image', '৬৪০ KB ছবি')]];
+    draw();
+    return { back: function () { if (path.length > 1) { path.pop(); draw(); return true; } o.onExit && o.onExit(); return true; } };
+  };
+  function bench(title, unit) {
+    return function (host, o) {
+      init(o);
+      var sh = I.shell(); host.appendChild(sh.root);
+      sh.bar.innerHTML = ''; sh.bar.appendChild(el('div', 'ti', title));
+      sh.body.className = 'body';
+      var big = el('div'); big.style.cssText = 'padding:26px 16px;text-align:center;color:#dfe9f2;font-size:15px';
+      var val = el('div'); val.style.cssText = 'font-size:56px;font-weight:200;color:#7fd0f0;margin:6px 0';
+      val.textContent = '--';
+      var sub = el('div', '', T('Tap Run to benchmark this device', 'বেঞ্চমার্ক করতে Run চাপো'));
+      var run = el('div', 'grow2'); run.style.cssText = 'justify-content:center;cursor:pointer;color:#7fd0f0;font-size:17px';
+      run.textContent = T('Run benchmark', 'বেঞ্চমার্ক চালাও');
+      var busy = false;
+      run.onclick = function () {
+        if (busy) return; busy = true; o.tick(); var n = 0; val.textContent = '0';
+        var iv = setInterval(function () {
+          n += 7; val.textContent = String(n * 9);
+          if (n >= 100) { clearInterval(iv); busy = false; val.textContent = unit === 'pi' ? '1820' : '3140'; sub.textContent = T('Nexus-class result · finished in 8 s', 'নেক্সাস-মানের ফল · ৮ সেকেন্ডে শেষ'); o.toast(T('Benchmark complete', 'বেঞ্চমার্ক শেষ')); }
+        }, 90);
+      };
+      big.append(val, sub); sh.body.append(big, run);
+      return { back: function () { o.onExit && o.onExit(); return true; } };
+    };
+  }
+  M.benchpi = bench('BenchmarkPi', 'pi');
+  M.cfbench = bench('CF-Bench', 'cf');
+})();
