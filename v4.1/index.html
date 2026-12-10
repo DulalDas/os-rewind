@@ -304,6 +304,68 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #wsearch .ph{color:rgba(255,255,255,.88) !important}
 #wsearch img{filter:none !important;opacity:.95 !important}
 #drawer .g{grid-template-columns:repeat(4,1fr) !important;gap:18px 0 !important}
+
+/* ===== poster 8 (Android 4.1-4.3 Jelly Bean) shell, measured off the poster ===== */
+@font-face{font-family:'RobotoThin';src:url(assets/fonts/RobotoVar.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'RobotoLight';src:url(assets/fonts/RobotoVar.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'RobotoReg';src:url(assets/fonts/RobotoVar.woff2) format('woff2');font-weight:100 900}
+#cv{width:480px;height:896px}
+.screen{aspect-ratio:480/896}
+/* status bar: black, glyphs cut from the poster, time to the minute */
+#sb{height:38px;background:#000;border-bottom:0;padding:0 10px;font-family:'RobotoReg',Arial,sans-serif}
+#sb .l,#sb .r{height:38px}
+#sb .r img{display:none}
+#sb .r:before{content:'';width:78px;height:22px;margin-right:9px;background:url(assets/icons/p8_sb.png) center/contain no-repeat}
+#sb .t{font-family:'RobotoLight',Arial;font-weight:300;font-size:17px;letter-spacing:.2px;margin:0}
+#sb #sba{display:none}
+#p8car{display:none;font-family:'RobotoLight',Arial;font-weight:300;font-size:15px;color:#fff;padding-left:6px}
+#lock.on~#sb #p8car{display:block}
+/* home: poster wallpaper carries search strip + dock, hotspots sit on top */
+#hbg{background-image:url(assets/wallpapers/jb-home.jpg)!important;background-size:480px 896px;background-position:0 0}
+#wsearch{left:19px;top:42px;right:auto;width:440px;height:53px;opacity:0;background:none!important;border:0!important;box-shadow:none!important}
+#wsearch *{display:none}
+#wclock,#jclock,#shortcuts,#wpow,#livebg{display:none!important}
+#botbar{position:absolute;left:0;top:720px;width:480px;height:100px;background:none;border:0;display:block;z-index:20}
+#botbar img,#botbar #bbGrid{position:absolute;top:0;width:100px;height:100px;opacity:0;display:block}
+#bbPhone{left:12px}#bbTalk{left:99px}#bbGrid{left:179px}#bbChrome{left:269px}#bbCam{left:358px}
+/* nav bar */
+#navb{height:68px;background:#000;display:block}
+#navb div{position:absolute;top:11px;width:58px;height:46px;background-repeat:no-repeat;background-position:center;background-size:contain}
+#navb img{display:none}
+#nbBack{left:76px;background-image:url(assets/icons/p8_navback.png)}
+#nbHome{left:209px;background-image:url(assets/icons/p8_navhome.png)}
+#nbRecent{left:342px;background-image:url(assets/icons/p8_navrec.png)}
+/* drawer */
+#drawer{top:38px;bottom:68px;background:#000;padding:0;overflow:hidden}
+#dtabs{position:absolute;top:0;left:0;right:0;height:108px;background:#000;border:0;padding:0;display:block}
+#dtabs .dt{position:absolute;top:8px;height:auto;flex:none;font-family:'RobotoReg',Arial;font-size:15px;letter-spacing:.6px;color:#8b959e;border:0}
+#dtabs .dt.on{color:#fff;border:0}
+#dtApps{left:25px}
+#dtApps.on:after{content:'';position:absolute;left:8px;top:53px;width:82px;height:5px;background:#33b5e5}
+#dtWidgets{left:128px}
+#dtabs .bag{position:absolute;left:409px;top:8px;width:44px;height:44px;background:url(assets/icons/p8_bag.png) center/contain no-repeat}
+#dtabs .bag svg{display:none}
+#drawer .g{position:relative;display:block;padding:0;margin:0}
+.ai{position:absolute;width:100px;text-align:center;font-family:'RobotoReg',Arial;font-weight:400;font-size:15px;color:#fff;text-shadow:none}
+.ai img{width:84.5px;height:84.5px;margin:0 auto 4px;display:block;border-radius:0}
+/* lock */
+#lockbg{background-image:url(assets/wallpapers/jb-lock.jpg)!important;background-size:480px 896px}
+#lock .dim{display:none}
+#lock .time{top:88px;font-family:'RobotoLight',Arial;font-weight:200;font-size:94px;line-height:1.1;letter-spacing:-2px;text-shadow:none;color:#fff}
+#lock .date{top:198px;font-family:'RobotoLight',Arial;font-weight:300;font-size:21px;color:#e8f2f6;text-shadow:none}
+#lock .car{display:none}
+#lockhint{top:702px;font-family:'RobotoLight',Arial;font-weight:300;font-size:26px;color:#fff;letter-spacing:0}
+#lockmore{top:774px;bottom:auto;font-family:'RobotoLight',Arial;font-weight:300;font-size:21px;color:#a9bcc6}
+#lock .slider{display:none}
+#lock .emg{display:none}
+#ring{left:60px;top:305px;width:360px;height:360px;margin-left:0;border-radius:50%;background:none!important;border:0!important}
+#ring:before,#ring:after{display:none}
+#ring svg{display:none}
+#camlock{left:412px;top:840px;right:auto;width:50px;height:46px;opacity:0}
+#camlock svg{display:none}
+#lock.on~#navb{display:none}
+#lock.on~#sb{background:transparent}
+#p8chev{position:absolute;left:210px;top:837px;width:60px;height:38px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -593,6 +655,36 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   else if(h.startsWith('wall')){show('home');openApp('settings');}
   else boot();}
 init();
+</script>
+<script>
+/* poster 8 shell patch: real drawer icons cut from the poster, poster wallpapers, JB status time */
+(function(){
+  var LBL=['Chrome','Gmail','Maps','Play Store','YouTube','Calendar','Camera','Camera','Music','Calendar','Network','Contact','Google Now','Cireck','GoP','Videos','Pollcats','Messenger','Gate Maps','Settings'];
+  var CX=[66,180,295,409], CY=[136,274,413,552,690];
+  build=function(){
+    var s=$('shortcuts'); if(s){s.innerHTML='';s.style.display='none';}
+    var g=$('dg'); g.innerHTML='';
+    DRAWER.forEach(function(id,i){
+      var d=document.createElement('div'); d.className='ai';
+      d.style.cssText='left:'+(CX[i%4]-50)+'px;top:'+(CY[Math.floor(i/4)]-44)+'px';
+      d.innerHTML='<img src="assets/icons/p8_i'+(i<10?'0':'')+i+'.png" alt="">'+LBL[i];
+      d.onclick=function(){snd('tick');dclose();openApp(id);};
+      g.appendChild(d);
+    });
+  };
+  wall=function(){
+    $('hbg').style.backgroundImage='url("assets/wallpapers/jb-home.jpg")';
+    $('lockbg').style.backgroundImage='url("assets/wallpapers/jb-lock.jpg")';
+  };
+  build(); wall();
+  var l=$('sbl');
+  if(l&&!document.getElementById('p8car')){var sp=document.createElement('span');sp.id='p8car';sp.textContent='Carrier Liler';l.appendChild(sp);}
+  var lk=$('lock');
+  if(lk&&!document.getElementById('p8chev')){var c=document.createElement('div');c.id='p8chev';c.title='Unlock';c.onclick=function(){snd('tick');unlock();};lk.appendChild(c);}
+  var st0=$('st');
+  if(st0){var fix=function(){var v=st0.textContent.replace(/\s*(AM|PM)\s*$/,'');if(st0.textContent!==v)st0.textContent=v;};fix();
+    new MutationObserver(fix).observe(st0,{childList:true,characterData:true,subtree:true});}
+})();
 </script>
 </body>
 </html>
