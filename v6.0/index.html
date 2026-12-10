@@ -447,7 +447,8 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 /* drawer: the poster's white sheet */
 #drawer{top:0 !important;bottom:0 !important;left:0 !important;right:0 !important;background:transparent !important;padding:0 !important;overflow:hidden !important;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 #drawer.open{transform:translateY(0) !important}
-#mmdr{position:absolute;inset:0;background:#1b1b1b}
+#mmdr{position:absolute;inset:0;background:#dedede}
+#mmdr .foot{position:absolute;left:0;right:0;bottom:0;height:11px;background:#1b1b1b}
 #mmdr .bar{position:absolute;left:0;right:0;top:0;height:41px;background:#dedede}
 #mmdr .sheet{position:absolute;left:10px;right:11px;top:41px;height:828px;background:#fff;border-radius:14px 14px 0 0;overflow:hidden}
 #mmdr .sr{position:absolute;left:20px;top:7px;width:439px;height:56px;border:1px solid #dcdcdc;border-radius:4px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;box-sizing:border-box}
@@ -462,10 +463,10 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #dg .ai:nth-child(n+5) .lb{display:none !important}
 #azbar{position:absolute !important;right:14px !important;top:98px !important;height:660px !important;width:18px !important;background:none !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;align-items:center !important;font-size:9px !important;color:#5f6368 !important;pointer-events:none !important;z-index:8}
 #azbar span{font-size:9px !important;color:#5f6368 !important;line-height:1 !important}
-#mmdr .sb{position:absolute;right:3px;top:29px;width:6px;height:101px;border-radius:3px;background:#1f9d8b}
+#mmdr .sb{position:absolute;right:0px;top:72px;width:6px;height:67px;border-radius:3px;background:#1f9d8b}
 #mmdr .clock{position:absolute;right:14px;top:9px;font:400 15px Roboto,sans-serif;color:#3c4043}
-#mmdr .sbi{position:absolute;right:74px;top:11px;display:flex;gap:6px;align-items:center}
-#mmdr .sbi svg{width:15px;height:15px;fill:#4a4a4a}
+#mmdr .sbi{position:absolute;right:62px;top:11px;display:flex;gap:6px;align-items:center}
+#mmdr .sbi svg{width:18px;height:18px;fill:#4a4a4a}
 </style>
 </head>
 <body>
@@ -1023,8 +1024,8 @@ init();
     var sb=$('sb'), r=sb&&sb.querySelector('.r');
     if(!r)return;
     var g=document.createElement('div'); g.id='mmglyphs';
-    g.innerHTML='<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
-                '<span style="display:block;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+WIFI+'</span>'+
+    g.innerHTML='<span style="display:block;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+WIFI+'</span>'+
+                '<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
                 '<span style="display:block;width:19px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+BATT+'</span>';
     r.insertBefore(g,r.firstChild);
     function set12(){ var t=$('st'); if(t&&t.textContent!=='12:00')t.textContent='12:00'; }
@@ -1034,12 +1035,12 @@ init();
   var st=document.createElement('div');
   st.style.cssText='position:absolute;left:0;right:0;top:0;height:36px;z-index:60;pointer-events:none';
   st.innerHTML='<div id="mmlkt" style="position:absolute;left:22px;top:10px;font:400 15px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)"></div>'+
-    '<div style="position:absolute;right:48px;top:11px;display:flex;gap:7px;align-items:center">'+
-      '<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
+    '<div style="position:absolute;right:40px;top:11px;display:flex;gap:7px;align-items:center">'+
       '<span style="display:block;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+WIFI+'</span>'+
+      '<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
       '<span style="display:block;width:19px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+BATT+'</span>'+
     '</div>'+
-    '<div style="position:absolute;right:20px;top:9px;width:19px;height:19px;border-radius:50%;background:#12b5a5"></div>';
+    '<div style="position:absolute;right:2px;top:7px;width:26px;height:26px;border-radius:50%;background:#12b5a5"></div>';
   lk.appendChild(st);
   (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='8:00 PM')T.textContent='8:00 PM'; } tk(); setInterval(tk,200); })();
 
@@ -1078,15 +1079,7 @@ init();
     d.style.cssText='position:absolute;left:'+l+'px;top:'+t+'px;width:120px;text-align:center;font:400 13px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;z-index:20';
     d.className='mh'; d.textContent=txt; hm.appendChild(d);
   }
-  lab(-3,672,'Google'); lab(355,672,'Play Store');
-  /* the poster's page dots, drawn over the wallpaper's smudged copies */
-  var dt=document.createElement('div');
-  dt.style.cssText='position:absolute;left:0;right:0;top:694px;height:22px;display:flex;align-items:center;justify-content:center;gap:9px;pointer-events:none;z-index:20';
-  dt.className='mh';
-  dt.innerHTML='<i style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.62);display:block"></i>'+
-               '<i style="width:12px;height:12px;border-radius:50%;background:#fff;display:block"></i>'+
-               '<i style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.62);display:block"></i>';
-  hm.appendChild(dt);
+  /* the poster's own baked labels and page dots are kept: no drawn copies over them */
   hot(hm,20,44,440,58,function(){openApp('browser');},'Google');
   hot(hm,20,588,86,90,function(){openApp('googleapp');},'Google');
   hot(hm,378,588,86,90,function(){openApp('play');},'Play Store');
@@ -1100,9 +1093,9 @@ init();
 
   /* ---------- drawer: the poster's white sheet, 4 x 6 cells ---------- */
   var wrap=document.createElement('div'); wrap.id='mmdr';
-  wrap.innerHTML='<div class="bar"></div>'+
+  wrap.innerHTML='<div class="bar"></div><div class="foot"></div>'+
     '<div class="clock">12:00</div>'+
-    '<div class="sbi"><span>'+SIG+'</span><span>'+WIFI+'</span><span style="width:17px">'+BATT+'</span></div>'+
+    '<div class="sbi"><span style="width:15px">'+WIFI+'</span><span style="width:14px">'+SIG+'</span><span style="width:17px">'+BATT+'</span></div>'+
     '<div class="sheet"><div class="sr"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span>Search apps\u2026</span></div>'+
       '<div class="hr"></div><div class="sb"></div></div>';
   dr.insertBefore(wrap,dr.firstChild);
