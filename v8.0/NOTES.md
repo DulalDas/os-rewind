@@ -41,3 +41,11 @@ Poster names, duplicates kept as printed:
 1. Build the shell (canvas 480x993, poster frame), hotspots for every control.
 2. Three signature apps for this release, built from Oreo screenshots with sources named.
 3. Comparisons against the poster, panel by panel, then poster 14 (v9.0 Pie).
+
+## Measured control positions (480-space, from the panels)
+Drawer: search pill y58-110 inset ~24 each side, magnifier and "Search apps..." in blue
+(#1a73e8-ish); divider line at y267; sheet is white full bleed; tiles 56px.
+Home: status text band y10-26; "At a Glance" y90-114; "Monday, Pixel 2 | 87 F" y137-158;
+icon row y620-680 with labels at y696-710; chevron y745-753; dock y785-844.
+Lock: status glyphs y9-26 (top right only); clock 12:28 y199-273; date line y301-323;
+round glyph row y371-397; padlock at x231-246 and camera at x431-452 in the bottom band.
