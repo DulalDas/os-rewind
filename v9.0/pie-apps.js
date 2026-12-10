@@ -119,26 +119,25 @@
     return r;
   }
 
-  function disc(color,path){
-    return '<div style="width:'+ICONSZ+'px;height:'+ICONSZ+'px;border-radius:50%;background:'+color+';'+
-      'margin-left:'+ICONX+'px;margin-right:'+(LEFT-ICONX-ICONSZ)+'px;flex:0 0 auto;'+
-      'display:flex;align-items:center;justify-content:center">'+svg(path,26,WHITE)+'</div>';
+  function disc(name){
+    return '<img src="assets/pie-settings/'+name+'.png" alt="" style="width:'+ICONSZ+'px;height:'+ICONSZ+'px;'+
+      'margin:'+Math.round((ROWPITCH-ICONSZ)/2)+'px '+(LEFT-ICONX-ICONSZ)+'px 0 '+ICONX+'px;flex:0 0 auto">';
   }
 
   var ROWS=[
-    ['M12 21 2 9.5a15.5 15.5 0 0 1 20 0z','#2094ee','Network & internet','Wi-Fi, mobile, data usage, hotspot',null],
-    ['M3 5h18v11H3zm0 13h6v2H3zm8 0h10v2H11z','#71a334','Connected devices','Bluetooth, NFC',null],
-    ['M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z','#ff7d0e','Apps & notifications','Permissions, default apps',null],
-    ['M8 5h8a1 1 0 0 1 1 1v15H7V6a1 1 0 0 1 1-1zm1 3v11h6V8zM10 2h4v3h-4z','#228a81','Battery','45% - Should last until about 10:45 PM','batt'],
-    ['M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM1 11h3v2H1zm19 0h3v2h-3zM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4zM16.3 6.3l1.4-1.4 2.1 2.1-1.4 1.4zM4.2 18.4l2.1-2.1 1.4 1.4-2.1 2.1z','#ffb504','Display','Wallpaper, sleep, font size',null],
-    ['M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z','#02b0af','Sound','Volume, vibration, Do Not Disturb','dnd'],
-    ['M4 6h16v5H4zm0 7h16v5H4zM7 8h2v1H7zm0 7h2v1H7z','#c14de4','Storage','15% used - 54.42 GB free',null],
-    ['M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z','#129b57','Security & location','Play Protect, screen lock, fingerprint',null],
-    ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z','#f25b8e','Accounts','Google',null],
-    ['M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 5-6 1.5V22h-2v-6h-2v6H9V8.5L3 7V5l6 1.5h6L21 5z','#2094ee','Accessibility','Screen readers, display, interaction controls',null],
-    ['M12 11v2h5.5c-.2 1.3-1.5 3.8-5.5 3.8A5.8 5.8 0 1 1 16 7.4l1.5-1.5A8 8 0 1 0 20 12c0-.3 0-.7-.1-1z','#4285f4','Google','Services & preferences',null],
-    ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z','#5f6368','System','Languages, time, backup, updates',null],
-    ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm1.8-7.2-.9.9c-.7.7-.9 1.2-.9 2.3h-2v-.5c0-.9.4-1.7 1-2.3l1.2-1.2c.4-.4.6-.8.6-1.4a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.6-1.2 2.2z','#2094ee','Tips & support','Help articles, phone & chat support',null]
+    ['network','Network & internet','Wi-Fi, mobile, data usage, hotspot',null],
+    ['devices','Connected devices','Bluetooth, NFC',null],
+    ['apps','Apps & notifications','Permissions, default apps',null],
+    ['battery','Battery','45% - Should last until about 10:45 PM','batt'],
+    ['display','Display','Wallpaper, sleep, font size',null],
+    ['sound','Sound','Volume, vibration, Do Not Disturb','dnd'],
+    ['storage','Storage','15% used - 54.42 GB free',null],
+    ['security','Security & location','Play Protect, screen lock, fingerprint',null],
+    ['accounts','Accounts','Google',null],
+    ['accessibility','Accessibility','Screen readers, display, interaction controls',null],
+    ['google','Google','Services & preferences',null],
+    ['system','System','Languages, time, backup, updates',null],
+    ['tips','Tips & support','Help articles, phone & chat support',null]
   ];
 
   function settings(b){
@@ -155,8 +154,8 @@
     list.style.cssText='padding-top:22px';
     body.appendChild(list);
     ROWS.forEach(function(r){
-      var target=r[4]==='dnd'?function(){openApp('dnd');}:r[4]==='batt'?function(){openApp('battsaver');}:function(){toast(r[2]);};
-      list.appendChild(row('',disc(r[1],r[0]),r[2],r[3],target));
+      var target=r[3]==='dnd'?function(){openApp('dnd');}:r[3]==='batt'?function(){openApp('battsaver');}:function(){toast(r[1]);};
+      list.appendChild(row('',disc(r[0]),r[1],r[2],target));
     });
     /* the field really filters: tapping it swaps in an input, typing hides rows */
     pill.onclick=function(){
@@ -242,14 +241,14 @@
     /* switch row: the capture puts the 81px switch at x 950, y 262 */
     var r=el('div',null,
       '<div style="flex:1;font:400 20px '+MONO+';color:'+INK+'">Turn on automatically</div>'+
-      '<div class="tg" style="width:36px;height:26px;border-radius:13px;background:'+BLUE+';position:relative;flex:0 0 auto">'+
-        '<div class="kn" style="position:absolute;top:3px;left:13px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s"></div></div>');
-    r.style.cssText='display:flex;align-items:center;padding:14px 21px 14px '+LEFT+'px;background:'+WHITE+';cursor:pointer';
+      '<div class="tg" style="width:38px;height:26px;border-radius:13px;background:'+BLUE+';position:relative;flex:0 0 auto">'+
+        '<div class="kn" style="position:absolute;top:3px;left:16px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s"></div></div>');
+    r.style.cssText='display:flex;align-items:center;padding:14px 23px 14px '+LEFT+'px;background:'+WHITE+';cursor:pointer';
     r.onclick=function(){
       snd('tick');
       var t=r.querySelector('.tg'),k=r.querySelector('.kn');
       var was=t.style.background===BLUE||t.style.background==='rgb(26, 115, 232)';
-      t.style.background=was?'#dadce0':BLUE;k.style.left=was?'3px':'13px';
+      t.style.background=was?'#dadce0':BLUE;k.style.left=was?'3px':'16px';
       toast(was?'Turn on automatically off':'Turn on automatically on');
     };
     body.appendChild(r);
@@ -265,12 +264,12 @@
     var fill=el('div',null,'');
     fill.style.cssText='position:absolute;left:0;top:0;height:4px;border-radius:2px;background:'+BLUE+';width:15%';
     var knob=el('div',null,'');
-    knob.style.cssText='position:absolute;top:-8px;width:20px;height:20px;border-radius:50%;background:'+BLUE+';left:calc(15% - 10px)';
+    knob.style.cssText='position:absolute;top:-7px;width:18px;height:18px;border-radius:50%;background:'+BLUE+';left:calc(15% - 11px)';
     track.appendChild(fill);track.appendChild(knob);
     var pct=15;
     function setPct(p){
       pct=Math.max(5,Math.min(75,p));
-      fill.style.width=pct+'%';knob.style.left='calc('+pct+'% - 10px)';
+      fill.style.width=pct+'%';knob.style.left='calc('+pct+'% - 11px)';
       lab.textContent='At '+pct+'%';
     }
     track.onclick=function(e){
@@ -289,12 +288,13 @@
     var on=false;
     body.appendChild(btn);
 
+    body.appendChild(hairline(16));
     var note=el('div',null,
-      '<div style="width:30px;flex:0 0 auto;padding-top:2px">'+
+      '<div style="width:23px;flex:0 0 auto;padding-top:2px;margin-right:40px">'+
         svg('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',24,'#5f6368')+'</div>'+
       '<div style="flex:1;font:400 17px/20px '+MONO+';color:'+SUB+'">'+
         'To extend your battery life, Battery Saver turns off some device features and restricts apps.</div>');
-    note.style.cssText='display:flex;padding:47px 12px 0 '+LEFT+'px;background:'+WHITE;
+    note.style.cssText='display:flex;padding:33px 12px 0 21px;background:'+WHITE;
     body.appendChild(note);
     var pad=el('div',null,'');pad.style.cssText='height:28px';body.appendChild(pad);
     back=backTo(function(){openApp('settings');});
