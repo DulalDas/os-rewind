@@ -943,7 +943,7 @@ init();
   var lt=$('lt');
   if(lt){var keep=function(){if(lt.textContent!=='12:28')lt.textContent='12:28';};keep();setInterval(keep,500);}
   var st0=$('st');
-  if(st0){var fix=function(){var v=st0.textContent.replace(/\s*(AM|PM)\s*$/,'');if(st0.textContent!==v)st0.textContent=v;};fix();
+  if(st0){var fix=function(){if(st0.textContent!=='12:28')st0.textContent='12:28';};fix();
     new MutationObserver(fix).observe(st0,{childList:true,characterData:true,subtree:true});}
 })();
 </script>

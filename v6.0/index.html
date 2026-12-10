@@ -1044,7 +1044,7 @@ init();
     var LT=$('lt'), LD=$('ld');
     function fix(){ if(LT.textContent!=='12:28')LT.textContent='12:28'; if(LD.textContent!=='Tuesday, March 08, 2015')LD.textContent='Tuesday, March 08, 2015'; }
     fix(); setInterval(fix,500);
-    (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='8:00 PM')T.textContent='8:00 PM'; } tk(); setInterval(tk,200); })();
+    (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='12:28')T.textContent='12:28'; } tk(); setInterval(tk,200); })();
     new MutationObserver(fix).observe(LT,{childList:true,characterData:true,subtree:true});
     new MutationObserver(fix).observe(LD,{childList:true,characterData:true,subtree:true});
   })();
@@ -1079,7 +1079,7 @@ init();
     '</div>'+
     '<div style="position:absolute;right:2px;top:7px;width:26px;height:26px;border-radius:50%;background:#12b5a5"></div>';
   lk.appendChild(st);
-  (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='8:00 PM')T.textContent='8:00 PM'; } tk(); setInterval(tk,200); })();
+  (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='12:28')T.textContent='12:28'; } tk(); setInterval(tk,200); })();
 
   function card(top,h){
     var c=document.createElement('div');
