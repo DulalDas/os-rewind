@@ -49,3 +49,8 @@ Home: status text band y10-26; "At a Glance" y90-114; "Monday, Pixel 2 | 87 F" y
 icon row y620-680 with labels at y696-710; chevron y745-753; dock y785-844.
 Lock: status glyphs y9-26 (top right only); clock 12:28 y199-273; date line y301-323;
 round glyph row y371-397; padlock at x231-246 and camera at x431-452 in the bottom band.
+
+## State of the page
+`v8.0/index.html` is still the OLD first-pass page (611 lines, commit 3fe3469) and is to be
+replaced by the poster-13 build. `assets/` holds the old build's files (nav, notices, status,
+preview, icon-192/512) plus the new poster cuts in `assets/icons` and `assets/wallpapers`.
