@@ -20,3 +20,16 @@ same way as Oreo: crop pixel values divided by the panel-to-canvas ratio.
 Next steps when this version starts: measure the screen inset inside each panel, sample the
 wallpaper, cut the drawer icons from the poster, then build shell -> three panels -> three
 interiors, comparing panel by panel at matched width.
+
+## What the next run needs to know first
+
+The poster 14 crops include the phone's frame and side buttons, so the screen inside them is
+not a clean rectangle at the crop edge. A brightness threshold does not find it: the poster
+background, the bezel and the frame highlight all overlap in value. The working method on
+poster 13 was to zoom a panel, pick the screen corners by eye against the rounded corner of
+the glass, and confirm by checking that the status bar's own baseline sits where the poster
+shows it. Do that here rather than trusting a detector.
+
+Screen content worth measuring once the inset is known: the status bar row (2:18, then the
+wifi/signal/battery cluster), the clock block, the date and weather line, the three
+notification cards with their icon, header line, title and body, and the lock glyph.
