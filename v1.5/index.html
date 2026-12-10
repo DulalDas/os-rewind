@@ -359,7 +359,7 @@ function build(){const s=$('shortcuts');s.innerHTML='';
   const HLAB={phone:['Dialer','ডায়ালার']};
   [['phone',20,536],['browser',140,536],['contacts',260,536],['settings',380,536]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';['market','gmail','youtube','messaging','calculator','alarmclock','camera','gallery'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');closeDrawer();openApp(id);};g.appendChild(d);});}
+  const g=$('dg');g.innerHTML='';['market','browser','calculator','camera','gmail','maps','youtube','settings'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');closeDrawer();openApp(id);};g.appendChild(d);});}
 function openDrawer(){$('drawer').classList.add('open');$('home').classList.add('drawer-open');}
 function closeDrawer(){$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');}
 $('tab').onclick=()=>{openDrawer();snd('tick');};$('dtab').onclick=closeDrawer;
