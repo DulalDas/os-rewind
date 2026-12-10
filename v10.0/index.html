@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>OS Rewind - Android 9 Pie (2018)</title>
+<title>OS Rewind - Android 10 (2019)</title>
 <style>
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans.ttf);font-weight:400}
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
@@ -403,7 +403,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #lkm,#lock .dim,#lock .time,#lock .date,#lock .car,#ring,#camlock,#lockchev,#lockhint,#lockmore,#lock .slider{display:none!important}
 #home.on~#navb,#drawer.open~#navb{background:transparent!important;border:0!important}
 #home.on~#navb svg,#drawer.open~#navb svg{opacity:0}
-/* ===== Android 9 Pie: poster 14 shell ===== */
+/* ===== Android 10: poster 15 shell ===== */
 :root{--cw:480px;--ch:982px}
 #cv{width:var(--cw)!important;height:var(--ch)!important}
 .screen{aspect-ratio:var(--cw)/var(--ch)!important}
@@ -974,7 +974,7 @@ init();
   var s=Math.min(1, (window.innerWidth-8)/w, (window.innerHeight-8)/h);
   document.documentElement.style.setProperty('--piefit', s);}
   window.addEventListener('resize', fit); fit();})();
-/* poster 14 shell patch: Pie hotspots over the poster's own panels, and the drawer redrawn */
+/* poster 15 shell patch: Android 10 hotspots over the poster's own panels, and the drawer redrawn */
 (function(){
   var $=function(i){return document.getElementById(i);};
   function hot(parent,l,t,w,h,fn,title){
