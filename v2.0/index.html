@@ -337,7 +337,8 @@ const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0
 
 /* layers */
 const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')};let cur='boot';
-function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');hmenu(false);}
+function clearToast(){const t=$('toast');if(t){clearTimeout(toast._t);t.classList.remove('s');}}
+function show(n){if(n!=='app')clearToast();Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');hmenu(false);}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
@@ -425,7 +426,7 @@ function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=
 let back=null;
 const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
 let presetNum=null,wallSub=false;
-function openApp(id){$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+function openApp(id){clearToast();$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
 const ERA={bg:'#0f0f10',fg:'#eaeaea',line:'#262626',acc:'#8cc63f',dim:'#9aa0a6',hdrbg:'rgba(255,255,255,.07)',rad:'3px',fs:'15px',hfs:'17px'};

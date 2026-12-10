@@ -565,7 +565,8 @@ const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0
 
 /* layers */
 const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')};let cur='boot';
-function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')dclose();$('shade').classList.remove('open');hmenu(false);}
+function clearToast(){const t=$('toast');if(t){clearTimeout(toast._t);t.classList.remove('s');}}
+function show(n){if(n!=='app')clearToast();Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')dclose();$('shade').classList.remove('open');hmenu(false);}
 function dclose(){$('drawer').classList.remove('open');$('home').classList.remove('dopen');}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
@@ -661,7 +662,7 @@ function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classLis
 let back=null;
 const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
 let presetNum=null,wallSub=false;
-function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+function openApp(id){clearToast();const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
 
