@@ -445,7 +445,7 @@ function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(
 
 /* apps registry */
 const APPS=[['phone','Phone','ফোন'],['contacts','People','পিপল'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার']];
-const DRAWER=['chrome','gmail','maps','play','youtube','calendar','camera','camera2','music','calendar2','earth','phone','now','currents','evernote','videos','talk','messenger','fieldtrip','settings'];
+const DRAWER=['chrome','gmail','maps','play','youtube','calendar','camera','camera2','music','calendar2','browser','phone','now','currents','evernote','videos','talk','messenger','fieldtrip','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -664,7 +664,7 @@ init();
 <script>
 /* poster 8 shell patch: real drawer icons cut from the poster, poster wallpapers, JB status time */
 (function(){
-  var LBL=['Chrome','Gmail','Maps','Play Store','YouTube','Calendar','Camera','Camera','Music','Calendar','Earth','Phone','Google Now','Currents','Evernote','Videos','Talk','Messenger','Field Trip','Settings'];
+  var LBL=['Chrome','Gmail','Maps','Play Store','YouTube','Calendar','Camera','Camera','Music','Calendar','Browser','Phone','Google Now','Currents','Evernote','Videos','Talk','Messenger','Field Trip','Settings'];
   var CX=[66,180,295,409], CY=[136,274,413,552,690];
   build=function(){
     var s=$('shortcuts'); if(s){s.innerHTML='';s.style.display='none';}
