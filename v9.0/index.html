@@ -1051,9 +1051,10 @@ var l=document.getElementById('lock');if(l&&!document.querySelector('.layer.on')
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
 
 <script>/* a builder that throws must not leave a blank screen: say so instead */
-(function(){function notice(b){b.innerHTML='<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#121316;color:#e8eaed;font:400 15px Roboto,Arial,sans-serif"><b style="font-size:22px;font-weight:500">App</b><span style="color:#9aa0a6">Not available in this museum</span></div>';}
+(function(){function nameOf(id){try{var a=APPS.filter(function(z){return z[0]===id;})[0];if(a)return (typeof S!=='undefined'&&S.lang==='bn')?a[2]:a[1];}catch(e){}return id.charAt(0).toUpperCase()+id.slice(1);}
+function notice(b,id){b.innerHTML='<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#121316;color:#e8eaed;font:400 15px Roboto,Arial,sans-serif"><b style="font-size:22px;font-weight:500">'+nameOf(id)+'</b><span style="color:#9aa0a6">Not available in this museum</span></div>';}
 if(typeof B==='undefined')return;
-Object.keys(B).forEach(function(k){var f=B[k];if(typeof f!=='function')return;B[k]=function(b){try{f(b);}catch(e){b.innerHTML='';notice(b);}};});})();
+Object.keys(B).forEach(function(k){var f=B[k];if(typeof f!=='function')return;B[k]=function(b){try{f(b);}catch(e){b.innerHTML='';notice(b,k);}};});})();
 </script>
 </body>
 </html>

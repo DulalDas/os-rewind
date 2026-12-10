@@ -38,3 +38,19 @@ already draws its own status bar, so a second overlay would double it.
 
 ## Drawer scroll indicator
 Cut from the poster at x 488..496, y 144..216 (assets/ten-drawer/rail.png), placed flush right.
+
+## Interiors
+Source for Settings: GSMArena "Android 10 review" p3 (android_10-review-1979p3.php), screenshot 17
+"Revamped Settings", full size at .../reviews/19/android-q-beta/sshots/-1080/gsmarena_017.jpg.
+Measured in the capture's own pixels, carried by 480/1080: row pitch 196, icon centre y 339,
+icon 100, text left 201, title cap top 300, subtitle cap top 354, title 16sp, subtitle 14sp.
+The list is shifted down 19.3 canvas px because the poster's status bar (46 px) is taller than the
+capture's (~27 px); the shift keeps the source's own gap between the bar and the search pill.
+Icons and the search pill are cut from the capture; the text is drawn at the source's own size.
+
+The capture set has no Messages/Smart Reply screen and no Phone dialer, so those two interiors are
+not built. Screens it does have that are Android 10 signatures: system navigation (001),
+notification settings with smart actions (003/004), gestures (046).
+
+Reachability: poster 15's drawer has no Settings tile, so a sixth row sits below the fold with a
+Settings tile and the sheet scrolls. The poster's own 25 tiles are untouched.

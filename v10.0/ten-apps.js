@@ -111,20 +111,22 @@
   pill.onclick = function (e) { e.stopPropagation(); snd('tick'); toast('Search apps'); };
   dr.appendChild(pill);
 
-  var card = mk(dr, 'card', 'left:' + (15 * F) + 'px;top:' + (150 * F) + 'px;width:' + (467 * F) + 'px;height:' + (176 * F) + 'px');
-  var ct = mk(dr, 'tct', 'left:' + (36 * F) + 'px;top:' + (169 * F - 0.13 * 19) + 'px;font-size:19px');
+  var sc = mk(dr, '', 'position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);overflow-y:auto;overflow-x:hidden;scrollbar-width:none');
+  sc.style.setProperty('scrollbar-width','none');
+  var card = mk(sc, 'card', 'left:' + (15 * F) + 'px;top:' + (150 * F) + 'px;width:' + (467 * F) + 'px;height:' + (176 * F) + 'px');
+  var ct = mk(sc, 'tct', 'left:' + (36 * F) + 'px;top:' + (169 * F - 0.13 * 19) + 'px;font-size:19px');
   ct.textContent = 'Smart app recommendations';
-  var see = mk(dr, 'see', 'right:' + ((480 - 458 * F)) + 'px;top:' + (170 * F - 0.13 * 16) + 'px;font-size:16px');
+  var see = mk(sc, 'see', 'right:' + ((480 - 458 * F)) + 'px;top:' + (170 * F - 0.13 * 16) + 'px;font-size:16px');
   see.textContent = 'See All';
   see.onclick = function (e) { e.stopPropagation(); snd('tick'); toast('See All'); };
-  mk(dr, 'div', 'left:' + (26 * F) + 'px;top:' + (347 * F) + 'px;width:' + (445 * F) + 'px');
+  mk(sc, 'div', 'left:' + (26 * F) + 'px;top:' + (347 * F) + 'px;width:' + (445 * F) + 'px');
 
   var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'asimaps', 'Asi Maps'],
               ['c4', 'drive', 'Google D...'], ['c5', 'microsoft', 'Microsoft']];
   var COLS = [33.25, 126, 218.75, 311.5, 404.25];
   CARD.forEach(function (c, i) {
     var cx = COLS[i] + 30, cy = 242, half = 33;
-    var d = mk(dr, 'tc', 'left:' + ((cx - half) * F) + 'px;top:' + ((cy - half) * F) + 'px;width:' + (66 * F) + 'px');
+    var d = mk(sc, 'tc', 'left:' + ((cx - half) * F) + 'px;top:' + ((cy - half) * F) + 'px;width:' + (66 * F) + 'px');
     var im = document.createElement('img');
     im.src = 'assets/ten-drawer/' + c[0] + '.png';
     im.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px;margin:0 auto';
@@ -145,7 +147,7 @@
     for (var i = 0; i < 5; i++) {
       var k = j * 5 + i, nmn = NAMES[k];
       var cx2 = COLS[i] + 30, cy2 = 379 + 132 * j + 30, half2 = 33;
-      var cell = mk(dr, 'tc', 'left:' + ((cx2 - half2) * F) + 'px;top:' + ((cy2 - half2) * F) + 'px;width:' + (66 * F) + 'px');
+      var cell = mk(sc, 'tc', 'left:' + ((cx2 - half2) * F) + 'px;top:' + ((cy2 - half2) * F) + 'px;width:' + (66 * F) + 'px');
       var im2 = document.createElement('img');
       im2.src = 'assets/ten-drawer/t' + ('0' + (k + 1)).slice(-2) + '.png';
       im2.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
@@ -183,6 +185,23 @@
 
   var rail = document.createElement('img');
   rail.className = 'rail'; rail.src = 'assets/ten-drawer/rail.png'; dr.appendChild(rail);
+
+  (function () {
+    var row = 379 + 132 * 5;
+    ['Settings'].forEach(function (nmn, i) {
+      var cx = COLS[i] + 30, cy = row + 30, half = 33;
+      var cell = mk(sc, 'tc', 'left:' + ((cx - half) * F) + 'px;top:' + ((cy - half) * F) + 'px;width:' + (66 * F) + 'px');
+      var im = document.createElement('img');
+      im.src = 'assets/ten-drawer/t-settings.png';
+      im.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
+      var sp = document.createElement('span');
+      sp.textContent = nmn;
+      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px';
+      cell.append(im, sp);
+      cell.title = nmn;
+      cell.onclick = function (e) { e.stopPropagation(); snd('tick'); open('settings'); };
+    });
+  })();
 
   var nav = document.createElement('img');
   nav.className = 'nav'; nav.src = 'assets/ten-drawer/nav.png'; dr.appendChild(nav);
