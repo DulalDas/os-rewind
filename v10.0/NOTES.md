@@ -147,3 +147,9 @@ Design references for features, not pixel-identical screenshots:
 - https://9to5google.com/2019/11/12/google-play-games-revamp/ (late 2019 Home and Library)
 
 These are offline reconstructions and sample data, not a claim of full app functionality. The inherited app interiors still need a separate period-accuracy pass.
+
+## Calendar and Play Movies & TV
+
+Calendar no longer opens the inherited December 2011 screen. It starts in September 2019, with sample events and working Schedule and Month views. The dark palette and the names of the views follow the May 2019 app: https://9to5google.com/2019/05/20/google-calendar-dark-mode/. The exhibit simplifies navigation and provides no account or sync.
+
+Play Movies & TV no longer opens the legacy local video list. Its museum catalog uses fictional titles, with the pre-Google-TV Home, Library and Watchlist navigation taken from https://9to5google.com/2018/03/12/google-play-movies-bottom-bar-redesign/. The 2019 release record is https://digital-overload.com/2019/07/24/google-play-movies-tv-4-14-18-update-introduces-new-user-interface-changes-for-easier-navigation/. Saving is in memory for the open screen only. Nothing can be streamed, rented or bought.

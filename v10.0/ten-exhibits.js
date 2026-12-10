@@ -73,6 +73,43 @@
     gallery(0);
   };
 
+  /* Google Calendar dark theme (May 2019) and Play Movies' Home/Library/Watchlist. */
+  B.calendar=function(b){
+    var s=screen(b,'Calendar'), month=8,year=2019,mode=0,selected=3;
+    var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var events={3:['Android 10 release','Museum milestone'],16:['Review the exhibit','Sample calendar event'],27:['Check the poster archive','Sample calendar event']};
+    function shift(d){month+=d;if(month<0){month=11;year--;}if(month>11){month=0;year++;}selected=1;render();}
+    function eventBox(day){var v=(month===8&&year===2019)?events[day]:null;cap(s.body,names[month]+' '+day);if(v)row(s.body,v[0],v[1],function(){s.body.replaceChildren();var a=node('article');a.append(node('h2',v[0]),node('p',names[month]+' '+day+', '+year+' · '+v[1]),btn('Back to Calendar',render));s.body.append(a);back=render;});else cap(s.body,'No sample events');}
+    function render(){
+      s.bar.replaceChildren(btn('‹',function(){shift(-1);}),node('strong',names[month]+' '+year),btn('›',function(){shift(1);}));
+      s.body.replaceChildren();tabs(s.body,['Schedule','Month'],mode,function(k){mode=k;render();});
+      cap(s.body,'Museum calendar · September 2019 is the exhibit date');
+      if(mode===0){if(month!==8||year!==2019)cap(s.body,'No sample events this month');else [3,16,27].forEach(eventBox);}
+      else {var grid=node('div');grid.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);padding:4px 10px;text-align:center;font-size:15px';
+        ['S','M','T','W','T','F','S'].forEach(function(n){var h=node('small',n);h.style.padding='10px 0';grid.append(h);});
+        for(var blank=0;blank<new Date(Date.UTC(year,month,1)).getUTCDay();blank++)grid.append(node('span'));
+        for(var day=1;day<=new Date(Date.UTC(year,month+1,0)).getUTCDate();day++)(function(d){var k=btn(String(d),function(){selected=d;render();});if(d===selected)k.style.cssText='background:#a8c7fa;color:#17181c;border-radius:20px';grid.append(k);})(day);
+        s.body.append(grid);eventBox(selected);
+      }
+      back=function(){show('home');};
+    }
+    render();
+  };
+
+  B.movies=function(b){
+    var s=screen(b,'Play Movies & TV'),mode=0,saved=new Set();
+    var picks=[['The Red Planet','Science fiction','#713c45'],['The Last Lighthouse','Adventure','#245a76'],['A Quiet Valley','Documentary','#475633']];
+    function render(k){mode=k;s.body.replaceChildren();cap(s.body,'Museum catalog · fictional titles, no rentals or playback');
+      if(k===1)cap(s.body,'No purchased or rented titles.');
+      else {var list=k===0?picks:picks.filter(function(m){return saved.has(m[0]);});if(!list.length)cap(s.body,'Save a title from Home to start your watchlist.');
+        list.forEach(function(m){var tile=row(s.body,m[0],m[1],function(){details(m);});tile.style.cssText='border-left:10px solid '+m[2]+';min-height:82px';});}
+      bottomTabs(s,['Home','Library','Watchlist'],k,render);back=function(){show('home');};}
+    function details(m){s.body.replaceChildren();var a=node('article'),hero=node('div');hero.style.cssText='height:140px;border-radius:10px;background:'+m[2];
+      var save=btn(saved.has(m[0])?'Remove from watchlist':'Add to watchlist',function(){if(saved.has(m[0]))saved.delete(m[0]);else saved.add(m[0]);details(m);});
+      a.append(hero,node('h2',m[0]),node('p',m[1]+' · Sample movie'),save,btn('Back to catalog',function(){render(mode);}));s.body.append(a);back=function(){render(mode);};}
+    render(0);
+  };
+
   [['springs','Springs','t05'],['sounds','Sounds','t06'],['christibaer','Christibaer','t19'],['stneonts','St Neonts','t25']].forEach(function(p){
     B[p[0]]=function(b){var s=screen(b,p[1]);var info=node('article');var im=node('img');im.src='assets/ten-drawer/'+p[2]+'.png';im.alt='Original poster icon';im.style.width='66px';
       info.append(im,node('h2','From the poster'),node('p','This name is printed on the poster. The original app could not be verified. This is a museum entry, not a reconstruction of an identified app.'));
