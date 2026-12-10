@@ -201,7 +201,7 @@
     var art = el('div', 'art');
     art.innerHTML =
       '<h1>Android 7.0 Nougat is here</h1>' +
-      '<div class="meta">Posted by the Android Team \u00b7 August 22, 2016</div>' +
+      '<div class="meta">August 22, 2016</div>' +
       '<p>Nougat starts rolling out today to Nexus devices, and it brings a few things people have been asking for since the first phones.</p>' +
       '<h2>Two apps at once</h2>' +
       '<p>Hold the overview button and the screen splits, so a map and a message can sit side by side. Drag the divider to change how much room each one gets.</p>' +
