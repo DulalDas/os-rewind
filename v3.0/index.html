@@ -221,13 +221,18 @@ trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Goo
 <div class="note" style="margin-top:4px">Prototype: press the <b>Home</b> nav key 5 times for the Easter egg.</div>
 <script>
 const $=q=>document.querySelector(q);
-function tick(){const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),
+/* The museum rule: a page's drawn clock reads its own poster's time, it does not tick.
+   Honeycomb has no poster of its own (poster 3 in the set is Android 1.6 Donut, and 3.0's
+   source was never released), so this page holds the frozen 10:08 the rest of the site uses
+   for its own captures, with the date it is shown at. */
+const FIXED=new Date(2026,11,10,10,8,0);
+function tick(){const d=FIXED,h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'),
  h12=((h+11)%12)+1,ap=h<12?'AM':'PM';
  $('#st').textContent=h12+':'+m+' '+ap;$('#wt').textContent=h12+':'+m;$('#lt').textContent=h12+':'+m;
  const ds=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  $('#ld').textContent=ds;
  $('#wd').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
-tick();setInterval(tick,1000);fit();
+tick();fit();
 let layer='lock'; // lock | home | drawer | app | egg
 function show(L){
  layer=L;
@@ -258,7 +263,7 @@ APPS.forEach(a=>{const d=document.createElement('div');d.className='appi';
  d.innerHTML='<img src="assets/icons/'+a.id+'.png" alt=""><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);grid.appendChild(d);});
 function openApp(a){$('#apptitle').textContent=a.n;const b=$('#appbody');b.innerHTML=VIEWS[a.id]();show('app');if(a.id==='calculator')wireCalc(b);if(a.id==='clock')wireClock(b);}
-function wireClock(b){const e=b.querySelector('#bct');const f=()=>{const d=new Date();e.textContent=(((d.getHours()+11)%12)+1)+':'+String(d.getMinutes()).padStart(2,'0');};f();b._ct=setInterval(()=>{if(!document.body.contains(e))clearInterval(b._ct);else f();},500);}
+function wireClock(b){const e=b.querySelector('#bct');const f=()=>{const d=FIXED;e.textContent=(((d.getHours()+11)%12)+1)+':'+String(d.getMinutes()).padStart(2,'0');};f();}
 const VIEWS={
  browser:()=>'<div class="brow"><div class="burl"><div class="u">www.google.com</div></div><div class="bpage">Honeycomb browser &mdash; tabbed, incognito, sync. Demo page.</div></div>',
  camera:()=>'<div class="cam"><div class="vf"></div><div class="ring2"></div></div>',
