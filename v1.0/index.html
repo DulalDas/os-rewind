@@ -272,7 +272,16 @@ const AU={tick:'assets/audio/Effect_Tick.ogg',sms:'assets/audio/F1_New_SMS.ogg',
 function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});}catch(e){}}
 
 /* scale canvas */
-function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+function fit(){const s=$('screen');
+  /* The canvas scales to the screen's width. On a short phone viewport that makes
+     the whole handset taller than the window, so the top of the frame starts off
+     screen. Cap the handset's own scale by the height it has to fit in; on a
+     window tall enough for it this changes nothing. */
+  const ph=document.querySelector('.phone');
+  if(ph){const h=ph.offsetHeight,room=innerHeight-8,k=h>room?room/h:1;
+    if(k<1){ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';}
+    else{ph.style.transform='';ph.style.marginBottom='';}}
+  $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
 
 /* i18n */
