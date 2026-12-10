@@ -330,7 +330,11 @@ function fit(){const s=$('screen');
       gap=parseFloat(cs.rowGap||cs.gap)||0;
     let chrome=pad;
     [...document.body.children].forEach(function(e){if(e.tagName!=='SCRIPT'&&e!==ph)chrome+=e.offsetHeight+gap;});
-    const room=innerHeight-chrome-16,k=h>room?room/h:1;
+    /* landscape: the crumb and footer wrap to many lines in a short window, so
+       sizing the handset to them leaves a sliver. Give the handset the window
+       height instead and let the page scroll for the rest. */
+    const portrait=innerHeight>=innerWidth;
+    const room=innerHeight-(portrait?chrome:pad)-16,k=h>room?room/h:1;
     /* a handset fixed to the viewport keeps its own horizontal centring */
     const fixed=getComputedStyle(ph).position==='fixed';
     if(k<1){ph.style.transformOrigin='top center';
@@ -338,7 +342,7 @@ function fit(){const s=$('screen');
       ph.style.marginBottom=fixed?'':(-(1-k)*h)+'px';
       if(fixed)ph.style.top=(pad/2)+'px';}
     else{ph.style.transform='';ph.style.marginBottom='';if(fixed)ph.style.top='';}
-    document.body.style.justifyContent=chrome+k*h+gap>innerHeight?'flex-start':'';
+    document.body.style.justifyContent=(!portrait||chrome+k*h+gap>innerHeight)?'flex-start':'';
   }
   $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
