@@ -205,6 +205,36 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* poster 5 (Froyo 2.2) geometry */
+#home.on ~ #sb{display:none}
+#wfy{position:absolute;left:22px;top:47px;width:442px;height:159px;border-radius:14px;background:linear-gradient(#585d63,#191d21);border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.10);color:#fff;cursor:pointer;z-index:4}
+#wfy .t{position:absolute;left:12px;top:20px;font-size:96px;line-height:1;font-weight:400;letter-spacing:-2px;text-shadow:0 2px 5px rgba(0,0,0,.6);transform:scaleX(1.12);transform-origin:left center;white-space:nowrap}
+#wfy .d{position:absolute;left:22px;top:126px;font-size:18px;color:#f2f4f6;text-shadow:0 1px 3px #000}
+#wfy .w{position:absolute;right:2px;top:9px;width:100px}
+#wfy .tp{position:absolute;right:26px;top:100px;font-size:22px;color:#fff;text-shadow:0 1px 3px #000}
+#wfy .tm{position:absolute;right:26px;top:140px;font-size:19px;color:#eef1f4;text-shadow:0 1px 3px #000}
+#wclock{display:none}
+#wsearch{left:22px;right:14px;top:270px;height:80px;border-radius:10px;background:linear-gradient(#fefefe,#dcdcdc);border:1px solid #9d9d9d;box-shadow:0 3px 9px rgba(0,0,0,.5);display:flex;align-items:center;padding:0 6px 0 3px;gap:6px;cursor:pointer}
+#wsearch .gl{display:none}
+#wsearch #mag{width:50px;height:52px;flex:none}
+#wsearch .ph{color:#9a9a9a;font-size:30px;font-family:Georgia,'Times New Roman',serif;flex:1;background:#fff;border:1px solid #bcbcbc;border-radius:4px;height:58px;line-height:58px;padding-left:14px;margin-right:4px}
+#wsearch #mic{width:52px;height:58px;flex:none;padding:5px;border:1px solid #b4b4b4;border-radius:6px;background:linear-gradient(#fbfbfb,#e3e3e3)}
+#botbar{left:100px;right:auto;top:645px;bottom:auto;width:300px;height:73px;border-radius:16px;background:linear-gradient(rgba(70,70,74,.55),rgba(14,14,16,.88));border:1px solid rgba(255,255,255,.10);box-shadow:0 4px 12px rgba(0,0,0,.5);padding:0;display:block}
+#botbar img{position:absolute}
+#bbPhone{left:31px;top:11px}
+#bbGrid{position:absolute;left:123px;top:13px;width:46px;height:46px;display:block;background:none;padding:0;border-radius:0}
+#bbGrid img{position:static;width:46px;height:46px}
+#bbBrowser{left:213px;top:12px}
+#dotL,#dotR{position:absolute;top:675px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:11px 0 0 rgba(255,255,255,.9),23px 0 0 rgba(255,255,255,.9);z-index:3}
+#dotL{left:31px}
+#dotR{left:433px}
+#shortcuts,#tab{display:none}
+#drawer{left:0;right:0;top:0;bottom:0;background:linear-gradient(#3d3d3d,#1b1b1b);border:none;border-radius:0;z-index:30;padding:0}
+#drawer .g{display:grid;grid-template-columns:repeat(4,96px);grid-template-rows:repeat(3,143px);column-gap:16px;row-gap:0;padding:26px 0 0 0}
+.ai{font-size:23px;line-height:1.15;padding:0;text-shadow:0 1px 3px #000;height:143px}
+.ai img{display:block;width:62px;height:62px;margin:0 auto 5px}
+#dgd{position:absolute;left:0;right:0;bottom:0;height:142px;background:rgba(0,0,0,.16);border-top:1px solid rgba(255,255,255,.10);display:grid;grid-template-columns:repeat(4,96px);grid-template-rows:143px;column-gap:16px;row-gap:0;padding:10px 0 0 0}
 </style>
 </head>
 <body>
@@ -222,12 +252,13 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div><div id="livebg"></div>
-        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
+        <div id="wfy"><div class="t" id="wfyT">10:08</div><div class="d" id="wfyD">Monday, July 27</div><img class="w" src="assets/icons/weather.png" alt=""><div class="tp">28&deg; / 39&deg;</div><div class="tm">Tomorrow &#8635;</div></div>
+        <div id="wsearch"><img id="mag" src="assets/icons/searchmag.png" alt=""><span class="ph">Google</span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
-        <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><div id="bbGrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="assets/icons/browser.png" id="bbBrowser" alt=""></div>
-        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
+        <div id="botbar"><img src="assets/icons/dockh_phone.png" id="bbPhone" style="width:48px;height:50px" alt=""><div id="bbGrid"><img src="assets/icons/dockh_grid.png" alt=""></div><img src="assets/icons/dockh_globe.png" id="bbBrowser" style="width:54px;height:59px" alt=""></div><div id="dotL"></div><div id="dotR"></div>
+        <div id="drawer"><div class="g" id="dg"></div><div id="dgd"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
@@ -252,10 +283,10 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v22a';
-let S={wall:4,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
-const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
+const WP=[['froyo','Froyo'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
 const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
 
 /* real AOSP sounds (ship unlocked after first user gesture) */
@@ -282,7 +313,7 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস'],['notes','Notes','নোট'],['market','Android Market','অ্যান্ড্রয়েড মার্কেট'],['gmail','Gmail','জিমেইল'],['maps','Maps','ম্যাপ'],['youtube','YouTube','ইউটিউব'],['newsweather','News & Weather','নিউজ ও ওয়েদার']];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -294,7 +325,7 @@ const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
   $('st').textContent=hm+' '+ap;$('lt').textContent=hm;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
+  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();if($('wfyT')){$('wfyT').textContent=hm;$('wfyD').textContent=ds;}$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
   const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
@@ -360,11 +391,20 @@ function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';if($('w
 $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
-function build(){const s=$('shortcuts');s.innerHTML='';
-  [['messaging',30,120],['contacts',170,120]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
-$('bbGrid').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
+function build(){const s=$('shortcuts');if(s)s.innerHTML='';
+  const DL={phone:['Phone','ফোন'],contacts:['Contacts','কন্টাক্ট'],messaging:['Messages','মেসেজ'],notes:['Notes','নোট'],market:['Android Market','অ্যান্ড্রয়েড মার্কেট'],camera:['Camera','ক্যামেরা'],gmail:['Gmail','জিমেইল'],maps:['Maps','ম্যাপ'],youtube:['YouTube','ইউটিউব'],newsweather:['News & Weather','নিউজ ও ওয়েদার'],settings:['Settings','সেটিংস']};
+  const g=$('dg');g.innerHTML='';
+  [['phone','phone'],['contacts','contacts'],['messaging','messages'],['notes','notes'],['market','market'],['camera','camera'],['gmail','gmail'],['maps','maps'],['youtube','youtube'],['newsweather','newsweather'],['settings','settings']].forEach(([id,ic])=>{
+    const dl=DL[id];const d=document.createElement('div');d.className='ai';
+    d.innerHTML='<img src="assets/icons/'+ic+'.png" alt="">'+(S.lang==='bn'?dl[1]:dl[0]);
+    d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});
+  const gd=$('dgd');gd.innerHTML='';
+  [['phone','dockphone','Phone','ফোন'],['contacts','dockcontacts','Contacts','কন্টাক্ট'],['messaging','dockmessages','Messages','মেসেজ'],['browser','internet','Internet','ইন্টারনেট']].forEach(([id,ic,en,bn])=>{
+    const d=document.createElement('div');d.className='ai';
+    d.innerHTML='<img src="assets/icons/'+ic+'.png" alt="">'+(S.lang==='bn'?bn:en);
+    d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};gd.appendChild(d);});
+}
+$('bbGrid').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};if($('dtab'))$('dtab').onclick=()=>$('drawer').classList.remove('open');
 function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classList.toggle('on',lv);if(!lb.childElementCount)for(let i=0;i<4;i++){const bm=document.createElement('div');bm.className='beam';bm.style.left=(i*120)+'px';bm.style.animationDelay=(i*-1.7)+'s';lb.appendChild(bm);}}const u=lv?'none':'url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=lv?'url("'+wpu(0)+'")':u;}
 
 /* app framework */
@@ -374,6 +414,15 @@ let presetNum=null,wallSub=false;
 function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
+function stubApp(id,en,bn){return b=>{const n=S.lang==='bn'?bn:en;b.style.top='0';$('at').style.display='';
+  b.innerHTML='<div style="padding:26px 22px;font-size:19px;line-height:1.55;color:#ececec">'+
+    (S.lang==='bn'?'অ্যান্ড্রয়েড ২.২-এর জন্য '+n+' অ্যাপটি এখনো বানানো হয়নি। পরের ধাপে আসছে।':'The '+n+' app for Android 2.2 is not rebuilt yet. It comes in the app pass.')+
+    '</div>';
+  back=()=>{show('home');return true;};};}
+B.notes=stubApp('notes','Notes','নোট');B.market=stubApp('market','Android Market','অ্যান্ড্রয়েড মার্কেট');
+B.gmail=stubApp('gmail','Gmail','জিমেইল');B.maps=stubApp('maps','Maps','ম্যাপ');
+B.youtube=stubApp('youtube','YouTube','ইউটিউব');B.newsweather=stubApp('newsweather','News & Weather','নিউজ ও ওয়েদার');
+
 
 function osk(input){const k=el('div','osk');
   ['1234567890','qwertyuiop','asdfghjkl','<zxcvbnm.','_'].forEach(rw=>{const r=el('div','kr');
@@ -439,7 +488,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
   function sub(w){b.innerHTML='';back=()=>openApp('settings');
     if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});const lvc=el('div',S.wall==='live'?'s':'');lvc.style.background='linear-gradient(130deg,#0a1a2a,#2a6a9a)';lvc.innerHTML='<div style="color:#dff;font-size:17px;text-align:center;padding-top:44%">Nexus<br>(live)</div>';lvc.onclick=()=>{S.wall='live';save();wall();sub('wall');};g.appendChild(lvc);b.appendChild(g);}
     if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:4,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
     if(w==='acct'){$('at').textContent=bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync';const r0=el('div','row','<div>dulaldastk@gmail.com<small>Google</small></div>');r0.style.cursor='default';b.appendChild(r0);const a2=el('div','row',(bn?'+ অ্যাকাউন্ট যোগ করো':'+ Add account'));a2.onclick=()=>toast(t('na'));b.appendChild(a2);}
     if(w==='batt'){$('at').textContent=bn?'ব্যাটারি ব্যবহার':'Battery use';[[bn?'স্ক্রিন':'Screen',64],[bn?'সেল স্ট্যান্ডবাই':'Cell standby',18],[bn?'ফোন আইডল':'Phone idle',10],['Android System',8]].forEach(([nm2,p])=>{const r=el('div','row','<div style="flex:1">'+nm2+'<div style="height:12px;background:#222;border-radius:6px;margin-top:8px"><div style="height:12px;width:'+p+'%;background:#8cc63f;border-radius:6px"></div></div></div><span style="margin-left:14px">'+p+'%</span>');r.style.cursor='default';b.appendChild(r);});}
     if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
