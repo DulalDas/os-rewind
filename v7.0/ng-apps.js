@@ -104,121 +104,8 @@
     return { root: root, bar: bar, body: body };
   }
 
-  /* ---------- Phone: the white dialer, speed dial and call history ---------- */
-  function phone(b) {
-    $('at').style.display = 'none'; $('ab').style.top = '34px'; $('ab').style.bottom = '56px';
-    var s = shell(b);
-    var CALLS = [
-      ['Rafi', 'Mobile', '10:04', '#1e88e5', 'inb'],
-      ['Mom', 'Mobile', '9:30', '#43a047', 'missed'],
-      ['Pizza House', 'Work', '8:08', '#e53935', 'outb'],
-      ['Tamim', 'Mobile', 'Yesterday', '#8e24aa', 'inb'],
-      ['Dee Dee', 'Home', 'Yesterday', '#ad1457', 'inb']
-    ];
-
-    function header(title) {
-      s.bar.innerHTML = '';
-      s.bar.append(el('div', 'ti', title), act(s.bar, ICON.search, function () { toast('Search contacts'); }, 'Search'),
-        act(s.bar, ICON.dots, function () { toast('Call settings'); }, 'More'));
-    }
-
-    function history() {
-      header('Phone');
-      s.body.innerHTML = '';
-      var tabs = el('div', 'tabs');
-      ['Speed dial', 'Call history'].forEach(function (n, i) {
-        var t = el('div', 'tab' + (i ? ' on' : ''), n);
-        t.onclick = function () { if (window.snd) snd('tick'); if (!i) toast('Speed dial'); else toast('Call history'); };
-        tabs.appendChild(t);
-      });
-      s.body.appendChild(tabs);
-      CALLS.forEach(function (c) {
-        var r = el('div', 'mrow');
-        var av = el('div', 'mav', c[0][0]); av.style.background = c[3];
-        r.append(av, el('div', 'mmid', '<div class="mnm">' + c[0] + '</div><div class="msn">' + c[1] + '</div>'),
-          el('div', 'mtm', c[2]));
-        var g = el('div', 'sic', ICON[c[4]]); g.style.cssText = 'width:24px;height:24px;flex:0 0 24px;opacity:.6';
-        g.querySelector('svg').style.cssText = 'width:20px;height:20px;fill:#5f6368';
-        r.appendChild(g);
-        r.onclick = function () { if (window.snd) snd('tick'); toast('Calling ' + c[0] + ' \u2026'); };
-        s.body.appendChild(r);
-      });
-      var fab = el('div', 'fab', ICON.pad);
-      fab.title = 'Keypad';
-      fab.onclick = function () { if (window.snd) snd('tick'); keypad(); };
-      s.root.appendChild(fab);
-    }
-
-    function keypad() {
-      header('Phone');
-      s.body.innerHTML = '';
-      var old = s.root.querySelector('.fab'); if (old) old.remove();
-      var num = el('div', 'dnum', '');
-      var sub = el('div', 'dsub', 'Enter a number');
-      var wrap = el('div', 'dial');
-      wrap.append(num, sub);
-      var pad = el('div', 'pad');
-      [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
-       ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']].forEach(function (k) {
-        var d = el('div', 'dkey', k[0] + (k[1] ? '<small>' + k[1] + '</small>' : ''));
-        d.onclick = function () {
-          if (window.snd) snd('tick');
-          if (num.textContent.length < 14) num.textContent += k[0];
-          sub.textContent = num.textContent ? 'Add to contacts' : 'Enter a number';
-        };
-        pad.appendChild(d);
-      });
-      wrap.appendChild(pad);
-      var call = el('div', 'call', ICON.call);
-      call.onclick = function () {
-        if (!num.textContent) { toast('Enter a number first'); return; }
-        if (window.snd) snd('tick');
-        toast('Calling ' + num.textContent + ' \u2026');
-      };
-      wrap.appendChild(call);
-      s.body.appendChild(wrap);
-    }
-
-    history();
-    back = function () {
-      if (s.body.querySelector('.dial')) { history(); return; }
-      show('home');
-    };
-  }
-
-  /* ---------- Chrome 51: the rounded URL field and the page under it ---------- */
-  function chrome(b) {
-    $('at').style.display = 'none'; $('ab').style.top = '34px'; $('ab').style.bottom = '0';
-    var root = el('div', 'ng'); b.appendChild(root);
-    var bar = el('div', 'cbar');
-    var url = el('div', 'curl', '<span class="lk">android.com</span>/nougat');
-    url.onclick = function () { if (window.snd) snd('tick'); toast('Search or type URL'); };
-    var tabs = el('div', 'ctab', '3');
-    tabs.onclick = function () { if (window.snd) snd('tick'); toast('3 tabs'); };
-    var dots = el('div', 'ic', ICON.dots);
-    dots.onclick = function () { if (window.snd) snd('tick'); toast('New tab, Bookmarks, History'); };
-    bar.append(url, tabs, dots);
-    root.appendChild(bar);
-    root.appendChild(el('div', 'cprog'));
-    var body = el('div', 'nbody');
-    root.appendChild(body);
-    body.appendChild(el('div', 'site', 'Android'));
-    var art = el('div', 'art');
-    art.innerHTML =
-      '<h1>Android 7.0 Nougat is here</h1>' +
-      '<div class="meta">August 22, 2016</div>' +
-      '<p>Nougat starts rolling out today to Nexus devices, and it brings a few things people have been asking for since the first phones.</p>' +
-      '<h2>Two apps at once</h2>' +
-      '<p>Hold the overview button and the screen splits, so a map and a message can sit side by side. Drag the divider to change how much room each one gets.</p>' +
-      '<h2>Quick switch</h2>' +
-      '<p>Double-tap overview to jump back to the app you were in before, without hunting through the stack.</p>' +
-      '<h2>Bundled notifications</h2>' +
-      '<p>Messages from one app fold into a single card, and a reply can be typed straight into the notification without opening anything.</p>' +
-      '<h2>Doze on the go</h2>' +
-      '<p>The battery saving that used to need the phone lying still now works in a pocket too, when the phone is not being carried.</p>';
-    body.appendChild(art);
-    back = function () { show('home'); };
-  }
+  /* Phone and Chrome are the shared builders (shared/material-apps.js) driven with
+     Nougat's own numbers; the wrappers are at the bottom of this file. */
 
   /* ---------- Docs: the document list ---------- */
   function docs(b) {
@@ -298,10 +185,43 @@
     back = function () { show('home'); };
   }
 
-  B.phone = phone;
-  B.phone2 = phone;
-  B.chrome = chrome;
-  B.chrome2 = chrome;
+  /* ---------- Phone and Chrome: the shared builders, Nougat numbers ----------
+     Same implementation as Android 10 and Lollipop; the 2016 differences are data:
+     the white 56px bar, the 17px rounded address field, the green call button, the
+     blue keypad FAB. Reference: GSMArena's Android 7.0 Nougat review, pages 2 and 3. */
+  var NG = {
+    theme: {bg:'#fff',fg:'#212121',bar:'#fff',input:'#f1f3f4',dim:'#80868b',acc:'#1a73e8',line:'#f0f0f0',rad:'17px'},
+    vars: {'--lfont':'15px Roboto,Arial,sans-serif','--lbarH':'56px','--lbarPad':'0 4px 0 14px','--lbarGap':'0px',
+      '--lbarshadow':'0 1px 3px rgba(0,0,0,.18)','--ltitle':'20px','--lrowpad':'12px 16px','--lrowgap':'14px',
+      '--lnm':'16px','--lsub':'13px','--ltime':'12px','--ltab':'13px','--ltt':'uppercase','--lls':'.6px',
+      '--ltabshadow':'0 1px 2px rgba(0,0,0,.12)','--lkeyh':'58px','--lkeyr':'29px','--lpadw':'280px',
+      '--lnum':'24px','--lnumtxt':'30px','--lnumwt':'300','--lkeylet':'9px','--lkeyls':'1.6px',
+      '--lcall':'#1e8e3e','--lcallw':'56px','--lcallr':'28px','--lfabc':'#1a73e8','--lfab':'56px',
+      '--lfabr':'18px','--lfabb':'18px','--lav':'42px','--lavfont':'17px','--ric':'#5f6368',
+      '--lurl':'13px','--lurlh':'34px','--rurlfg':'#3c4043','--lartpad':'14px 16px 28px',
+      '--lh1':'21px','--lh2':'15px','--lp':'13.5px'},
+    icons: true, notify: toast, addressEditable: false, progress: true,
+    site: 'Android', addressHost: 'android.com', addressPath: '/nougat', tabsCount: '3',
+    headline: 'Android 7.0 Nougat is here',
+    phoneTabs: ['Speed dial', 'Call history'],
+    calls: [['Rafi','Mobile','10:04','#1e88e5','inb'],['Mom','Mobile','9:30','#43a047','missed'],
+            ['Pizza House','Work','8:08','#e53935','outb'],['Tamim','Mobile','Yesterday','#8e24aa','inb'],
+            ['Dee Dee','Home','Yesterday','#ad1457','inb']],
+    articleHTML: '<h1>Android 7.0 Nougat is here</h1><div class="meta">August 22, 2016</div>' +
+      '<p>Nougat starts rolling out today to Nexus devices, and it brings a few things people have been asking for since the first phones.</p>' +
+      '<h2>Two apps at once</h2><p>Hold the overview button and the screen splits, so a map and a message can sit side by side. Drag the divider to change how much room each one gets.</p>' +
+      '<h2>Quick switch</h2><p>Double-tap overview to jump back to the app you were in before, without hunting through the stack.</p>' +
+      '<h2>Bundled notifications</h2><p>Messages from one app fold into a single card, and a reply can be typed straight into the notification without opening anything.</p>' +
+      '<h2>Doze on the go</h2><p>The battery saving that used to need the phone lying still now works in a pocket too, when the phone is not being carried.</p>'
+  };
+  function sharedApp(b, build) {
+    $('at').style.display = 'none';
+    b.style.cssText = 'top:34px;bottom:56px;overflow:hidden;background:#fff';
+    var goBack = build(b, NG);
+    back = function () { if (!goBack()) show('home'); };
+  }
+  B.phone = B.phone2 = function (b) { sharedApp(b, RewindMaterial.phone); };
+  B.chrome = B.chrome2 = function (b) { sharedApp(b, RewindMaterial.chrome); };
   B.docs = docs;
   B.photos = photos;
   B.files = files;

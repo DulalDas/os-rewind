@@ -64,123 +64,8 @@
     return f;
   }
 
-  /* ---------- Phone: Material dialer ---------- */
-  function phone(b) {
-    var s = frame(b, { title: 'Phone', acts: [[ICO.search, function () { toast('Search contacts'); }, '#5f6368', 'Search'], [ICO.more, function () { toast('Call settings'); }, '#5f6368', 'More']] });
-    var CALLS = [
-      ['Rafi', 'Mobile', '10:04', '#1e88e5', 1],
-      ['Mom', 'Mobile', '9:30', '#43a047', 0],
-      ['Pizza House', 'Work', '8:08', '#e53935', 2],
-      ['Tamim', 'Mobile', 'Yesterday', '#8e24aa', 1],
-      ['Dee Dee', 'Home', 'Yesterday', '#ad1457', 1]
-    ];
-    function history() {
-      s.body.innerHTML = '';
-      var tabs = el('div');
-      tabs.style.cssText = 'display:flex;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);position:relative;z-index:2';
-      ['Speed dial', 'Call history'].forEach(function (n, i) {
-        var t = el('div', '', n);
-        t.style.cssText = 'flex:1;text-align:center;padding:14px 0 12px;font-size:13px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;border-bottom:2px solid ' +
-          (i ? '#1a73e8' : 'transparent') + ';color:' + (i ? '#1a73e8' : '#5f6368');
-        t.onclick = function () { if (window.snd) snd('tick'); toast(i ? 'Call history' : 'Speed dial'); };
-        tabs.appendChild(t);
-      });
-      s.body.appendChild(tabs);
-      CALLS.forEach(function (c) {
-        var r = el('div');
-        r.style.cssText = 'display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer';
-        var av = el('div', '', c[0][0]);
-        av.style.cssText = 'width:42px;height:42px;border-radius:21px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;background:' + c[3];
-        var mid = el('div', '', '<div style="font-size:16px;color:#202124">' + c[0] + '</div><div style="font-size:13px;color:#80868b;margin-top:2px">' + c[1] + '</div>');
-        mid.style.flex = '1';
-        var when = el('div', '', c[2]);
-        when.style.cssText = 'font-size:12px;color:#9aa0a6';
-        var g = el('div', '', '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1z"/></svg>');
-        g.style.cssText = 'width:22px;height:22px;flex:0 0 22px;opacity:' + (c[4] === 0 ? '.45' : '.6');
-        g.querySelector('svg').style.cssText = 'width:20px;height:20px;fill:#5f6368';
-        r.append(av, mid, when, g);
-        r.onclick = function () { if (window.snd) snd('tick'); toast('Calling ' + c[0] + ' \u2026'); };
-        s.body.appendChild(r);
-      });
-      var old = b.querySelector('.llfab'); if (old) old.remove();
-      var f = fab(b, '#1a73e8', ICO.pad, keypad);
-      f.className = 'llfab';
-    }
-    function keypad() {
-      s.body.innerHTML = '';
-      var wrap = el('div');
-      wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:8px 0 0';
-      var num = el('div', '');
-      num.style.cssText = 'font-size:30px;font-weight:300;height:42px;letter-spacing:1px;color:#202124';
-      var sub = el('div', 'Enter a number');
-      sub.style.cssText = 'font-size:12px;color:#5f6368;margin-bottom:10px;height:14px';
-      wrap.append(num, sub);
-      var pad = el('div');
-      pad.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:280px';
-      [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
-       ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']].forEach(function (k) {
-        var d = el('div', 'llkey', k[0] + (k[1] ? '<small>' + k[1] + '</small>' : ''));
-        d.style.cssText = 'height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:29px;cursor:pointer;font-size:24px;color:#202124;line-height:1';
-        d.querySelector('small') && (d.querySelector('small').style.cssText = 'font-size:9px;letter-spacing:1.6px;color:#5f6368;margin-top:3px');
-        d.onclick = function () {
-          if (window.snd) snd('tick');
-          if (num.textContent.length < 14) num.textContent += k[0];
-          sub.textContent = num.textContent ? 'Add to contact' : 'Enter a number';
-        };
-        pad.appendChild(d);
-      });
-      wrap.appendChild(pad);
-      var call = el('div', '', ICO.call);
-      call.style.cssText = 'width:56px;height:56px;border-radius:28px;background:#1e8e3e;display:flex;align-items:center;justify-content:center;margin:12px auto 0;cursor:pointer';
-      call.querySelector('svg').style.cssText = 'width:26px;height:26px;fill:#fff';
-      call.onclick = function () {
-        if (!num.textContent) { toast('Enter a number first'); return; }
-        if (window.snd) snd('tick');
-        toast('Calling ' + num.textContent + ' \u2026');
-      };
-      wrap.appendChild(call);
-      s.body.appendChild(wrap);
-      var old = b.querySelector('.llfab'); if (old) old.remove();
-    }
-    history();
-    back = function () { if (s.body.querySelector('.llkey')) { history(); return; } show('home'); };
-  }
-
-  /* ---------- Chrome 39: the Material toolbar ---------- */
-  function chrome(b) {
-    var s = frame(b, { title: 'Chrome', bg: '#fff' });
-    s.bar.innerHTML = '';
-    s.bar.style.padding = '0 8px';
-    var url = el('div', '', '<span style="color:#202124">android.com</span>/lollipop');
-    url.style.cssText = 'flex:1;height:34px;border-radius:4px;background:#f1f3f4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#5f6368;white-space:nowrap;overflow:hidden';
-    url.onclick = function () { if (window.snd) snd('tick'); toast('Search or type URL'); };
-    var tabs = el('div', '', '3');
-    tabs.style.cssText = 'width:24px;height:24px;border:2px solid #5f6368;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5f6368;margin:0 10px';
-    tabs.onclick = function () { if (window.snd) snd('tick'); toast('3 tabs'); };
-    s.bar.append(url, tabs);
-    act(s.bar, ICO.more, function () { toast('New tab, Bookmarks, History'); }, '#5f6368', 'More');
-    var prog = el('div');
-    prog.style.cssText = 'flex:0 0 auto;height:2px;background:#1a73e8;width:42%';
-    b.insertBefore(prog, s.body);
-    var site = el('div', 'Android', '');
-    site.textContent = 'Android';
-    site.style.cssText = 'background:#3f51b5;color:#fff;font-size:13px;padding:9px 16px';
-    s.body.appendChild(site);
-    var art = el('div');
-    art.style.cssText = 'padding:14px 16px 28px';
-    art.innerHTML =
-      '<div style="font-size:21px;color:#202124;line-height:1.25;margin-bottom:6px">Android 5.0 Lollipop is here</div>' +
-      '<div style="font-size:12px;color:#5f6368;margin-bottom:14px">November 3, 2014</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Lollipop introduced Material Design across Android phones and tablets.</p>' +
-      '<div style="font-size:15px;color:#202124;margin:18px 0 6px">Material design</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Flat colour, real depth, and motion that explains where a tap came from. Buttons answer under the finger with a ripple instead of a highlight.</p>' +
-      '<div style="font-size:15px;color:#202124;margin:18px 0 6px">Notifications on the lock screen</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Notifications can appear on the lock screen. The owner controls which notification details are visible.</p>' +
-      '<div style="font-size:15px;color:#202124;margin:18px 0 6px">ART</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Lollipop made ART the default Android runtime.</p>';
-    s.body.appendChild(art);
-    back = function () { show('home'); };
-  }
+  /* Phone and Chrome are the shared builders (shared/material-apps.js) driven with
+     Lollipop's own numbers; the wrappers are at the bottom of this file. */
 
   /* ---------- Translate ---------- */
   function translate(b) {
@@ -331,11 +216,44 @@
     back = function(){show('home');};
   }
 
+  /* ---------- Phone and Chrome: the shared builders, Lollipop numbers ----------
+     One implementation in shared/material-apps.js. Everything that differs in 2014 is
+     data here: the white 56px bar with its shadow, the 4px grey address field, the
+     green call button, the blue keypad FAB, the uppercase tabs. Reference: GSMArena's
+     Nexus 6 review (review-1164p6 and -p9). */
+  var LL = {
+    theme: {bg:'#fff',fg:'#212121',bar:'#fff',input:'#f1f3f4',dim:'#80868b',acc:'#1a73e8',line:'#f0f0f0',rad:'4px'},
+    vars: {'--lfont':'15px Roboto,Arial,sans-serif','--lbarH':'56px','--lbarPad':'0 4px 0 14px','--lbarGap':'0px',
+      '--lbarshadow':'0 2px 4px rgba(0,0,0,.18)','--ltitle':'20px','--lrowpad':'12px 16px','--lrowgap':'14px',
+      '--lnm':'16px','--lsub':'13px','--ltime':'12px','--ltab':'13px','--ltt':'uppercase','--lls':'.6px',
+      '--ltabshadow':'0 1px 2px rgba(0,0,0,.12)','--lkeyh':'58px','--lkeyr':'29px','--lpadw':'280px',
+      '--lnum':'24px','--lnumtxt':'30px','--lnumwt':'300','--lkeylet':'9px','--lkeyls':'1.6px',
+      '--lcall':'#1e8e3e','--lcallw':'56px','--lcallr':'28px','--lfabc':'#1a73e8','--lfab':'56px',
+      '--lfabr':'18px','--lfabb':'18px','--lav':'42px','--lavfont':'17px','--ric':'#5f6368',
+      '--lurl':'13px','--lurlh':'34px','--lartpad':'14px 16px 28px','--lh1':'21px','--lh2':'15px','--lp':'13.5px'},
+    icons: true, notify: toast, addressEditable: false, progress: true,
+    site: 'Android', addressHost: 'android.com', addressPath: '/lollipop', tabsCount: '3',
+    headline: 'Android 5.0 Lollipop is here',
+    phoneTabs: ['Speed dial', 'Call history'],
+    calls: [['Rafi','Mobile','10:04','#1e88e5','inb'],['Mom','Mobile','9:30','#43a047','missed'],
+            ['Pizza House','Work','8:08','#e53935','outb'],['Tamim','Mobile','Yesterday','#8e24aa','inb'],
+            ['Dee Dee','Home','Yesterday','#ad1457','inb']],
+    articleHTML: '<h1>Android 5.0 Lollipop is here</h1><div class="meta">November 3, 2014</div>' +
+      '<p>Lollipop introduced Material Design across Android phones and tablets.</p>' +
+      '<h2>Material design</h2><p>Flat colour, real depth, and motion that explains where a tap came from. Buttons answer under the finger with a ripple instead of a highlight.</p>' +
+      '<h2>Notifications on the lock screen</h2><p>Notifications can appear on the lock screen. The owner controls which notification details are visible.</p>' +
+      '<h2>ART</h2><p>Lollipop made ART the default Android runtime.</p>'
+  };
+  function sharedApp(b, build) {
+    $('at').style.display = 'none';
+    b.style.cssText = 'top:34px;bottom:56px;overflow:hidden;background:#fff';
+    var goBack = build(b, LL);
+    back = function () { if (!goBack()) show('home'); };
+  }
+  B.phone = B.phone2 = function (b) { sharedApp(b, RewindMaterial.phone); };
+  B.chrome = B.chrome2 = function (b) { sharedApp(b, RewindMaterial.chrome); };
+
   /* ---------- wiring ---------- */
-  B.phone = phone;
-  B.phone2 = phone;
-  B.chrome = chrome;
-  B.chrome2 = chrome;
   B.translate = translate;
   B.spotify = spotify;
   B.youtube = youtube;
