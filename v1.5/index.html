@@ -254,6 +254,9 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script src="../shared/apps.js"></script>
+<script src="cupcake-phone.js"></script>
+<script src="cupcake-gallery.js"></script>
+<script src="cupcake-browser.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v15a';
@@ -331,7 +334,7 @@ $('kMenu').onclick=()=>{if(cur==='lock'){unlock();return;}
     ['ic_menu_add',t('addhome'),()=>addHomeMenu()],
     ['ic_menu_gallery',t('wallpapers'),()=>wallpaperSub()],
     ['ic_menu_preferences',t('settings'),()=>openApp('settings')]],'OS Rewind Magic');
-  }else if(cur==='app')toast(t('na'));};
+  }else if(cur==='app'){if(window.appMenu)window.appMenu();else toast(t('na'));}};
 function addHomeMenu(){hmenu(true,[
   ['ic_menu_add',t('shortcuts'),()=>toast(t('na'))],
   ['ic_menu_compose',t('widgets')+' - '+t('analog'),()=>{S.wclock=!S.wclock;save();placeWidget();toast(t('analog')+' '+(S.wclock?'ON':'OFF'));}],
@@ -356,7 +359,7 @@ function build(){const s=$('shortcuts');s.innerHTML='';
   const HLAB={phone:['Dialer','ডায়ালার']};
   [['phone',20,536],['browser',140,536],['contacts',260,536],['settings',380,536]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';['market','browser','calculator','camera','gmail','maps','youtube','settings'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');closeDrawer();openApp(id);};g.appendChild(d);});}
+  const g=$('dg');g.innerHTML='';['market','gmail','youtube','messaging','calculator','alarmclock','camera','gallery'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');closeDrawer();openApp(id);};g.appendChild(d);});}
 function openDrawer(){$('drawer').classList.add('open');$('home').classList.add('drawer-open');}
 function closeDrawer(){$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');}
 $('tab').onclick=()=>{openDrawer();snd('tick');};$('dtab').onclick=closeDrawer;
@@ -380,13 +383,9 @@ function osk(input){const k=el('div','osk');
       b2.onclick=()=>{snd('tick');if(ch==='<')input.value=input.value.slice(0,-1);else if(ch==='_')input.value+=' ';else input.value+=ch;};
       r.appendChild(b2);});k.appendChild(r);});return k;}
 
-B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=el('div','dg');
-  [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(([k,s])=>{const x=el('button','',k+(s?'<small>'+s+'</small>':''));x.onclick=()=>{snd('tick');n+=k;d.textContent=n;};g.appendChild(x);});
-  const a=el('div','da');const c=el('button','btn g',t('call'));const de=el('button','btn','&#9003;');de.onclick=()=>{n=n.slice(0,-1);d.textContent=n;};
-  c.onclick=()=>{if(!n)return;snd('tick');b.innerHTML='';const v=el('div','',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:90px"><img src="assets/apps/picture_unknown.png" style="width:120px;height:120px" alt=""><div style="font-size:26px;color:#aaa">${t('calling')}</div><div style="font-size:50px">${n}</div></div>`);
-    const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
-  a.append(c,de);b.append(d,g,a);};
-
+B.phone=b=>{$('at').style.display='none';$('ab').style.top='38px';const cp=CupcakePhone(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,number:presetNum||'',
+  contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,kind:'mobile'})),onMessage:()=>{$('at').style.display='';openApp('messaging');}});
+  presetNum=null;window.appMenu=cp.menu;back=()=>{$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;show('home');return true;};}
 B.contacts=b=>{OSApps.contacts(b,{lang:S.lang,theme:ERA,onExit:()=>show('home'),tick:()=>snd('tick'),
   contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,color:['#4a90d9','#c2544a','#7cb342','#e0803a'][i%4]})),
   onCall:(num)=>{presetNum=num;openApp('phone');},
@@ -402,37 +401,11 @@ B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','
     setTimeout(()=>{S.msgs.push({m:0,x:t('reply'),at:now()});save();r();pushN('stat_notify_chat',t('newmsg'),'Rafi');},1400);};
   s.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};bar.append(i,s);b.append(th,bar);b.style.bottom='360px';$('app').appendChild(osk(i));};
 
-B.browser=b=>{const bar=el('div','bar');const i=el('input','fld');i.value='www.google.com';const g=el('button','btn',t('go'));bar.append(i,g);
-  const pg=el('div','pg');const r=q=>{pg.innerHTML='<div class="gg"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>'+(q&&q!=='www.google.com'?'<p>'+q.replace(/</g,'&lt;')+'</p>':'')+'<p>'+t('net')+'</p><p>3G &middot; 236 kbps</p>';};r('');
-  g.onclick=()=>r(i.value);i.onkeydown=e=>{if(e.key==='Enter')r(i.value);};b.append(bar,pg);b.style.bottom='360px';$('app').appendChild(osk(i));let cpt=null;pg.addEventListener('pointerdown',()=>{cpt=setTimeout(()=>toast(t('copied')),600);});['pointerup','pointermove','pointercancel'].forEach(ev=>pg.addEventListener(ev,()=>clearTimeout(cpt)));};
-
-B.calculator=b=>{let x='';const d=el('div','cd','0');const g=el('div','cg');
-  ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','&#9003;','='].forEach(k=>{const e=el('button','',k);if('/*-+'.includes(k))e.className='o';if(k==='=')e.className='e';
-    e.onclick=()=>{snd('tick');if(k==='C')x='';else if(k==='&#9003;')x=x.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent='Error';return;}}else x+=k;d.textContent=x||'0';};g.appendChild(e);});
-  b.append(d,g);};
-
-B.alarmclock=b=>{const w=el('div','al');
-  w.innerHTML='<div class="acwrap"><img src="assets/clock/clock_dial.png" alt=""><img class="hH" src="assets/clock/clock_hour.png" alt=""><img class="hM" src="assets/clock/clock_minute.png" alt=""></div><div class="big" id="liveclock"></div>';
-  const i=el('input','fld');i.type='time';const s=el('button','btn g',t('setalarm'));
-  s.onclick=()=>{if(!i.value)return;S.alarm=i.value;save();rn();toast(i.value);snd('tick');};
-  w.append(i,s);if(S.alarm){const r2=el('div','alrow','<span>'+S.alarm+'</span><span style="color:#8cc63f">ON</span>');w.appendChild(r2);}
-  b.appendChild(w);tickClock();};
-
-B.camera=b=>{let mode='photo';const c=el('div','cam');c.style.backgroundImage='url("'+wpu(S.wall)+'")';c.appendChild(el('div','vf'));const f=el('div','fl');c.appendChild(f);
-  const rec=el('div','','&#9679; REC <span id="rect">0:00</span>');rec.style.cssText='position:absolute;top:16px;left:16px;color:#f44;font-size:26px;display:none;text-shadow:0 1px 3px #000';c.appendChild(rec);
-  
-  const sh=el('div','sh');sh.style.justifyContent='space-between';const tog=el('button','btn','Video');tog.style.cssText='align-self:center;font-size:20px;padding:10px 18px;margin-left:10px';
-  tog.onclick=()=>{snd('tick');mode=mode==='photo'?'video':'photo';tog.textContent=mode==='photo'?'Video':'Photo';bt.style.filter=mode==='video'?'hue-rotate(310deg) saturate(1.6)':'';};
-  const bt=el('button');
-  bt.onclick=()=>{if(mode==='photo'){snd('cam');f.style.transition='none';f.style.opacity=.9;setTimeout(()=>{f.style.transition='opacity .4s';f.style.opacity=0;},60);S.shots.push(S.wall);save();toast(t('saved'));}
-    else{snd('cam');rec.style.display='block';let sec=0;const rt=rec.querySelector('#rect');const iv=setInterval(()=>{sec++;rt.textContent='0:0'+sec;},1000);setTimeout(()=>{clearInterval(iv);rec.style.display='none';S.vids.push(S.wall);save();toast(t('vidsaved'));},2600);}};
-  sh.appendChild(tog);sh.appendChild(bt);b.append(c,sh);};
-
-B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots);
-  const view=(i,vid)=>{snd('tick');const v=el('div','vw');v.style.backgroundImage='url("'+wpu(i)+'")';if(vid)v.innerHTML='<div class="ply">&#9654;</div>';v.onclick=()=>{v.remove();back=null;};b.appendChild(v);back=()=>{v.remove();back=null;};};
-  all.forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>view(i,false);g.appendChild(d);});
-  (S.vids||[]).forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.innerHTML='<div class="ply">&#9654;</div>';d.onclick=()=>view(i,true);g.appendChild(d);});b.appendChild(g);};
-
+B.browser=b=>{$('at').style.display='none';$('ab').style.top='38px';const cb=CupcakeBrowser(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast});
+  window.appMenu=cb.menu;back=()=>{$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;show('home');return true;};}
+B.gallery=b=>{$('at').style.display='none';$('ab').style.top='38px';const cg=CupcakeGallery(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,
+  photos:['p1.jpg','p2.jpg','p3.jpg','p4.jpg','p5.jpg','p6.jpg','p7.jpg','p8.jpg','p9.jpg','p10.jpg','p11.jpg','p12.jpg']});
+  window.appMenu=cg.menu;back=()=>{$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;show('home');return true;};}
 /* settings */
 B.maps=b=>{OSApps.maps(b,{lang:S.lang,theme:ERA,toast:toast});sharedBack();};
 
