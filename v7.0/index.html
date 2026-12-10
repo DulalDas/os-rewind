@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>OS Rewind - Android 6.0 Marshmallow (2015)</title>
+<title>OS Rewind - Android 7.0 Nougat (2016)</title>
 <style>
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans.ttf);font-weight:400}
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
@@ -358,29 +358,15 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #wsearch{left:14px !important;right:14px !important;top:26px !important;height:66px !important;border-radius:5px !important;background:#fff !important;box-shadow:0 2px 6px rgba(0,0,0,.25) !important;padding:0 14px !important;display:flex !important;align-items:center !important}
 #wsearch .gl{font-size:30px !important}
 #wsearch #mic{width:34px !important;height:34px !important;margin-left:auto}
-#wsearch .glmark{width:26px !important;height:26px !important;display:block;filter:none !important;opacity:1 !important}
 #botbar{background:transparent !important;height:150px !important;bottom:60px !important;align-items:center !important;justify-content:space-around !important;padding:0 10px !important}
 #botbar img{width:76px !important;height:76px !important;border-radius:0 !important}
 #bbGrid{background:rgba(255,255,255,.92) !important;border-radius:50% !important;width:76px !important;height:76px !important;display:flex !important;align-items:center !important;justify-content:center !important}
 #bbGrid img{width:52px !important;height:52px !important;filter:none !important}
-#dots{position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:center;gap:12px}
+#dots{position:absolute;left:0;right:0;bottom:232px;display:flex;justify-content:center;gap:12px}
 #dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.55);display:block}
 #dots i.on{background:#fff}
 #hgoogle{position:absolute;left:36px;bottom:400px;width:84px;height:84px;cursor:pointer}
 #hplay{position:absolute;right:36px;bottom:400px;width:84px;height:84px;cursor:pointer}
-#app .bd{top:34px !important;bottom:56px !important}
-/* poster 11: real icon crops from the poster drawer/home, poster sizing */
-#hgoogle{left:20px !important;bottom:208px !important;width:56px !important;height:56px !important}
-#hplay{right:22px !important;bottom:208px !important;width:58px !important;height:58px !important}
-#hgoogle img,#hplay img{width:100% !important;height:100% !important}
-#botbar{height:104px !important;bottom:52px !important;padding:0 26px !important}
-#botbar img{width:53px !important;height:53px !important}
-#bbGrid{width:53px !important;height:53px !important}
-#bbGrid img{width:53px !important;height:53px !important}
-#dg .ai img{width:56px !important;height:56px !important}
-
-#hgoogle::after,#hplay::after{content:attr(data-lbl);position:absolute;left:50%;transform:translateX(-50%);bottom:-20px;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);white-space:nowrap}
-#azbar span{font-size:9px !important;color:#555 !important}
 #navb{background:rgba(0,0,0,.55) !important;gap:104px !important}
 #navb div{width:70px !important;height:56px !important}
 #navb svg{width:34px !important;height:34px !important;fill:rgba(255,255,255,.9)}
@@ -395,32 +381,30 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #dg .ai img{width:64px !important;height:64px !important;margin:0 auto 8px !important;border-radius:0 !important}
 #dg .ai .lb{display:block !important;font-size:13px;color:#4a4a4a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* ===== Android 6.0 Marshmallow ===== */
-#lkm .cards{top:428px !important;left:34px !important;right:34px !important;gap:9px !important}
-#lkm .ncard{padding:11px 12px !important;border-radius:2px !important;background:rgba(255,255,255,.96) !important}
-#lkm .ncard .ic{width:22px !important;height:22px !important;background:#e8eaed !important}
-#lkm .ncard .ic svg{width:13px !important;height:13px !important;fill:#5f6368 !important}
-#lkm .ncard .ln i{height:8px !important;background:#dcdcdc !important}
-#lkm .ncard .ln i:first-child{width:74% !important;background:#d2d2d2 !important}
-#lkm .pad{top:78px !important;width:30px !important;height:30px !important;margin-left:-15px !important}
-#lkm .pad svg{width:30px !important;height:30px !important;fill:rgba(255,255,255,.9) !important}
-#lkm .bottom{bottom:14px !important}
-#lkm .bottom svg{width:30px !important;height:30px !important}
-#lock .time{top:262px !important;font-size:96px !important}
-#lockchev{display:none !important}
-#lock .date{top:360px !important;font-size:21px !important}
-#dtabs{height:64px !important;padding:0 12px !important;border-bottom:1px solid #dcdcdc !important}
-#dtsearch{background:#fff !important;border:0 !important;border-radius:0 !important;padding-left:6px !important;color:#9aa0a6 !important;font-size:16px !important}
-#dg .ai img{width:56px !important;height:56px !important;margin-bottom:6px !important}
-#dg .ai .lb{font-size:12px !important;color:#5f6368 !important}
-#drawer .g{gap:11px 2px !important;padding:8px 6px 8px !important}
-#azbar{position:absolute;right:0;top:64px;bottom:4px;width:20px;background:#fff;font-size:8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:9px;color:#9aa0a6;z-index:6;pointer-events:none}
-#drawer .g{padding-right:24px !important}
-#dg .ai img{width:58px !important;height:58px !important}
-#dg .ai img{width:52px !important;height:52px !important;margin:0 auto 4px !important}
-#dg .ai .lb{font-size:13px !important;color:#3f3f3f !important}
-#dg .g{gap:11px 0 !important;padding-top:8px !important}
-#azbar span{font-size:12px !important;color:#5f6368 !important}
+/* poster 10 shell: Lollipop panels as the wallpapers, poster-cut icons, poster hotspots */
+#cv{width:480px!important;height:880px!important}
+.screen{aspect-ratio:480/880!important}
+#sb{height:40px;background:transparent!important;border:0!important;padding:0}
+#sb .r img,#sb .t,#sb #sba{display:none!important}
+#app.on ~ #sb{height:34px;background:#000!important}
+#app.on ~ #sb .r img{display:inline-block!important}
+#app.on ~ #sb .t,#app.on ~ #sb #sba{display:block!important;color:#fff!important}
+#app.on ~ #navb{background:#000!important}
+#lockbg{background:url("assets/wallpapers/ll-lock.jpg") 0 0/480px 880px no-repeat!important}
+#hbg{background:url("assets/wallpapers/ll-home.jpg") 0 0/480px 880px no-repeat!important}
+#livebg,#wsearch,#wclock,#jclock,#dots,#hgoogle,#hplay,#shortcuts{display:none!important}
+#botbar{position:absolute;left:0;top:0;width:480px;height:880px;background:none!important;display:block;z-index:1}
+#botbar>*{display:none!important}
+#home.dopen .ngh{display:none!important}
+#drawer{top:0!important;bottom:0!important;padding-top:0!important;background:url("assets/wallpapers/ll-drawer.jpg") 0 0/480px 880px no-repeat!important;background-color:#fff!important;overflow:hidden!important}
+#dtabs,#dg,#wgt{display:none!important}
+#lkm,#lock .dim,#lock .time,#lock .date,#lock .car,#ring,#camlock,#lockchev,#lockhint,#lockmore,#lock .slider{display:none!important}
+#home.on~#navb,#drawer.open~#navb{background:transparent!important;border:0!important}
+#home.on~#navb svg,#drawer.open~#navb svg{opacity:0}
+/* poster 12 shell: Nougat panels as the wallpapers, poster hotspots on top */
+#lockbg{background:url("assets/wallpapers/ng-lock.jpg") 0 0/480px 880px no-repeat!important}
+#hbg{background:url("assets/wallpapers/ng-home.jpg") 0 0/480px 880px no-repeat!important}
+#drawer{top:0!important;bottom:0!important;padding-top:0!important;background:url("assets/wallpapers/ng-drawer.jpg") 0 0/480px 880px no-repeat!important;background-color:#fff!important;overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -437,7 +421,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
           <div class="cards">
             <div class="ncard" data-n="1"><div class="ic" style="background:#eceff1"><svg viewBox="0 0 24 24" fill="#546e7a"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm7-6V11a7 7 0 0 0-5-6.7V4a2 2 0 1 0-4 0v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg></div><div class="ln"><i></i><i></i></div></div>
             <div class="ncard" data-n="2"><div class="ic" style="background:#fdd835"><svg viewBox="0 0 24 24" fill="#6d4c41"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></div><div class="ln"><i></i><i></i></div></div>
-            <div class="ncard" data-n="3" style="display:none"><div class="ic" style="background:#eceff1"><svg viewBox="0 0 24 24" fill="#78909c"><path d="M17 9V7a5 5 0 0 0-10 0v2H5.5v12h13V9zm-8-2a3 3 0 0 1 6 0v2H9z"/></svg></div><div class="ln"><i></i><i></i></div></div>
+            <div class="ncard" data-n="3"><div class="ic" style="background:#eceff1"><svg viewBox="0 0 24 24" fill="#78909c"><path d="M17 9V7a5 5 0 0 0-10 0v2H5.5v12h13V9zm-8-2a3 3 0 0 1 6 0v2H9z"/></svg></div><div class="ln"><i></i><i></i></div></div>
           </div>
           <div class="bottom">
             <div id="lkc"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
@@ -451,14 +435,14 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div><div id="livebg"></div>
-        <div id="wsearch"><img class="glmark" src="assets/icons/g_pill.png" alt=""><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
+        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
         <div class="aclock" id="wclock" style="left:130px;top:238px;width:220px;height:220px"><img src="assets/clock/gb_dial.png" alt=""><img class="hH" src="assets/clock/gb_hour.png" alt=""><img class="hM" src="assets/clock/gb_minute.png" alt=""></div>
         <div id="homeclock" style="display:none"><div class="t" id="hct">12:28</div><div class="d" id="hcd"></div></div>
         <div id="jclock"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="4"/><line id="jh" x1="100" y1="100" x2="100" y2="46" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line id="jm" x1="100" y1="100" x2="100" y2="26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#fff"/></svg></div>
-        <div id="dots"><i></i><i class="on"></i><i></i></div><div id="hgoogle" title="Google" data-lbl="Google"><img src="assets/icons/google_g.png" alt="" style="width:84px;height:84px"></div><div id="hplay" title="Play Store" data-lbl="Play Store"><img src="assets/icons/play.png" alt="" style="width:84px;height:84px"></div><div id="shortcuts"></div>
+        <div id="dots"><i></i><i class="on"></i><i></i></div><div id="hgoogle" title="Google"><img src="assets/icons/google_g.png" alt="" style="width:84px;height:84px"></div><div id="hplay" title="Play Store"><img src="assets/icons/play.png" alt="" style="width:84px;height:84px"></div><div id="shortcuts"></div>
         <div id="wpow"></div>
         <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><img src="assets/icons/talk.png" id="bbTalk" alt=""><div id="bbGrid"><img src="assets/icons/allapps.png" alt=""></div><img src="assets/icons/chrome.png" id="bbChrome" alt=""><img src="assets/icons/camera.png" id="bbCam" alt=""></div>
-        <div id="drawer"><div id="dtabs"><div id="dtsearch"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span>Search apps…</span></div></div><div class="g" id="dg"></div><div id="azbar"></div><div id="wgt"></div></div>
+        <div id="drawer"><div id="dtabs"><div id="dtsearch"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span data-i="search">Search</span></div></div><div class="g" id="dg"></div><div id="wgt"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
@@ -470,7 +454,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
     </div>
     <div class="glare"></div>
   </div>
-  <div class="devname">OS Rewind Nexus 5X &middot; Android 6.0</div>
+  <div class="devname">OS Rewind Nexus 5X &middot; Android 7.0</div>
   <div class="keys">
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
@@ -482,10 +466,10 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v23a';
-let S={wall:15,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+let S={wall:14,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
-const WP=[['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair'],['ics','Shards'],['jellybean','Rays'],['kitkat','KitKat'],['lollipop','Lollipop'],['marshmallow','Marshmallow']];
+const WP=[['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair'],['ics','Shards'],['jellybean','Rays'],['kitkat','KitKat'],['lollipop','Lollipop']];
 const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
 
 /* real AOSP sounds (ship unlocked after first user gesture) */
@@ -512,8 +496,8 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['googleapp','Google','গুগল'],['facebook','Facebook','ফেসবুক'],['whatsapp','WhatsApp','হোয়াটসঅ্যাপ'],['games','Play Games','প্লে গেমস'],['gmail2','Gmail','জিমেইল']];
-const DRAWER=['gmail','calendar','chrome','play','hangouts','calendar2','youtube','drive','spotify','googleapp','clockkk','calculator','docs','email','camera','movies','photos','maps','gallery','keep','facebook','whatsapp','games','settings'];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর']];
+const DRAWER=['gmail','calendar','chrome','chrome2','phone','clockkk','translate','appsfolder','maps','spotify','youtube','drive','calculator','phone2','photos','contacts','calculator2','messaging','music','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -711,7 +695,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
 /* holo app wiring (ICS.more) */
 ['calendar','play','email','maps','downloads','music','calculator','camera','alarmclock','settings','chrome','drive','latitude','earth','googleplus','foursquare','bookmark','flash','getjar','astro','benchpi','cfbench','youtube','currents','evernote','videos','talk','messenger','fieldtrip','now','camera2','calendar2','phone','gallery','hangouts','docs','translate','newsstand','keep','movies','videos2','clockkk'].forEach(function(id){
   B[id]=function(b){$('at').style.display='none';$('ab').style.top='34px';
-    var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings',chrome:'browser',drive:'drive',latitude:'latitude',earth:'earth',googleplus:'googleplus',foursquare:'foursquare',bookmark:'bookmark',flash:'flash',getjar:'getjar',astro:'astro',benchpi:'benchpi',cfbench:'cfbench',youtube:'youtube',currents:'currents',evernote:'evernote',videos:'videos',talk:'talk',messenger:'messenger',fieldtrip:'fieldtrip',now:'now',camera2:'camera',calendar2:'calendar',phone:'phone',gallery:'gallery',hangouts:'talk',docs:'docs',translate:'translate',newsstand:'currents',keep:'docs',movies:'videos',videos2:'videos',clockkk:'clock',chrome2:'browser',phone2:'phone',photos:'gallery',spotify:'music',calculator2:'calculator',googleapp:'now',facebook:'facebook',whatsapp:'whatsapp',games:'games',gmail2:'gmail'}[id];
+    var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings',chrome:'browser',drive:'drive',latitude:'latitude',earth:'earth',googleplus:'googleplus',foursquare:'foursquare',bookmark:'bookmark',flash:'flash',getjar:'getjar',astro:'astro',benchpi:'benchpi',cfbench:'cfbench',youtube:'youtube',currents:'currents',evernote:'evernote',videos:'videos',talk:'talk',messenger:'messenger',fieldtrip:'fieldtrip',now:'now',camera2:'camera',calendar2:'calendar',phone:'phone',gallery:'gallery',hangouts:'talk',docs:'docs',translate:'translate',newsstand:'currents',keep:'docs',movies:'videos',videos2:'videos',clockkk:'clock',chrome2:'browser',phone2:'phone',photos:'gallery',spotify:'music',calculator2:'calculator'}[id];
     var a=ICS.more[fn](b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});
     back=function(){return a.back();};};});
 if(ICS.more.people){B.contacts=function(b){$('at').style.display='none';$('ab').style.top='34px';var a=ICS.more.people(b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});back=function(){return a.back();};};}
@@ -931,7 +915,6 @@ B.talk=kkHangouts; B.hangouts=kkHangouts; B.now=kkNow; B.music=kkMusic;
 });
 
 B.appsfolder=function(b){snd('tick');show('home');$('drawer').classList.add('open');toast('All apps');};
-(function(){const az=document.getElementById('azbar');if(az){for(let i=0;i<26;i++){const s2=document.createElement('span');s2.textContent=String.fromCharCode(65+i);az.appendChild(s2);}}})();
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
   if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
@@ -942,8 +925,73 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
 init();
 </script>
 <script src="lollipop-apps.js"></script>
-<script src="marshmallow-apps.js"></script>
 <script src="nougat-apps.js"></script>
-<script src="nougat-home.js"></script>
+<script>
+/* poster 12 shell patch: Nougat hotspots over the poster's own panels */
+(function(){
+  function hot(parent,l,t,w,h,fn,title){
+    var d=document.createElement('div');
+    d.style.cssText='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;cursor:pointer;z-index:65';
+    if(title)d.title=title;
+    d.onclick=function(e){e.stopPropagation();snd('tick');fn();};
+    if(parent!==dr)d.className='ngh';
+    parent.appendChild(d);return d;
+  }
+  var lk=$('lock'),hm=$('home'),dr=$('drawer');
+  function openDrawer(){snd('tick');dr.classList.add('open');hm.classList.add('dopen');}
+  /* remember the last app so the poster's Recent tile has something to reopen */
+  var lastApp=null, _open=openApp;
+  window.openApp=function(id){lastApp=id;_open(id);};
+
+  /* lock: padlock, two notification cards and their REPLY buttons */
+  hot(lk,214,821,50,44,function(){unlock();},'Unlock');
+  hot(lk,10,289,458,139,function(){openApp('downloads');},'Download complete');
+  hot(lk,10,428,225,46,function(){openApp('messaging');},'Reply');
+  hot(lk,244,428,224,46,function(){openApp('messaging');},'Reply');
+  hot(lk,10,486,458,138,function(){openApp('gmail');},'Email');
+  hot(lk,10,624,225,47,function(){openApp('messaging');},'Reply');
+  hot(lk,244,624,224,47,function(){openApp('messaging');},'Reply');
+
+  /* home: Google pill, weather chip, four icons, chevron, dock, navbar */
+  hot(hm,0,57,120,71,function(){openApp('browser');},'Google');
+  hot(hm,335,62,117,73,function(){openApp('now');},'Weather');
+  [['maps',31],['settings',145],['photos',258],['play',372]].forEach(function(d){
+    hot(hm,d[1],555,76,76,function(){openApp(d[0]);},d[0]);
+  });
+  hot(hm,219,627,42,40,function(){openDrawer();},'All apps');
+  [['phone',34],['messaging',148],['chrome',263],['camera',373]].forEach(function(d){
+    hot(hm,d[1],713,78,74,function(){openApp(d[0]);},d[0]);
+  });
+  function navbar(parent){
+    hot(parent,80,830,48,44,function(){ if(typeof back==='function'&&back){back();} else {show('home');} },'Back');
+    hot(parent,216,830,48,44,function(){show('home');},'Home');
+    hot(parent,351,830,48,44,function(){toast(t('recent'));},'Overview');
+  }
+  navbar(hm);
+
+  /* drawer: poster 12 order, the Recent row then five grid rows */
+  var CX=[68,183,293,401],CY=[169,327,451,579,702,826];
+  var IDS=[
+    ['recent','messaging','chrome','settings'],
+    ['browser','calendar','gmail','play'],
+    ['drive','phone','chrome','gallery'],
+    ['maps','calendar','movies','downloads'],
+    ['photos',null,'messenger','docs'],
+    ['browser','hangouts','settings','calculator']
+  ];
+  IDS.forEach(function(row,r){
+    row.forEach(function(id,c){
+      var hh=Math.min(124,878-(CY[r]-62));
+      hot(dr,CX[c]-55,CY[r]-62,110,hh,function(){
+        if(id==='recent'){ if(lastApp){_open(lastApp);} else {toast(t('recent'));} return; }
+        if(!id){toast('Swiss Army Knife \u00b7 '+t('na'));return;}
+        openApp(id);
+      }, id||'app');
+    });
+  });
+  hot(dr,26,52,430,55,function(){openApp('browser');},'Search apps');
+})();
+</script>
+
 </body>
 </html>
