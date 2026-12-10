@@ -108,6 +108,16 @@
   }
 
   /* ---------------- settings ---------------- */
+  api.eraIcons = function (base) {
+    var m = {};
+    [['wireless', 'wireless'], ['call', 'call'], ['sound', 'sound_display'], ['security', 'security'],
+     ['apps', 'applications'], ['sync', 'sync'], ['privacy', 'privacy'], ['storage', 'storage'],
+     ['datetime', 'date_time'], ['language', 'language'], ['about', 'about']].forEach(function (p) {
+      m[p[0]] = base + '/' + p[1] + '.png';
+    });
+    return m;
+  };
+
   api.settings = function (host, o) {
     var root = rootEl(host, o);
     var S = o.state || {};
@@ -127,19 +137,22 @@
 
     var list = screen(T('Settings', 'সেটিংস'), function (lst) {
       var items = [
-        ['&#9737;', T('Wireless & networks', 'ওয়্যারলেস ও নেটওয়ার্ক'), function () { push(wireless); }],
-        ['&#9742;', T('Call settings', 'কল সেটিংস'), function () { push(calls); }],
-        ['&#9835;', T('Sound & display', 'সাউন্ড ও ডিসপ্লে'), function () { push(sound); }],
-        ['&#9906;', T('Location & security', 'লোকেশন ও সিকিউরিটি'), function () { push(security); }],
-        ['&#9638;', T('Applications', 'অ্যাপ্লিকেশন'), function () { push(apps); }],
-        ['&#8635;', T('Accounts & sync', 'অ্যাকাউন্ট ও সিঙ্ক'), function () { push(sync); }],
-        ['&#9673;', T('Privacy', 'প্রাইভেসি'), function () { push(privacy); }],
-        ['&#9783;', T('SD card & phone storage', 'SD কার্ড ও ফোন স্টোরেজ'), function () { push(storage); }],
-        ['&#9200;', T('Date & time', 'তারিখ ও সময়'), function () { push(datetime); }],
-        ['&#127760;', T('Select language', 'ভাষা বাছাই'), function () { push(language); }],
-        ['&#8505;', T('About phone', 'ফোন সম্পর্কে'), function () { push(about); }]
+        ['&#9737;', T('Wireless & networks', 'ওয়্যারলেস ও নেটওয়ার্ক'), function () { push(wireless); }, 'wireless'],
+        ['&#9742;', T('Call settings', 'কল সেটিংস'), function () { push(calls); }, 'call'],
+        ['&#9835;', T('Sound & display', 'সাউন্ড ও ডিসপ্লে'), function () { push(sound); }, 'sound'],
+        ['&#9906;', T('Location & security', 'লোকেশন ও সিকিউরিটি'), function () { push(security); }, 'security'],
+        ['&#9638;', T('Applications', 'অ্যাপ্লিকেশন'), function () { push(apps); }, 'apps'],
+        ['&#8635;', T('Accounts & sync', 'অ্যাকাউন্ট ও সিঙ্ক'), function () { push(sync); }, 'sync'],
+        ['&#9673;', T('Privacy', 'প্রাইভেসি'), function () { push(privacy); }, 'privacy'],
+        ['&#9783;', T('SD card & phone storage', 'SD কার্ড ও ফোন স্টোরেজ'), function () { push(storage); }, 'storage'],
+        ['&#9200;', T('Date & time', 'তারিখ ও সময়'), function () { push(datetime); }, 'datetime'],
+        ['&#127760;', T('Select language', 'ভাষা বাছাই'), function () { push(language); }, 'language'],
+        ['&#8505;', T('About phone', 'ফোন সম্পর্কে'), function () { push(about); }, 'about']
       ];
-      items.forEach(function (it) { lst.appendChild(row(it[0], it[1], null, null, it[2])); });
+      items.forEach(function (it) {
+        var ic = (it[3] && o.icons && o.icons[it[3]]) ? '<img src="' + o.icons[it[3]] + '" style="width:26px;height:26px" alt="">' : it[0];
+        lst.appendChild(row(ic, it[1], null, null, it[2]));
+      });
     });
 
     var wireless = leaf(T('Wireless & networks', 'ওয়্যারলেস ও নেটওয়ার্ক'), function (lst) {
@@ -236,7 +249,18 @@
       var A = o.about || {};
       [['Model', A.model || 'OS Rewind One'], ['Android version', A.version || o.era || '1.0'],
       ['Build number', A.build || 'museum'], ['Kernel version', A.kernel || '2.6.25'], ['Baseband version', A.baseband || 'n/a']]
-        .forEach(function (p) { lst.appendChild(row(null, T(p[0], p[0]), p[1])); });
+        .forEach(function (p) {
+          var rr = row(null, T(p[0], p[0]), p[1]);
+          if (p[0] === 'Android version' && o.onEgg) {
+            var taps = 0;
+            rr.onclick = function () {
+              taps++;
+              if (taps >= 5) { taps = 0; o.onEgg(); }
+              else if (taps >= 2 && o.toast) o.toast(T('Tap again', 'আরও চাপ দাও') + ' ' + (5 - taps));
+            };
+          }
+          lst.appendChild(rr);
+        });
       lst.appendChild(row('&#128267;', T('Battery use', 'ব্যাটারি ব্যবহার'), null, null, function () {
         push(screen(T('Battery use', 'ব্যাটারি ব্যবহার'), function (l2) {
           [['Screen', 64], ['Cell standby', 18], ['Phone idle', 10], ['Android System', 8]].forEach(function (b) {
@@ -248,6 +272,7 @@
 
     list.render();
     api.stack = [list];
+    if (o.start === 'wallpaper') push(wallpaper);
     if (o.onBack) o.onBack(function () { return pop(); });
     return { back: function () { return pop(); } };
   };

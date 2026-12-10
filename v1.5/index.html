@@ -242,6 +242,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <div class="devname">OS Rewind Magic &middot; Android 1.5</div>
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
+<script src="../shared/apps.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v15a';
@@ -357,6 +358,9 @@ let presetNum=null,wallSub=false;
 function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
+const ERA={bg:'#0f0f10',fg:'#eaeaea',line:'#262626',acc:'#8cc63f',dim:'#9aa0a6',hdrbg:'rgba(255,255,255,.07)',rad:'3px',fs:'15px',hfs:'17px'};
+function sharedBack(){back=()=>{if(!window.OSApps||!OSApps.back())show('home');};}
+function wallURL(i){return wpu(i);}
 
 function osk(input){const k=el('div','osk');
   ['1234567890','qwertyuiop','asdfghjkl','<zxcvbnm.','_'].forEach(rw=>{const r=el('div','kr');
@@ -372,9 +376,10 @@ B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=
     const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
   a.append(c,de);b.append(d,g,a);};
 
-B.contacts=b=>{CONTACTS.forEach(([n,num,av])=>{
-  const r=el('div','ct','<img class="av" src="assets/apps/ic_contact_picture'+(av>1?'_'+av:'')+'.png" alt=""><div>'+n+'<small>'+num+'</small></div>');
-  r.onclick=()=>{snd('tick');presetNum=num;openApp('phone');};b.appendChild(r);});};
+B.contacts=b=>{OSApps.contacts(b,{lang:S.lang,theme:ERA,onExit:()=>show('home'),tick:()=>snd('tick'),
+  contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,color:['#4a90d9','#c2544a','#7cb342','#e0803a'][i%4]})),
+  onCall:(num)=>{presetNum=num;openApp('phone');},
+  onMessage:()=>openApp('messaging')});sharedBack();};
 
 B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','th');
   const now=()=>{const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(d.getMinutes())+' '+ap;};
@@ -418,31 +423,88 @@ B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots)
   (S.vids||[]).forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.innerHTML='<div class="ply">&#9654;</div>';d.onclick=()=>view(i,true);g.appendChild(d);});b.appendChild(g);};
 
 /* settings */
-B.maps=b=>{const n=S.lang==='bn'?'অফলাইন ম্যাপ। এই পুনর্নির্মাণে ম্যাপ ডেটা নেই।':'Offline map. This reconstruction has no map data.';
-  b.innerHTML='<img src="assets/apps/mapview.png" style="width:100%;display:block" alt=""><div style="padding:16px 18px;font-size:20px;color:#d8d8d8;line-height:1.45">'+n+'</div>';};
+B.maps=b=>{OSApps.maps(b,{lang:S.lang,theme:ERA,toast:toast});sharedBack();};
 
-B.market=b=>{const rows=[['Barcode Scanner','Free','1.9 MB'],['Bubble','Free','0.4 MB'],['Ringdroid','Free','0.6 MB'],['WeatherBug','Free','1.2 MB'],['TuneWiki','Free','2.1 MB']];
-  const head=el('div','sect','Apps \u00b7 Top free');b.appendChild(head);
-  rows.forEach(([n,pr,sz])=>{const r=el('div','row','<img src="assets/icons/market.png" alt=""><div>'+n+'<small>'+pr+' \u00b7 '+sz+'</small></div>');r.onclick=()=>toast(t('na'));b.appendChild(r);});};
-B.gmail=b=>{const rows=[['Play Store','Your app is ready','9:41'],['Rafi','Re: photos from Sunday','8:12'],['T-Mobile','Your bill is ready','Jul 2']];
-  rows.forEach(([w,sj,tm])=>{const r=el('div','row','<img src="assets/icons/gmail.png" alt=""><div>'+w+'<small>'+sj+'</small></div><small style="margin-left:auto">'+tm+'</small>');r.onclick=()=>toast(t('na'));b.appendChild(r);});};
-B.youtube=b=>{const v=[['Cupcake unboxing','0:42'],['T-Mobile G1 vs Magic','3:10'],['Android 1.5 tour','1:58']];
-  v.forEach(([n,dur])=>{const r=el('div','row','<img src="assets/icons/youtube.png" alt=""><div>'+n+'<small>'+dur+'</small></div>');r.onclick=()=>toast(t('na'));b.appendChild(r);});};
-B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
-  const na=()=>toast(t('na'));const bn=S.lang==='bn';
-  R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
-  R('sound_display',bn?'সাউন্ড ও ডিসপ্লে':'Sound & display',()=>sub('wall'));R('security',bn?'লোকেশন ও সিকিউরিটি':'Location & security',na);
-  R('applications',bn?'অ্যাপ্লিকেশন':'Applications',na);R('sync',bn?'অ্যাকাউন্ট ও সিঙ্ক':'Accounts & sync',na);R('privacy',bn?'প্রাইভেসি':'Privacy',()=>sub('priv'));
-  R('storage',bn?'SD কার্ড ও ফোন স্টোরেজ':'SD card & phone storage',na);R('date_time',bn?'তারিখ ও সময়':'Date & time',na);R('language',bn?'ভাষা বাছাই':'Select language',()=>sub('lang'));
-  R('about',bn?'ফোন সম্পর্কে':'About phone',()=>sub('about'));
-  if(wallSub){wallSub=false;sub('wall');}
-  function sub(w){b.innerHTML='';back=()=>openApp('settings');
-    if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
-    if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:2,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
-    if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
-      const rows=[[bn?'মডেল':'Model','OS Rewind Magic'],[bn?'Android ভার্সন':'Android version','1.5'],[bn?'বিল্ড':'Build number','cupcake-2009'],[bn?'কার্নেল':'Kernel version','2.6.27'],['Baseband','n/a']];
-      rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});}}};
+B.market=b=>{const bn=S.lang==='bn';
+  const LIST=[['Barcode Scanner','ZXing Team','4.5','Scan barcodes and QR codes with the camera. Reads product codes and web links.','1.9 MB'],
+    ['Bubble','Bubble Labs','4.2','A pocket spirit level. Hold the phone against a shelf and the bubble finds level.','0.4 MB'],
+    ['Ringdroid','Ringdroid','4.1','Cut any sound on the phone into a ringtone and set it as the incoming call sound.','0.6 MB'],
+    ['WeatherBug','AWS','3.9','Current conditions and a five day forecast for your town.','1.2 MB'],
+    ['TuneWiki','TuneWiki','4.0','Lyrics that scroll in time with the song playing on the phone.','2.1 MB']];
+  if(!S.mkt)S.mkt={};
+  const detail=a=>{b.innerHTML='';
+    const box=el('div');box.style.cssText='padding:18px;display:flex;gap:14px;align-items:center';
+    box.innerHTML='<img src="assets/icons/market.png" style="width:64px;height:64px" alt=""><div><div style="font-size:22px">'+a[0]+'</div><div style="color:#9aa0a6;font-size:14px">'+a[1]+'</div><div style="color:#8cc63f;font-size:14px">'+a[2]+' &#9733; \u00b7 '+a[4]+'</div></div>';
+    b.appendChild(box);
+    const d=el('div');d.style.cssText='padding:0 18px 16px;font-size:16px;color:#d8d8d8;line-height:1.45';d.textContent=a[3];b.appendChild(d);
+    const btn=el('button','btn g',S.mkt[a[0]]?(bn?'খোলা হয়েছে':'Open'):(bn?'ইনস্টল':'Install'));
+    btn.style.cssText='margin:0 18px;width:calc(100% - 36px)';
+    btn.onclick=()=>{snd('tick');
+      if(S.mkt[a[0]]){toast(bn?'অ্যাপ খুলছে':'Opening '+a[0]);return;}
+      btn.textContent=bn?'ইনস্টল হচ্ছে…':'Installing…';btn.disabled=true;
+      setTimeout(()=>{S.mkt[a[0]]=1;save();btn.textContent=bn?'খোলা হয়েছে':'Open';btn.disabled=false;
+        pushN('stat_notify_chat',a[0],bn?'ইনস্টল হয়েছে':'Installed');toast(bn?'ইনস্টল হয়েছে':'Installed');snd('sms');},900);};
+    b.appendChild(btn);
+    back=()=>openApp('market');};
+  const list=()=>{b.innerHTML='';
+    const bar=el('div','bar');const i=el('input','fld');i.placeholder=bn?'অ্যাপ খোঁজো':'Search Market';
+    const g=el('button','btn',bn?'খোঁজো':'Go');bar.append(i,g);b.appendChild(bar);
+    const wrap=el('div');b.appendChild(wrap);
+    const draw=q=>{wrap.innerHTML='';
+      wrap.appendChild(el('div','sect',q?(bn?'ফলাফল':'Results'):(bn?'অ্যাপ \u00b7 টপ ফ্রি':'Apps \u00b7 Top free')));
+      const hits=LIST.filter(a=>!q||a[0].toLowerCase().indexOf(q.toLowerCase())>=0);
+      if(!hits.length)wrap.appendChild(el('div','sect',bn?'কিছু পাওয়া যায়নি':'Nothing found'));
+      hits.forEach(a=>{const r=el('div','row','<img src="assets/icons/market.png" alt=""><div>'+a[0]+'<small>'+a[2]+' &#9733; \u00b7 '+a[4]+(S.mkt[a[0]]?' \u00b7 '+(bn?'ইনস্টল করা':'Installed'):'')+'</small></div>');
+        r.onclick=()=>{snd('tick');detail(a);};wrap.appendChild(r);});};
+    const go=()=>{draw(i.value.trim());};
+    g.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};
+    draw('');back=null;};
+  list();};
+
+B.gmail=b=>{const bn=S.lang==='bn';
+  const M=[['Play Store','Your app is ready','9:41','Your application has been accepted. It will appear in Android Market within a few hours.','no-reply@android.com'],
+    ['Rafi','Re: photos from Sunday','8:12','The ones from the lake came out great. Send me the full set when you get a chance.','rafi.ahmed@gmail.com'],
+    ['T-Mobile','Your bill is ready','Jul 2','Your statement for June is ready to view. Total due: $61.24. Payment is due by July 20.','billing@t-mobile.com']];
+  const read=m=>{b.innerHTML='';
+    const hd=el('div');hd.style.cssText='padding:16px 18px;border-bottom:1px solid #262626';
+    hd.innerHTML='<div style="font-size:20px">'+m[1]+'</div><div style="color:#9aa0a6;font-size:14px;margin-top:6px">'+m[0]+' &lt;'+m[4]+'&gt; \u00b7 '+m[2]+'</div>';
+    b.appendChild(hd);
+    const body=el('div');body.style.cssText='padding:16px 18px;font-size:16px;color:#d8d8d8;line-height:1.5';body.textContent=m[3];b.appendChild(body);
+    const row=el('div');row.style.cssText='padding:0 18px 18px';
+    const rep=el('button','btn g',bn?'উত্তর দাও':'Reply');rep.onclick=()=>{snd('tick');openApp('messaging');};
+    row.appendChild(rep);b.appendChild(row);
+    back=()=>openApp('gmail');};
+  b.innerHTML='';b.appendChild(el('div','sect',bn?'ইনবক্স':'Inbox'));
+  M.forEach(m=>{const r=el('div','row','<img src="assets/icons/gmail.png" alt=""><div>'+m[0]+'<small>'+m[1]+'</small></div><small style="margin-left:auto">'+m[2]+'</small>');
+    r.onclick=()=>{snd('tick');read(m);};b.appendChild(r);});
+  back=null;};
+
+B.youtube=b=>{const bn=S.lang==='bn';
+  const V=[['Cupcake unboxing','0:42',42],['T-Mobile G1 vs Magic','3:10',190],['Android 1.5 tour','1:58',118]];
+  const play=v=>{b.innerHTML='';
+    const scr=el('div');scr.style.cssText='position:relative;background:#000;height:220px;display:flex;align-items:center;justify-content:center;cursor:pointer';
+    const tri=el('div','','&#9654;');tri.style.cssText='font-size:46px;color:rgba(255,255,255,.9);opacity:0';
+    scr.appendChild(tri);b.appendChild(scr);
+    const bar=el('div');bar.style.cssText='padding:0 16px;margin:12px 0 4px';
+    bar.innerHTML='<div style="height:4px;background:#333;position:relative"><i style="position:absolute;left:0;top:0;bottom:0;width:0;background:#c4302b;display:block"></i></div>';
+    b.appendChild(bar);const fill=bar.querySelector('i');
+    const meta=el('div');meta.style.cssText='padding:4px 16px 14px;font-size:16px;color:#d8d8d8';meta.textContent=v[0]+' \u00b7 '+v[1];b.appendChild(meta);
+    let t=0,playing=true;
+    const timer=setInterval(()=>{if(!playing)return;t+=1;fill.style.width=Math.min(100,t/v[2]*100)+'%';
+      if(t>=v[2]){playing=false;tri.style.opacity=1;tri.innerHTML='&#8635;';}},100);
+    scr.onclick=()=>{playing=!playing;tri.style.opacity=playing?0:1;if(t>=v[2]){t=0;playing=true;tri.style.opacity=0;}snd('tick');};
+    back=()=>{clearInterval(timer);openApp('youtube');};};
+  b.innerHTML='';b.appendChild(el('div','sect',bn?'ভিডিও':'Videos'));
+  V.forEach(v=>{const r=el('div','row','<img src="assets/icons/youtube.png" alt=""><div>'+v[0]+'<small>'+v[1]+'</small></div>');r.onclick=()=>{snd('tick');play(v);};b.appendChild(r);});
+  back=null;};
+
+B.settings=b=>{const ws=wallSub;wallSub=false;OSApps.settings(b,{lang:S.lang,theme:ERA,era:'1.5',apps:APPS,state:S,
+  wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,icons:OSApps.eraIcons('assets/settings'),start:ws?'wallpaper':null,
+  onWall:i=>{S.wall=i;save();wall();},
+  onLang:c=>{S.lang=c;save();i18n();build();rn();openApp('settings');},
+  onReset:()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);},
+  onExit:()=>show('home'),toast:toast,tick:()=>snd('tick'),onEgg:()=>{show('egg');},
+  about:{model:'OS Rewind Magic',version:'1.5',build:'cupcake-2009',kernel:'2.6.27',baseband:'n/a'}});sharedBack();};
 
 /* init */
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();

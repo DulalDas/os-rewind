@@ -400,7 +400,7 @@ B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots)
 B.maps=b=>{OSApps.maps(b,{lang:S.lang,theme:ERA,toast:toast});sharedBack();};
 
 B.settings=b=>{OSApps.settings(b,{lang:S.lang,theme:ERA,era:'1.0',apps:APPS,state:S,
-  wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,
+  wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,icons:OSApps.eraIcons('assets/settings'),
   onWall:(i)=>{S.wall=i;save();wall();},
   onLang:(c)=>{S.lang=c;save();i18n();build();rn();openApp('settings');},
   onReset:()=>{S={wall:0,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);},
