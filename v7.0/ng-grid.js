@@ -32,7 +32,7 @@
   var N = [['Phone', 'phone'], ['Messages', 'messaging'], ['Chrome', 'chrome'], ['Camera', 'camera'],
            ['Google', 'browser'], ['Calendar', 'calendar'], ['Gmail', 'gmail'], ['Play Store', 'play'],
            ['Drive', 'drive'], ['Phone', 'phone2'], ['Chrome', 'chrome2'], ['Contacts', 'contacts'],
-           ['Maps', 'maps'], ['Calendar', 'calendar2'], ['Play Movies', 'movies'], ['Files', 'downloads'],
+           ['Maps', 'maps'], ['Calendar', 'calendar2'], ['Play Movies', 'movies'], ['Files', 'files'],
            ['Gallery', 'gallery'], ['Search', 'browser'], ['Messenger', 'messenger'], ['Docs', 'docs'],
            ['Google', 'browser'], ['Hangouts', 'hangouts'], ['Settings', 'settings'], ['Calculator', 'calculator']];
 

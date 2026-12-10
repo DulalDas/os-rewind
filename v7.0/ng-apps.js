@@ -277,10 +277,32 @@
     back = function () { show('home'); };
   }
 
+  /* ---------- Files: the Nougat storage browser behind the drawer's folder tile ---------- */
+  function files(b) {
+    $('at').style.display = 'none'; $('ab').style.top = '34px'; $('ab').style.bottom = '56px';
+    var s = shell(b);
+    s.bar.append(el('div', 'ti', 'Files'),
+      act(s.bar, ICON.search, function () { toast('Search files'); }, 'Search'),
+      act(s.bar, ICON.dots, function () { toast('Sort by, Show internal storage'); }, 'More'));
+    var head = el('div', 'phead', 'Internal storage \u00b7 11.4 GB free of 29.1 GB');
+    s.body.appendChild(head);
+    [['Downloads', '6 files', '#1a73e8'], ['Images', '128 files', '#188038'],
+     ['Videos', '9 files', '#c5221f'], ['Audio', '34 files', '#f29900'],
+     ['Documents', '12 files', '#7b1fa2']].forEach(function (a) {
+      var r = el('div', 'mrow'), th = el('div', 'pthumb');
+      th.style.background = a[2];
+      r.append(th, el('div', 'mmid', '<div class="mnm">' + a[0] + '</div><div class="msn">' + a[1] + '</div>'));
+      r.onclick = function () { if (window.snd) snd('tick'); toast(a[0] + ' \u00b7 ' + a[1] + ' (sample)'); };
+      s.body.appendChild(r);
+    });
+    back = function () { show('home'); };
+  }
+
   B.phone = phone;
   B.phone2 = phone;
   B.chrome = chrome;
   B.chrome2 = chrome;
   B.docs = docs;
   B.photos = photos;
+  B.files = files;
 })();
