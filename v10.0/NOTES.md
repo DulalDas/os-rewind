@@ -120,3 +120,15 @@ the scripted walk started. That points at boot() being called around then, not a
 Next: wrap window.boot AFTER the page's own scripts have defined it (my earlier wrapper ran in <head>
 when window.boot was still undefined, so it never installed - that is why "BOOT CALLED" never logged),
 and log every call with a timestamp.
+
+## Fixed: the lock flash (v10.0)
+Root cause: boot() scheduled an unconditional `show('lock')` 2600 ms after load. Any visitor who
+touched the page inside those two and a half seconds was pulled to the lock screen mid-tap. The
+scripted walk started just before the timer matured, which is why the flash appeared to belong to
+whichever step was running at the time and why isolated probes came back clean.
+Fix: boot() clears its previous timer, shows the lock only if nothing has happened yet
+(`if(cur==='boot')`), and the first pointerdown, keydown or touchstart cancels the timer outright.
+Proven: interacting at 1000 ms leaves the page on home at 3200 ms; leaving it alone still lands on
+the lock. Settings and home re-render 0.000 different from the approved renders.
+Same class of bug as the dead All apps tab: invisible to every static comparison, visible the moment
+a person touches the page.
