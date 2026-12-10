@@ -214,6 +214,39 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* poster 6 (Gingerbread 2.3) geometry */
+#wclock,#shortcuts,#dtab,#tab{display:none}
+#sb img{width:auto;height:26px}
+#sb .l img{height:24px;margin-left:10px;display:block}
+#sb .r img{height:26px;margin-right:6px}
+#sb #st{font-size:20px;margin-left:6px;margin-right:14px;color:#e9f2e0}
+#wsearch{left:36px;right:40px;top:70px;height:62px;border-radius:6px;background:linear-gradient(#ffffff,#e4e4e4);border:1px solid #8f8f8f;box-shadow:0 2px 7px rgba(0,0,0,.65);display:flex;align-items:center;padding:0 6px 0 6px;gap:7px;cursor:pointer}
+#wsearch .gl{display:none}
+#wsearch #gbox{width:32px;height:54px;flex:none}
+#wsearch .ph{color:#8f8f8f;font-family:Georgia,'Times New Roman',serif;font-size:26px;flex:1;background:#fff;border:1px solid #c8c8c8;border-radius:3px;height:46px;line-height:46px;padding-left:12px;margin-right:2px}
+#wsearch #mic{width:40px;height:46px;flex:none;padding:6px;border:1px solid #b8b8b8;border-radius:4px;background:linear-gradient(#fbfbfb,#e6e6e6)}
+#dots{position:absolute;left:0;right:0;top:548px;height:14px;display:flex;justify-content:center;gap:13px;z-index:5}
+#dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.58);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+#dots i.on{background:#fff}
+#botbar{left:0;right:0;top:0;bottom:0;width:auto;height:auto;background:none;border:none;box-shadow:none;padding:0;display:block}
+#botbar img{position:absolute}
+#bbPhone{left:105px;top:576px;width:75px;height:70px}
+#bbGrid{position:absolute;left:195px;top:576px;width:60px;height:67px;background:none;border:none;padding:0;border-radius:0}
+#bbGrid i{display:none}
+#bbBrowser{left:300px;top:576px;width:72px;height:70px}
+#nav{position:absolute;left:0;right:0;bottom:0;height:65px;background:linear-gradient(#262626,#0b0b0b);border-top:1px solid #000;z-index:40}
+#nav img{position:absolute;top:20px;height:24px;cursor:pointer;opacity:.92}
+#nav img:hover{opacity:1}
+#drawer{left:0;right:0;top:0;bottom:0;background:#000;border:none;border-radius:0;z-index:30;padding:0}
+#drawer .g{display:grid;grid-template-columns:repeat(3,130px);grid-template-rows:repeat(4,143px);column-gap:0;row-gap:0;padding:100px 0 0 43px}
+.ai{font-size:21px;line-height:1.16;color:#fff;text-shadow:0 1px 3px #000;height:143px}
+.ai img{display:block;width:76px;height:76px;margin:0 auto 6px;object-fit:contain}
+#dsearch,#dlock{position:absolute;top:46px;z-index:33}
+#dsearch{left:328px;width:25px}
+#dlock{left:390px;width:34px}
+#dbar{position:absolute;left:446px;top:104px;width:9px;height:546px;border-radius:5px;background:rgba(255,255,255,.10);z-index:33}
+#dbar b{position:absolute;left:2px;width:5px;border-radius:3px;background:#8ec63f}
 </style>
 </head>
 <body>
@@ -231,17 +264,19 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div><div id="livebg"></div>
-        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
+        <div id="wsearch"><img id="gbox" src="assets/icons/searchg.png" alt=""><span class="ph">Google</span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
         <div class="aclock" id="wclock" style="left:130px;top:238px;width:220px;height:220px"><img src="assets/clock/gb_dial.png" alt=""><img class="hH" src="assets/clock/gb_hour.png" alt=""><img class="hM" src="assets/clock/gb_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
-        <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><div id="bbGrid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="assets/icons/browser.png" id="bbBrowser" alt=""></div>
-        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
+        <div id="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+        <div id="botbar"><img src="assets/icons/dockphone.png" id="bbPhone" alt="" style="width:75px;height:70px"><div id="bbGrid"><img src="assets/icons/dockdrawer.png" alt="" style="width:60px;height:67px;position:static"></div><img src="assets/icons/dockglobe.png" id="bbBrowser" alt="" style="width:72px;height:70px"></div>
+        <div id="drawer"><img id="dsearch" src="assets/icons/dsearch.png" alt=""><img id="dlock" src="assets/icons/dlock.png" alt=""><div class="g" id="dg"></div><div id="dbar"><b style="top:0;height:150px"></b><b style="top:300px;height:240px"></b></div></div>
+        <div id="nav"><img id="nkB" src="assets/icons/navback.png" alt="" style="left:88px"><img id="nkH" src="assets/icons/navhome.png" alt="" style="left:216px"><img id="nkM" src="assets/icons/navmenu.png" alt="" style="left:346px"></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
       <div class="layer" id="egg"><img src="assets/fw/sym_def_app_icon.png" alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
-      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
+      <div id="sb"><div class="l" id="sbl"><img src="assets/icons/gbsb_left.png" alt=""></div><div class="r"><img src="assets/icons/gbsb_right.png" alt=""><span class="t" id="st">12:08</span></div></div>
       <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
       <div id="toast"></div>
     </div>
@@ -264,7 +299,7 @@ const LS='osrw_v23a';
 let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
-const WP=[['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
+const WP=[['gb-swirl','Gingerbread'],['gbdefault','Nexus'],['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
 const wpu=i=>'assets/wallpapers/'+WP[i][0]+'-p.jpg';
 
 /* real AOSP sounds (ship unlocked after first user gesture) */
@@ -303,7 +338,7 @@ function dclose(){$('drawer').classList.remove('open');$('home').classList.remov
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
-  $('st').textContent=hm+' '+ap;$('lt').textContent=hm;
+  $('st').textContent=hm;$('lt').textContent=hm;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
@@ -317,7 +352,7 @@ let N=[];
 function pushN(icon,title,sub,silent){N.push({icon,title,sub});rn();if(!silent)snd('sms');}
 function rn(){const l=$('nl');l.innerHTML='';if(!N.length){l.innerHTML='<div class="n" style="background:#222;color:#aaa">'+t('none')+'</div>';}
   N.forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<img src="assets/status/'+n.icon+'.png" alt=""><span><b>'+n.title+'</b><small>'+n.sub+'</small></span>';l.appendChild(d);});
-  $('sbl').innerHTML=N.map(n=>'<img src="assets/status/'+n.icon+'.png" alt="">').join('');
+  $('sbl').innerHTML='<img src="assets/icons/gbsb_left.png" alt="">'+N.map(n=>'<img src="assets/status/'+n.icon+'.png" alt="">').join('');
   $('sba').innerHTML=S.alarm?'<img src="assets/status/stat_notify_alarm.png" alt="" style="width:38px;height:38px">':'';}
 $('sb').onclick=()=>{$('shade').classList.toggle('open');snd('tick');};
 $('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
@@ -371,11 +406,20 @@ function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';if($('w
 $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
-function build(){const s=$('shortcuts');s.innerHTML='';
-  [['messaging',30,120],['contacts',170,120]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';DRAWER.forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');dclose();openApp(a[0]);};g.appendChild(d);});}
-$('bbGrid').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('dopen');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>dclose();
+function build(){const s=$('shortcuts');if(s)s.innerHTML='';
+  const DL={market:['Android Market','অ্যান্ড্রয়েড মার্কেট'],browser:['Browser','ব্রাউজার'],calculator:['Calculator','ক্যালকুলেটর'],camera:['Camera','ক্যামেরা'],alarmclock:['Clock','ঘড়ি'],email:['Email','ইমেইল'],gallery:['Gallery','গ্যালারি'],gmail:['Gmail','জিমেইল'],maps:['Maps','ম্যাপস'],settings:['Settings','সেটিংস']};
+  const IC={alarmclock:'clock'};
+  const g=$('dg');g.innerHTML='';
+  DRAWER.forEach(id=>{const dl=DL[id]||[id,id];const d=document.createElement('div');d.className='ai';
+    d.innerHTML='<img src="assets/icons/'+(IC[id]||id)+'.png" alt="">'+(S.lang==='bn'?dl[1]:dl[0]);
+    d.onclick=()=>{snd('tick');dclose();openApp(id);};g.appendChild(d);});
+}
+$('bbGrid').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('dopen');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};if($('dtab'))$('dtab').onclick=()=>dclose();
+if($('nkH'))$('nkH').onclick=()=>{snd('tick');dclose();show('home');};
+if($('nkB'))$('nkB').onclick=()=>{snd('tick');if($('drawer').classList.contains('open')){dclose();}else if(typeof back==='function'&&back){back();}else{show('home');}};
+if($('nkM'))$('nkM').onclick=()=>{snd('tick');toast(S.lang==='bn'?'মেনু':'Menu');};
+if($('dsearch'))$('dsearch').onclick=()=>{snd('tick');dclose();openApp('browser');};
+if($('dlock'))$('dlock').onclick=()=>{snd('tick');dclose();openApp('market');};
 function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classList.toggle('on',lv);if(!lb.childElementCount)for(let i=0;i<4;i++){const bm=document.createElement('div');bm.className='beam';bm.style.left=(i*120)+'px';bm.style.animationDelay=(i*-1.7)+'s';lb.appendChild(bm);}}const u=lv?'none':'url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=lv?'url("'+wpu(0)+'")':u;}
 
 /* app framework */
