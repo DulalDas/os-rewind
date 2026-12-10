@@ -277,6 +277,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script src="../shared/apps.js"></script>
+<script src="eclair-phone.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v16a';
@@ -404,7 +405,7 @@ function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=
 let back=null;
 const el=(tag,c,h)=>{const d=document.createElement(tag);if(c)d.className=c;if(h!==undefined)d.innerHTML=h;return d;};
 let presetNum=null,wallSub=false;
-function openApp(id){const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
+function openApp(id){$('at').style.display='';const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
 const ERA={bg:'#0f0f10',fg:'#eaeaea',line:'#262626',acc:'#8cc63f',dim:'#9aa0a6',hdrbg:'rgba(255,255,255,.07)',rad:'3px',fs:'15px',hfs:'17px'};
@@ -418,12 +419,7 @@ function osk(input){const k=el('div','osk');
       b2.onclick=()=>{snd('tick');if(ch==='<')input.value=input.value.slice(0,-1);else if(ch==='_')input.value+=' ';else input.value+=ch;};
       r.appendChild(b2);});k.appendChild(r);});return k;}
 
-B.phone=b=>{let n=presetNum||'';presetNum=null;const d=el('div','dd',n);const g=el('div','dg');
-  [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(([k,s])=>{const x=el('button','',k+(s?'<small>'+s+'</small>':''));x.onclick=()=>{snd('tick');n+=k;d.textContent=n;};g.appendChild(x);});
-  const a=el('div','da');const c=el('button','btn g',t('call'));const de=el('button','btn','&#9003;');de.onclick=()=>{n=n.slice(0,-1);d.textContent=n;};
-  c.onclick=()=>{if(!n)return;snd('tick');b.innerHTML='';const v=el('div','',`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:90px"><img src="assets/apps/picture_unknown.png" style="width:120px;height:120px" alt=""><div style="font-size:26px;color:#aaa">${t('calling')}</div><div style="font-size:50px">${n}</div></div>`);
-    const e=el('button','btn r',t('end'));e.style.cssText='margin:30px auto;display:block';e.onclick=()=>openApp('phone');v.appendChild(e);b.appendChild(v);};
-  a.append(c,de);b.append(d,g,a);};
+B.phone=b=>{$('at').style.display='none';EclairPhone(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,email:n.split(' ')[0].toLowerCase()+'@gmail.com'})),onCall:(num,nm)=>{presetNum=num;},onMessage:()=>{$('at').style.display='';openApp('messaging');},onExit:()=>{$('at').style.display='';show('home');}});back=()=>{$('at').style.display='';show('home');return true;};}
 
 B.contacts=b=>{OSApps.contacts(b,{lang:S.lang,theme:ERA,onExit:()=>show('home'),tick:()=>snd('tick'),
   contacts:CONTACTS.map(([n,num,av],i)=>({name:n,number:num,color:['#4a90d9','#c2544a','#7cb342','#e0803a'][i%4]})),
