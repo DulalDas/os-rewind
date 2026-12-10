@@ -121,8 +121,8 @@
   see.onclick = function (e) { e.stopPropagation(); snd('tick'); toast('See All'); };
   mk(sc, 'div', 'left:' + (26 * F) + 'px;top:' + (347 * F) + 'px;width:' + (445 * F) + 'px');
 
-  var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'asimaps', 'Maps'],
-              ['c4', 'gnews', 'Google News'], ['c5', 'microsoft', 'Microsoft']];
+  var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'maps', 'Maps'],
+              ['c4', 'gnews', 'Google News'], ['c5', 'microsoft', 'Teams']];
   var COLS = [33.25, 126, 218.75, 311.5, 404.25];
   CARD.forEach(function (c, i) {
     var cx = COLS[i] + 30, cy = 242, half = 33;
@@ -172,7 +172,7 @@
   var EXTRA = [['gnews', 'Google News'], ['gsearch', 'Google'], ['springs', 'Springs'], ['sounds', 'Sounds'], ['messon', 'Messon'],
                ['banano', 'Banano'], ['news', 'News'], ['clocks', 'Clocks'], ['sone', 'Sone'],
                ['voider', 'Play Voider'], ['christibaer', 'Christibaer'], ['allsports', 'All Sports'],
-               ['slot', 'Play Slot'], ['stneonts', 'St Neonts'], ['asimaps', 'Asi Maps'], ['microsoft', 'Microsoft'],
+               ['slot', 'Play Slot'], ['stneonts', 'St Neonts'], ['asimaps', 'Asi Maps'], ['microsoft', 'Microsoft Teams'],
                /* corrected labels whose app has no builder yet: these four are waiting on the
                   parameterised builders, and until then they show the notice */
                ['ytmusic', 'YouTube Music'], ['playgames', 'Play Games'], ['sheets', 'Sheets'], ['googlehome', 'Home']];

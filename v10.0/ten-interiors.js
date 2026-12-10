@@ -75,6 +75,8 @@
     };
   });
 
+  window.TenAppFrame = function(b) { b.style.background=material10.theme.bg; return RewindMaterial.frame(b,material10); };
+
   B.settings = function (b) {
     b.style.background = '#000';
     var w = document.createElement('div');

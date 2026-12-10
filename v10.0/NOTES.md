@@ -132,3 +132,18 @@ Proven: interacting at 1000 ms leaves the page on home at 3200 ms; leaving it al
 the lock. Settings and home re-render 0.000 different from the approved renders.
 Same class of bug as the dead All apps tab: invisible to every static comparison, visible the moment
 a person touches the page.
+
+## Remaining drawer notices replaced
+
+The recommendation Maps opens the same sample Maps app as the drawer entry. The purple recommendation mark matches Microsoft Teams (Microsoft Office icon announcement, 2018, and the 2019 mobile update). The recommendation label is Teams; the icon cut is unchanged. Springs, Sounds, Christibaer and St Neonts retain the poster's names and open museum notes with inspectable icons; none is presented as a period app.
+
+Design references for features, not pixel-identical screenshots:
+- https://news.microsoft.com/europe/2018/11/29/say-hello-to-microsofts-new-office-icons/
+- https://onmsft.com/news/microsoft-teams-ios-app-updates-with-new-icon-new-languages-and-new-features/
+- https://www.androidpolice.com/2019/08/26/youtube-music-app-design-test/ (Home, Hotlist, Library)
+- https://www.xda-developers.com/google-docs-sheets-slides-material-theme-android/ (Sheets Material Theme)
+- https://9to5google.com/2019/06/05/google-photos-dark-theme/ (dark grey Photos and bottom navigation)
+- https://9to5google.com/2019/10/31/new-google-home-app-ios/ (Home and Feed)
+- https://9to5google.com/2019/11/12/google-play-games-revamp/ (late 2019 Home and Library)
+
+These are offline reconstructions and sample data, not a claim of full app functionality. The inherited app interiors still need a separate period-accuracy pass.

@@ -70,5 +70,5 @@
     s.bar.append(el('strong','Google News'),button('Search',function(){list(1);}));list(0);
     return function(){if(!article)return false;list(tab);return true;};
   }
-  window.RewindMaterial = {phone:phone,chrome:chrome,news:news};
+  window.RewindMaterial = {phone:phone,chrome:chrome,news:news,frame:frame};
 })();
