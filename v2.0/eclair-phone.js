@@ -31,7 +31,7 @@ window.EclairPhone = function (host, o) {
     + '.ec .tabs div.on svg{fill:#1b1b1b}'
     + '.ec .body{flex:1;overflow-y:auto;position:relative}'
     + '.ec .sect{background:#3d3d3d;color:#d9d9d9;font-size:12px;padding:2px 9px;letter-spacing:1px;border-bottom:1px solid #191919}'
-    + '.ec .row{display:flex;align-items:center;gap:10px;padding:8px 9px;border-bottom:1px solid #1e1e1e;cursor:pointer}'
+    + '.ec .row{display:flex;align-items:center;gap:12px;padding:9px 9px;border-bottom:1px solid #1e1e1e;cursor:pointer}'
     + '.ec .row:active{background:#1d1d1d}'
     + '.ec .av{width:34px;height:34px;background:#3a3a3a;color:#eaeaea;display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}'
     + '.ec .nm{flex:1;color:#fff}'
@@ -41,10 +41,17 @@ window.EclairPhone = function (host, o) {
     + '.ec .pad button{height:52px;background:linear-gradient(#3a3a3a,#242424);border:1px solid #111;color:#fff;font-size:21px;font-family:inherit;cursor:pointer}'
     + '.ec .pad button small{display:block;font-size:9px;color:#9a9a9a;letter-spacing:1px;margin-top:-2px}'
     + '.ec .pad button:active{background:#4a4a4a}'
-    + '.ec .num{background:#0b0b0b;color:#fff;font-size:22px;text-align:center;padding:8px 10px;min-height:30px;border-bottom:1px solid #222}'
-    + '.ec .callbar{display:flex;gap:6px;padding:8px}'
-    + '.ec .callbar button{flex:1;height:42px;border:1px solid #111;background:linear-gradient(#5cae3c,#2f6d18);color:#eaffdc;font-size:15px;font-family:inherit;cursor:pointer}'
-    + '.ec .callbar button.gh{background:linear-gradient(#3a3a3a,#242424);color:#ddd}'
+    + '.ec .dial{background:#000}'
+    + '.ec .field{height:74px;background:linear-gradient(#2b2b2b,#1a1a1a 70%,#111);border-bottom:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;letter-spacing:1px}'
+    + '.ec .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 10px;padding:12px 12px 8px;background:#000}'
+    + '.ec .pad button{height:56px;background:linear-gradient(#4d4d4d,#2c2c2c 60%,#242424);border:1px solid #151515;border-radius:6px;color:#fff;font-family:inherit;font-size:23px;cursor:pointer;display:flex;align-items:baseline;justify-content:flex-start;padding-left:14px;gap:7px;box-shadow:inset 0 1px 0 #5e5e5e}'
+    + '.ec .pad button small{font-size:10.5px;color:#bdbdbd;letter-spacing:1px}'
+    + '.ec .pad button:active{background:linear-gradient(#5c5c5c,#333)}'
+    + '.ec .capsule{margin:4px 10px 10px;display:flex;align-items:stretch;background:linear-gradient(#4a4a4a,#242424);border:1px solid #111;border-radius:26px;height:52px;box-shadow:inset 0 1px 0 #5e5e5e}'
+    + '.ec .capsule div{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#e6e6e6}'
+    + '.ec .capsule div+div{border-left:1px solid #1c1c1c}'
+    + '.ec .capsule svg{width:24px;height:24px;fill:currentColor}'
+    + '.ec .capsule .go svg{fill:#8cc63f;width:28px;height:28px}'
     + '.ec .qc{position:absolute;background:#f7f7f7;border:1px solid #9a9a9a;border-radius:6px;z-index:6;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
     + '.ec .qc .arrow{position:absolute;top:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid #f7f7f7;filter:drop-shadow(0 -1px 0 #9a9a9a)}'
     + '.ec .qc .btns{display:flex}'
@@ -53,15 +60,15 @@ window.EclairPhone = function (host, o) {
     + '.ec .qc .btns svg{width:21px;height:21px;fill:currentColor}'
     + '.ec .hdr{display:flex;align-items:center;gap:10px;padding:10px;background:linear-gradient(#e2e2e2,#bdbdbd);color:#1c1c1c;border-bottom:1px solid #8d8d8d}'
     + '.ec .hdr .av{width:52px;height:52px;font-size:18px;background:#8e9aa6;color:#fff}'
-    + '.ec .hdr .nm{color:#1c1c1c;font-size:17px}'
+    + '.ec .hdr .nm{color:#fff;font-size:17px;text-shadow:0 1px 1px rgba(0,0,0,.35)}'
     + '.ec .hdr .star{color:#5a5a5a;font-size:19px;cursor:pointer;padding:0 4px}'
     + '.ec .hdr .star.on{color:#e0a300}'
-    + '.ec .act{display:flex;align-items:stretch;background:#f2f2f2;color:#222;border-bottom:1px solid #c4c4c4;overflow:hidden}'
+    + '.ec .act{display:flex;align-items:stretch;background:#000;color:#fff;border-bottom:1px solid #262626;overflow:hidden}'
     + '.ec .act .lab{flex:1;padding:11px 10px}'
-    + '.ec .act .lab small{display:block;color:#6a6a6a;font-size:12px;margin-top:2px}'
-    + '.ec .act .ib{width:52px;flex:0 0 52px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-left:1px solid #c4c4c4;cursor:pointer;background:none;border-radius:0;margin:0;padding:0}'
+    + '.ec .act .lab small{display:block;color:#9a9a9a;font-size:12px;margin-top:2px}'
+    + '.ec .act .ib{width:52px;flex:0 0 52px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-left:1px solid #2e2e2e;cursor:pointer;background:none;border-radius:0;margin:0;padding:0}'
     + '.ec .act .ib svg{width:20px;height:20px;fill:currentColor}'
-    + '.ec .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c9c9c9;margin-top:1px}'
+    + '.ec .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c9c9c9;margin-top:10px}'
     + '.ec .grid2 div{background:#f4f4f4;color:#222;text-align:center;padding:13px 0;font-size:12.5px;cursor:pointer}'
     + '.ec .grid2 div i{display:block;font-size:19px;margin-bottom:5px;color:#5f5f5f;font-style:normal}'
     + '.ec .calling{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}'
@@ -144,8 +151,8 @@ window.EclairPhone = function (host, o) {
     h.querySelector('.star').onclick = function () { state.star[c.name] = !state.star[c.name]; contactPage(c); };
     body.appendChild(h);
     var a1 = el('div', 'act', '<div class="lab">' + T('Call mobile', 'মোবাইলে কল') + '<small>' + (c.number || '') + '</small></div>'
-      + '<div class="ib" data-a="call" style="color:#2f6fb5">' + IC.handsetBlue + '</div>'
-      + '<div class="ib" data-a="sms" style="color:#3a3a3a">' + IC.sms + '</div>');
+      + '<div class="ib" data-a="call" style="color:#8cc63f">' + IC.handsetBlue + '</div>'
+      + '<div class="ib" data-a="sms" style="color:#d8d8d8">' + IC.bubble + '</div>');
     a1.querySelectorAll('.ib').forEach(function (b) {
       b.onclick = function () {
         if (b.getAttribute('data-a') === 'call') call(c);
@@ -170,21 +177,26 @@ window.EclairPhone = function (host, o) {
     root.querySelectorAll('.qc').forEach(function (n) { n.remove(); });
     if (state.tab === 'phone') {
       body.innerHTML = '';
-      var num = el('div', 'num', state.num || '&nbsp;');
-      body.appendChild(num);
+      var wrap = el('div', 'dial');
+      var num = el('div', 'field', state.num || '&nbsp;');
+      wrap.appendChild(num);
       var pad = el('div', 'pad');
       [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']].forEach(function (k) {
         var b = el('button', '', k[0] + (k[1] ? '<small>' + k[1] + '</small>' : ''));
         b.onclick = function () { state.num += k[0]; num.innerHTML = state.num; if (o.tick) o.tick(); };
         pad.appendChild(b);
       });
-      body.appendChild(pad);
-      var bar = el('div', 'callbar');
-      var c1 = el('button', '', T('Call', 'কল'));
-      var c2 = el('button', 'gh', '&#9003;');
-      c1.onclick = function () { if (!state.num) return; call({ name: state.num, number: state.num }); };
-      c2.onclick = function () { state.num = state.num.slice(0, -1); num.innerHTML = state.num || '&nbsp;'; };
-      bar.append(c1, c2); body.appendChild(bar);
+      wrap.appendChild(pad);
+      var cap = el('div', 'capsule');
+      var cPause = el('div', '', '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><circle cx="16" cy="12" r="3.2"/></svg>');
+      var cGo = el('div', 'go', '<svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4-2 1.6a13 13 0 006.2 6.2l1.6-2 4 1.6v3c0 1.1-.9 2-2 2C10.6 19.4 4.6 13.4 4.6 5c0-1.1.9-2 2-2z"/></svg>');
+      var cDel = el('div', '', '<svg viewBox="0 0 24 24"><path d="M8 5h13v14H8l-6-7zm3 3.4L8.6 12 11 15.6h7.6V8.4z"/></svg>');
+      cPause.onclick = function () { state.num += '00'; num.innerHTML = state.num; if (o.tick) o.tick(); };
+      cDel.onclick = function () { state.num = state.num.slice(0, -1); num.innerHTML = state.num || '&nbsp;'; };
+      cGo.onclick = function () { if (!state.num) return; call({ name: state.num, number: state.num }); };
+      cap.append(cPause, cGo, cDel);
+      wrap.appendChild(cap);
+      body.appendChild(wrap);
       return;
     }
     if (state.tab === 'calls') {
@@ -204,7 +216,7 @@ window.EclairPhone = function (host, o) {
     list.forEach(function (c) {
       var letter = (c.name[0] || '#').toUpperCase();
       if (letter !== last && state.tab !== 'fav') { body.appendChild(el('div', 'sect', letter)); last = letter; }
-      var r = el('div', 'row', '<div class="av">' + initials(c.name) + '</div><div class="nm">' + c.name + '<div class="sub">' + (c.number || '') + '</div></div>');
+      var r = el('div', 'row', '<div class="av">' + initials(c.name) + '</div><div class="nm">' + c.name + '</div>');
       r.onclick = function () { quick(c, r); };
       r.querySelector('.av').onclick = function (e) { e.stopPropagation(); contactPage(c); };
       r.querySelector('.nm').ondblclick = function () { contactPage(c); };

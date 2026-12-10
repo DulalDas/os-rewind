@@ -278,6 +278,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 
 <script src="../shared/apps.js"></script>
 <script src="eclair-phone.js"></script>
+<script src="eclair-gallery.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v16a';
@@ -462,10 +463,7 @@ B.camera=b=>{let mode='photo';const c=el('div','cam');c.style.backgroundImage='u
     else{snd('cam');rec.style.display='block';let sec=0;const rt=rec.querySelector('#rect');const iv=setInterval(()=>{sec++;rt.textContent='0:0'+sec;},1000);setTimeout(()=>{clearInterval(iv);rec.style.display='none';S.vids.push(S.wall);save();toast(t('vidsaved'));},2600);}};
   sh.appendChild(tog);sh.appendChild(bt);sh.appendChild(th2);b.append(c,sh);};
 
-B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots);
-  const view=(i,vid)=>{snd('tick');const v=el('div','vw');v.style.backgroundImage='url("'+wpu(i)+'")';if(vid)v.innerHTML='<div class="ply">&#9654;</div>';v.onclick=()=>{v.remove();back=null;};b.appendChild(v);back=()=>{v.remove();back=null;};};
-  all.forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>view(i,false);g.appendChild(d);});
-  (S.vids||[]).forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.innerHTML='<div class="ply">&#9654;</div>';d.onclick=()=>view(i,true);g.appendChild(d);});b.appendChild(g);};
+B.gallery=b=>{$('at').style.display='none';EclairGallery(b,{lang:S.lang,photos:['p1.jpg','p2.jpg','p3.jpg','p4.jpg','p5.jpg','p6.jpg','p7.jpg','p8.jpg','p9.jpg','p10.jpg','p11.jpg','p12.jpg'],onCamera:()=>{$('at').style.display='';openApp('camera');},onWallpaper:src=>{const h=$('home');if(h){h.style.backgroundImage='url("'+src+'")';}toast(t('wallpapers'));},toast:toast,onExit:()=>{$('at').style.display='';show('home');}});back=()=>{$('at').style.display='';show('home');return true;};};
 
 /* settings */
 B.maps=b=>{OSApps.maps(b,{lang:S.lang,theme:ERA,toast:toast});sharedBack();};
