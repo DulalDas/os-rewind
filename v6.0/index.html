@@ -421,6 +421,49 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #dg .ai .lb{font-size:13px !important;color:#3f3f3f !important}
 #dg .g{gap:11px 0 !important;padding-top:8px !important}
 #azbar span{font-size:12px !important;color:#5f6368 !important}
+
+/* ===== Android 6.0 Marshmallow: poster 11 shell ===== */
+#cv{width:480px !important;height:880px !important;transform:none !important}
+#lockbg{background:url(assets/wallpapers/mm-lock.jpg) center/cover no-repeat !important}
+#hbg{background:url(assets/wallpapers/mm-home.jpg) center/cover no-repeat !important}
+#lock .dim{display:none !important}
+#lock .time{top:172px !important;font-size:96px !important;font-weight:300 !important;letter-spacing:-1px !important;color:#fff !important;text-shadow:0 1px 3px rgba(0,0,0,.3) !important;transform:translateX(12px)}
+#lock .date{top:278px !important;font-size:17px !important;font-weight:400 !important;color:rgba(255,255,255,.96) !important;text-shadow:0 1px 2px rgba(0,0,0,.35) !important;transform:translateX(11px)}
+#lock.on ~ #sb{display:none !important}
+#lkm,.slider,#lockhint,#lockmore,#lockchev,#ring,#lkcar,#lock .car{display:none !important}
+#wsearch,#hgoogle,#hplay,#botbar,#dots,#navb{display:none !important}
+#home .hint{display:none !important}
+#sb{background:transparent !important;border:0 !important;height:34px !important;justify-content:flex-end !important}
+#home.dopen ~ #sb{display:none !important}
+#home.dopen .mh{display:none !important}
+#dg .ai:nth-child(n+5){font-size:0 !important}
+#mmdr .lbl{position:absolute;top:74px;left:0;right:0;text-align:center;font:400 13px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+#sb .l{display:none !important}
+#sb .t{color:#fff !important;font-size:15px !important;font-weight:400 !important;text-shadow:0 1px 2px rgba(0,0,0,.45) !important;margin:0 6px 0 0 !important}
+#sb img{width:19px !important;height:19px !important;filter:brightness(0) invert(1) drop-shadow(0 1px 1px rgba(0,0,0,.4)) !important;opacity:1 !important}
+#sb .r{gap:5px;padding-right:12px}
+/* drawer: the poster's white sheet */
+#drawer{top:0 !important;bottom:0 !important;left:0 !important;right:0 !important;background:transparent !important;padding:0 !important;overflow:hidden !important;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+#drawer.open{transform:translateY(0) !important}
+#mmdr{position:absolute;inset:0;background:#1b1b1b}
+#mmdr .bar{position:absolute;left:0;right:0;top:0;height:41px;background:#dedede}
+#mmdr .sheet{position:absolute;left:10px;right:11px;top:41px;height:828px;background:#fff;border-radius:14px 14px 0 0;overflow:hidden}
+#mmdr .sr{position:absolute;left:20px;top:7px;width:439px;height:56px;border:1px solid #dcdcdc;border-radius:4px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;box-sizing:border-box}
+#mmdr .sr svg{width:22px;height:22px;fill:#8a8f94}
+#mmdr .sr span{font-size:17px;color:#9aa0a6}
+#mmdr .hr{position:absolute;left:10px;right:30px;top:210px;height:1px;background:#e6e6e6}
+#dtabs,#wgt{display:none !important}
+#dg{position:absolute !important;left:0;top:0;width:480px;height:828px;display:block !important;padding:0 !important;margin:0 !important}
+#dg .ai{position:absolute !important;width:106px !important;text-align:center !important;padding:0 !important;margin:0 !important;background:none !important;font-size:13px !important;color:#3f3f3f !important}
+#dg .ai img{width:66px !important;height:66px !important;margin:0 auto 6px !important;display:block !important;border-radius:0 !important}
+#dg .ai .lb{display:block !important;font-size:13px !important;color:#4a4a4a !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dg .ai:nth-child(n+5) .lb{display:none !important}
+#azbar{position:absolute !important;right:14px !important;top:98px !important;height:660px !important;width:18px !important;background:none !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;align-items:center !important;font-size:9px !important;color:#5f6368 !important;pointer-events:none !important;z-index:8}
+#azbar span{font-size:9px !important;color:#5f6368 !important;line-height:1 !important}
+#mmdr .sb{position:absolute;right:3px;top:29px;width:6px;height:101px;border-radius:3px;background:#1f9d8b}
+#mmdr .clock{position:absolute;right:14px;top:9px;font:400 15px Roboto,sans-serif;color:#3c4043}
+#mmdr .sbi{position:absolute;right:74px;top:11px;display:flex;gap:6px;align-items:center}
+#mmdr .sbi svg{width:15px;height:15px;fill:#4a4a4a}
 </style>
 </head>
 <body>
@@ -513,7 +556,7 @@ function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(
 
 /* apps registry */
 const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['googleapp','Google','গুগল'],['facebook','Facebook','ফেসবুক'],['whatsapp','WhatsApp','হোয়াটসঅ্যাপ'],['games','Play Games','প্লে গেমস'],['gmail2','Gmail','জিমেইল']];
-const DRAWER=['gmail','calendar','chrome','play','hangouts','calendar2','youtube','drive','spotify','googleapp','clockkk','calculator','docs','email','camera','movies','photos','maps','gallery','keep','facebook','whatsapp','games','settings'];
+const DRAWER=['gmail','calendar','chrome','play','hangouts','calendar2','youtube','drive','spotify','googleapp','clockkk','calculator','translate','email','camera','music','photos','maps','gallery','keep','facebook','phone','games','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -943,5 +986,115 @@ init();
 </script>
 <script src="lollipop-apps.js"></script>
 <script src="marshmallow-apps.js"></script>
+
+<script>
+/* poster 11 shell patch: Marshmallow hotspots over the poster's own panels */
+(function(){
+  function hot(parent,l,t,w,h,fn,title){
+    var d=document.createElement('div');
+    d.style.cssText='position:absolute;left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;cursor:pointer;z-index:65';
+    if(title)d.title=title;
+    d.onclick=function(e){e.stopPropagation();snd('tick');fn();};
+    if(parent===$('home'))d.className='mh';
+    parent.appendChild(d);return d;
+  }
+  var lk=$('lock'), hm=$('home'), dr=$('drawer');
+  /* the poster's own clock and date, held against the running clock */
+  (function(){
+    var LT=$('lt'), LD=$('ld');
+    function fix(){ if(LT.textContent!=='12:28')LT.textContent='12:28'; if(LD.textContent!=='Tuesday, March 08, 2015')LD.textContent='Tuesday, March 08, 2015'; }
+    fix(); setInterval(fix,500);
+    function tk(){ var T=document.getElementById('mmlkt'), ST=$('st'); if(T&&ST&&T.textContent!==ST.textContent)T.textContent=ST.textContent; }
+    tk(); setInterval(tk,400);
+    new MutationObserver(fix).observe(LT,{childList:true,characterData:true,subtree:true});
+    new MutationObserver(fix).observe(LD,{childList:true,characterData:true,subtree:true});
+  })();
+  function openDrawer(){snd('tick');dr.classList.add('open');hm.classList.add('dopen');}
+  function closeDrawer(){dclose();}
+
+  var SIG='<svg viewBox="0 0 24 24"><path d="M2 22h20L12 2z"/></svg>';
+  var WIFI='<svg viewBox="0 0 24 24"><path d="M12 20l3.5-4.2a5.5 5.5 0 0 0-7 0zM12 6C8.6 6 5.5 7.2 3 9.2l1.9 2.2A10.6 10.6 0 0 1 12 9c2.7 0 5.2.9 7.1 2.4L21 9.2C18.5 7.2 15.4 6 12 6zm0 5.4c-1.9 0-3.7.6-5.1 1.7l1.9 2.3A5.6 5.6 0 0 1 12 14.4c1.2 0 2.3.4 3.2 1l1.9-2.3a8.9 8.9 0 0 0-5.1-1.7z"/></svg>';
+  var BATT='<svg viewBox="0 0 26 24"><rect x="1" y="6" width="20" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="8" width="14" height="8" rx="1"/><rect x="22" y="10" width="2.6" height="4" rx="1"/></svg>';
+
+  /* ---------- lock ---------- */
+  var st=document.createElement('div');
+  st.style.cssText='position:absolute;left:0;right:0;top:0;height:36px;z-index:60;pointer-events:none';
+  st.innerHTML='<div id="mmlkt" style="position:absolute;left:22px;top:10px;font:400 15px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)"></div>'+
+    '<div style="position:absolute;right:48px;top:11px;display:flex;gap:7px;align-items:center">'+
+      '<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
+      '<span style="display:block;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+WIFI+'</span>'+
+      '<span style="display:block;width:19px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+BATT+'</span>'+
+    '</div>'+
+    '<div style="position:absolute;right:20px;top:9px;width:19px;height:19px;border-radius:50%;background:#12b5a5"></div>';
+  lk.appendChild(st);
+
+  function card(top,h){
+    var c=document.createElement('div');
+    c.style.cssText='position:absolute;left:11px;width:469px;top:'+top+'px;height:'+h+'px;background:#edefee;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:58';
+    var ic=document.createElement('div');
+    ic.style.cssText='position:absolute;left:19px;top:15px;width:19px;height:19px;border-radius:50%;background:#8b9095';
+    ic.innerHTML='<div style="position:absolute;left:4px;top:5px;width:11px;height:1.4px;background:#e9ebea"></div>'+
+                 '<div style="position:absolute;left:4px;top:8.5px;width:11px;height:1.4px;background:#e9ebea"></div>'+
+                 '<div style="position:absolute;left:4px;top:12px;width:11px;height:1.4px;background:#e9ebea"></div>';
+    c.appendChild(ic);
+    var ln=document.createElement('div');
+    ln.style.cssText='position:absolute;left:1px;right:1px;bottom:0;height:1px;background:#dfe1e0';
+    c.appendChild(ln);
+    lk.appendChild(c);return c;
+  }
+  card(332,77); card(415,81);
+
+  var bot=document.createElement('div');
+  bot.style.cssText='position:absolute;left:0;right:0;bottom:0;height:90px;z-index:59';
+  bot.innerHTML=
+   '<span id="mmmic" style="position:absolute;left:25px;top:22px;width:20px;height:34px;fill:rgba(255,255,255,.92);cursor:pointer"><svg viewBox="0 0 24 36"><path d="M12 2a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4zM5 14a1 1 0 0 1 2 0 5 5 0 0 0 10 0 1 1 0 0 1 2 0 7 7 0 0 1-6 6.9V26h4a1 1 0 0 1 0 2H7a1 1 0 0 1 0-2h4v-5.1A7 7 0 0 1 5 14z"/></svg></span>'+
+   '<span id="mmlockpad" style="position:absolute;left:233px;top:24px;width:16px;height:24px;fill:rgba(255,255,255,.9);cursor:pointer"><svg viewBox="0 0 24 32"><path d="M12 1a6 6 0 0 0-6 6v5H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V14a2 2 0 0 0-2-2h-1V7a6 6 0 0 0-6-6zm0 2.6A3.4 3.4 0 0 1 15.4 7v5H8.6V7A3.4 3.4 0 0 1 12 3.6z"/></svg></span>'+
+   '<span id="mmcam" style="position:absolute;left:437px;top:25px;width:22px;height:20px;fill:rgba(255,255,255,.9);cursor:pointer"><svg viewBox="0 0 24 22"><path d="M9 1L7.4 3.4H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2h-3.4L15 1zm3 5.4a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2zm0 2.2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg></span>';
+  lk.appendChild(bot);
+  document.getElementById('mmmic').onclick=function(e){e.stopPropagation();snd('tick');openApp('browser');};
+  document.getElementById('mmlockpad').onclick=function(e){e.stopPropagation();unlock();};
+  document.getElementById('mmcam').onclick=function(e){e.stopPropagation();snd('tick');openApp('camera');};
+  hot(lk,11,332,469,77,function(){openApp('downloads');},'Notification');
+  hot(lk,11,415,469,81,function(){openApp('gmail');},'Notification');
+
+  /* ---------- home: the poster's baked art, hotspot on top ---------- */
+  function lab(l,t,txt){
+    var d=document.createElement('div');
+    d.style.cssText='position:absolute;left:'+l+'px;top:'+t+'px;width:120px;text-align:center;font:400 13px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;z-index:20';
+    d.className='mh'; d.textContent=txt; hm.appendChild(d);
+  }
+  lab(-3,672,'Google'); lab(355,672,'Play Store');
+  hot(hm,20,44,440,58,function(){openApp('browser');},'Google');
+  hot(hm,20,588,86,90,function(){openApp('googleapp');},'Google');
+  hot(hm,378,588,86,90,function(){openApp('play');},'Play Store');
+  [['phone',40],['messaging',124],['chrome',300],['camera',384]].forEach(function(d){
+    hot(hm,d[1],730,66,74,function(){openApp(d[0]);},d[0]);
+  });
+  hot(hm,212,730,66,74,function(){openDrawer();},'All apps');
+  hot(hm,80,832,56,44,function(){ if(typeof back==='function'&&back){back();} else {show('home');} },'Back');
+  hot(hm,208,832,56,44,function(){show('home');},'Home');
+  hot(hm,340,832,56,44,function(){toast(t('recent'));},'Overview');
+
+  /* ---------- drawer: the poster's white sheet, 4 x 6 cells ---------- */
+  var wrap=document.createElement('div'); wrap.id='mmdr';
+  wrap.innerHTML='<div class="bar"></div>'+
+    '<div class="clock">12:00</div>'+
+    '<div class="sbi"><span>'+SIG+'</span><span>'+WIFI+'</span><span style="width:17px">'+BATT+'</span></div>'+
+    '<div class="sheet"><div class="sr"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span>Search apps\u2026</span></div>'+
+      '<div class="hr"></div><div class="sb"></div></div>';
+  dr.insertBefore(wrap,dr.firstChild);
+  var sheet=wrap.querySelector('.sheet');
+  sheet.appendChild($('dg')); sheet.appendChild($('azbar'));
+  var CX=[60,167,274,381], CY=[130.5,269,394,517.5,639,763.5];
+  Array.prototype.forEach.call($('dg').children,function(cell,i){
+    var r=Math.floor(i/4), c=i%4;
+    cell.style.left=(CX[c]-53)+'px'; cell.style.top=(CY[r]-31)+'px';
+  });
+  hot(dr,20,48,439,56,function(){openApp('browser');},'Search apps');
+  /* clicking the sheet background closes the drawer */
+  $('mmdr').addEventListener('click',function(e){ if(e.target.id==='mmdr'||e.target.className==='bar'){closeDrawer();} });
+})();
+</script>
+
 </body>
 </html>
