@@ -1,35 +1,30 @@
-# v9.0 Android 9 Pie - poster 14 groundwork
+# v10.0 - Android 10 (2019), poster 15
 
-Poster: `/downloads/zipui/14.png` (2048x2048). Cropped panels in `/downloads/p14/`:
+## How the screen box was measured (do not re-derive by eye)
+Scanned the 2048px poster (`zipui/15.png`) pixel by pixel rather than reading it off:
 
-| panel  | poster rect (x0,y0,x1,y1) | crop size | at 480 wide |
-|--------|---------------------------|-----------|-------------|
-| lock   | 89, 490, 669, 1720        | 580x1230  | 480x1018    |
-| home   | 737, 490, 1316, 1720      | 579x1230  | 480x1018    |
-| drawer | 1384, 490, 1964, 1720     | 580x1230  | 480x1018    |
+- screen top: **y = 606**. At x=300 the lock panel sits at luminance 16-25 down to y=605 and drops to
+  0-1 at 606, a hard edge; panel 3's wallpaper does the same at 606 (17 -> 34 in one row).
+  The earlier reading of 543 was the top bezel, which is what showed as a "notch band".
+- screen bottom: **y = 1622** (1623 is back to bezel).
+- left edges: **139 / 776 / 1412**, from the lock panel's black wallpaper (139..635) and the drawer
+  sheet edge (1412), with frame highlight centres at 387.5 / 1024 / 1660.5, i.e. 636.5 apart.
+- so each screen is **497 x 1017**, ratio **2.046**.
 
-Detected by comparing each column against the poster's own background colour; the three
-panels are the only wide runs of change. The rects include the device bezel, so the screen
-area inside each still needs measuring before any element is positioned.
+A real Pixel 4 is 1080x2280 = 2.111. The poster draws a squatter screen. The poster is the
+authority: forcing the device ratio would stretch every drawn element about 3% and stop the page
+matching the thing it reproduces. Confirmed with Main on 10 Dec.
 
-Lock screen as cropped: 2:18 in its own status bar, 12:38 clock, "Mon, Pixel 3 | 60F",
-three notification cards (Desinacted Notifications, Notification: Sessions,
-Notifications: Balloons), lock glyph at the bottom. Its type and card sizes get measured the
-same way as Oreo: crop pixel values divided by the panel-to-canvas ratio.
+## Canvas
+**480 x 982**, factor F = 480/497 = 0.9658. The size lives in one place, `:root{--cw;--ch}` in
+index.html; `fit()` measures `#cv.offsetWidth/offsetHeight`, so a new version only changes those two
+numbers. Nothing in the file hardcodes 480x968 or 480x1078 any more.
 
-Next steps when this version starts: measure the screen inset inside each panel, sample the
-wallpaper, cut the drawer icons from the poster, then build shell -> three panels -> three
-interiors, comparing panel by panel at matched width.
-
-## What the next run needs to know first
-
-The poster 14 crops include the phone's frame and side buttons, so the screen inside them is
-not a clean rectangle at the crop edge. A brightness threshold does not find it: the poster
-background, the bezel and the frame highlight all overlap in value. The working method on
-poster 13 was to zoom a panel, pick the screen corners by eye against the rounded corner of
-the glass, and confirm by checking that the status bar's own baseline sits where the poster
-shows it. Do that here rather than trusting a detector.
-
-Screen content worth measuring once the inset is known: the status bar row (2:18, then the
-wifi/signal/battery cluster), the clock block, the date and weather line, the three
-notification cards with their icon, header line, title and body, and the lock glyph.
+## Pieces
+- wallpapers cut from the poster at the rect above (lock 0.84/255 mean diff, home 1.66/255).
+- `assets/ten-home/` 9 icons cut from the poster, placed at the poster's own coordinates.
+- `assets/ten-drawer/` status strip, whole search pill, 5 recommendation icons, 25 grid tiles, nav pill.
+  The drawer is rebuilt live (ten-apps.js), not a screenshot: tile columns at poster x
+  33.25 + 92.75i, rows at 379 + 132j, tile 60px, labels white at 16px.
+- The poster's invented names are kept exactly as drawn: Asi Maps, Springs, Sounds, Messon, Banano,
+  Clocks, Sone, Play Voider, Christibaer, All Sports, Play Slot, St Neonts, Google D...
