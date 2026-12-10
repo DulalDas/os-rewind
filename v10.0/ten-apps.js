@@ -38,7 +38,7 @@
     "#tendrawer .tc{position:absolute;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     "#tendrawer .tc img{display:block}",
     "#tendrawer .tc:active img{filter:brightness(.78)}",
-    "#tendrawer .tc span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-weight:400;color:#fff}",
+    "#tendrawer .tc span{position:absolute;left:-18px;right:-18px;text-align:center;white-space:normal;line-height:1.12;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-weight:400;color:#fff}",
     "#tendrawer .nav{position:absolute;left:0;bottom:0;width:var(--cw);height:53px;pointer-events:none}",
     "#app .tnone{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#121316;color:#e8eaed;font-family:'RobotoTen',Roboto,Arial,sans-serif}",
     "#app .tnone b{font-size:26px;font-weight:500}",
@@ -121,7 +121,7 @@
   see.onclick = function (e) { e.stopPropagation(); snd('tick'); toast('See All'); };
   mk(sc, 'div', 'left:' + (26 * F) + 'px;top:' + (347 * F) + 'px;width:' + (445 * F) + 'px');
 
-  var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'asimaps', 'Asi Maps'],
+  var CARD = [['c1', 'gsearch', 'Google'], ['c2', 'play', 'Play Store'], ['c3', 'asimaps', 'Maps'],
               ['c4', 'drive', 'Google D...'], ['c5', 'microsoft', 'Microsoft']];
   var COLS = [33.25, 126, 218.75, 311.5, 404.25];
   CARD.forEach(function (c, i) {
@@ -157,7 +157,7 @@
       im2.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
       var sp2 = document.createElement('span');
       sp2.textContent = nmn[0];
-      sp2.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+      sp2.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;';
       cell.append(im2, sp2);
       cell.title = nmn[0];
       cell.onclick = (function (id) { return function (e) { e.stopPropagation(); snd('tick'); open(id); }; })(nmn[1]);
@@ -203,7 +203,7 @@
       im.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
       var sp = document.createElement('span');
       sp.textContent = nmn;
-      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;';
       cell.append(im, sp);
       cell.title = nmn;
       cell.onclick = function (e) { e.stopPropagation(); snd('tick'); open('settings'); };
