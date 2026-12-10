@@ -80,6 +80,14 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .aclock .hH,.aclock .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
 #tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
 #tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
+#wsearch .gb{position:relative}#wsearch .gb .gdd{position:absolute;left:50%;bottom:-9px;margin-left:-4px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #2b5aa8}
+#tab .tdots{display:flex;gap:4px;align-items:center;padding:0 6px}
+#tab .tdots i{width:7px;height:7px;border-radius:50%;background:#8b8f95;display:block}
+#tab .dico{width:34px;height:34px;margin:0 8px;cursor:pointer}
+#home.drawer-open .bg{filter:brightness(.45)}
+#home.drawer-open #shortcuts,#home.drawer-open #wsearch,#home.drawer-open .aclock{opacity:0}
+#home.drawer-open #tab{opacity:.55}
+#drawer{transition:opacity .12s}
 #drawer{position:absolute;left:26px;right:26px;top:52px;bottom:44px;background:rgba(28,28,30,.72);border:1px solid rgba(255,255,255,.14);border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.55);display:none;z-index:8;overflow-y:auto;backdrop-filter:blur(2px)}
 #drawer.open{display:block;transform:none}
 #drawer::-webkit-scrollbar{width:6px}
@@ -206,9 +214,9 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
 
-.hw{margin:10px 0 0;padding:0 10px}
+.hw{margin:0 -14px;padding:9px 26px;background:#0a0a0c;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .hwrow{display:flex;align-items:center;justify-content:space-between}
-.hwk{width:44px;height:30px;border:0;background:none;color:#23262a;font-size:18px;cursor:pointer;opacity:.9;font-family:inherit}
+.hwk{width:44px;height:30px;border:0;background:none;color:#e8eaec;font-size:18px;cursor:pointer;opacity:.9;font-family:inherit}
 .hwk:active{opacity:.55}
 .lockbar{display:flex;justify-content:center;margin:10px 0 0}
 .lockbar button{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #2a2d33;border-radius:16px;background:rgba(255,255,255,.03);color:#9aa0a6;font-family:inherit;font-size:12px;letter-spacing:.3px;cursor:pointer}
@@ -240,11 +248,11 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div id="wsearch"><span class="gb">g</span><span class="gt">Quick Search Box</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
+        <div id="wsearch"><span class="gb">g<i class="gdd"></i></span><span class="gt">Google</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div class="hint" style="display:none"></div>
-        <div id="tab"><i></i><i></i><i></i></div>
+        <div id="tab"><span class="tdots"><i></i><i></i></span><img class="dico" id="dPhone" src="assets/icons/phone.png" alt=""><img class="dico" id="dGrid" src="assets/icons/dots_grid.png" alt=""><img class="dico" id="dBrowser" src="assets/icons/browser.png" alt=""><span class="tdots"><i></i><i></i></span></div>
         <div id="drawer"><div id="dtab"><b><i></i><i></i><i></i></b><span class="all">All</span></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
@@ -384,8 +392,12 @@ function build(){const s=$('shortcuts');s.innerHTML='';
   HLAB=window.HLAB={};
   [['phone',18,566],['calculator',138,566],['shotpoints',258,566],['market',378,566]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';['browser','calculator','calendar','camera','clock','gallery','maps','market','phone','settings','youtube','messaging'].forEach(id=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});}
-$('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
+  const g=$('dg');g.innerHTML='';['browser','calculator','calendar','camera','clock','gallery','maps','market','phone','settings','youtube','messaging'].forEach(id=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');openApp(id);};g.appendChild(d);});}
+$('tab').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('drawer-open');snd('tick');};
+$('dtab').onclick=()=>{$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');};
+$('dPhone').onclick=e=>{e.stopPropagation();snd('tick');openApp('phone');};
+$('dBrowser').onclick=e=>{e.stopPropagation();snd('tick');openApp('browser');};
+$('dGrid').onclick=e=>{e.stopPropagation();$('drawer').classList.add('open');$('home').classList.add('drawer-open');snd('tick');};
 function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
 
 /* app framework */
@@ -655,7 +667,7 @@ B.youtube=b=>{const bn=S.lang==='bn';
 /* init */
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
-  if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
+  if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');$('home').classList.add('drawer-open');}else if(h==='egg'){show('egg');}
   else if(h.startsWith('app-')){show('home');openApp(h.slice(4));}else if(h==='shade'){show('home');pushN('stat_notify_chat',t('welcome'),t('welcomesub'),true);$('shade').classList.add('open');}
   else if(h==='menu'){show('home');addHomeMenu();}
   else if(h.startsWith('wall')){show('home');openApp('settings');}
