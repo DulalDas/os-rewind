@@ -643,10 +643,14 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
 /* init */
 /* holo app wiring (ICS.more) */
 ['calendar','play','email','maps','downloads','music','calculator','camera','alarmclock','settings','chrome','drive','latitude','earth','googleplus','foursquare','bookmark','flash','getjar','astro','benchpi','cfbench','youtube','currents','evernote','videos','talk','messenger','fieldtrip','now','camera2','calendar2','phone','gallery'].forEach(function(id){
+  var prev=B[id];
   B[id]=function(b){$('at').style.display='none';$('ab').style.top='34px';
     var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings',chrome:'browser',drive:'drive',latitude:'latitude',earth:'earth',googleplus:'googleplus',foursquare:'foursquare',bookmark:'bookmark',flash:'flash',getjar:'getjar',astro:'astro',benchpi:'benchpi',cfbench:'cfbench',youtube:'youtube',currents:'currents',evernote:'evernote',videos:'videos',talk:'talk',messenger:'messenger',fieldtrip:'fieldtrip',now:'now',camera2:'camera',calendar2:'calendar',phone:'phone',gallery:'gallery'}[id];
+    /* only take over where ICS.more actually has an interior; phone, chrome and gallery are drawn in this file */
+    if(typeof ICS.more[fn]!=='function'){ if(prev) return prev(b); if(id==='chrome'&&B.browser) return B.browser(b); return; }
     var a=ICS.more[fn](b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});
     back=function(){return a.back();};};});
+if(!B.chrome&&B.browser)B.chrome=function(b){B.browser(b);var t=b.querySelector('.ti');if(t)t.textContent='Chrome';};
 if(ICS.more.people){B.contacts=function(b){$('at').style.display='none';$('ab').style.top='34px';var a=ICS.more.people(b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});back=function(){return a.back();};};}
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
@@ -660,7 +664,7 @@ init();
 <script>
 /* poster 8 shell patch: real drawer icons cut from the poster, poster wallpapers, JB status time */
 (function(){
-  var LBL=['Chrome','Gmail','Maps','Play Store','YouTube','Calendar','Camera','Camera','Music','Calendar','Network','Contact','Google Now','Cireck','GoP','Videos','Pollcats','Messenger','Gate Maps','Settings'];
+  var LBL=['Chrome','Gmail','Maps','Play Store','YouTube','Calendar','Camera','Camera','Music','Calendar','Earth','Phone','Google Now','Currents','Evernote','Videos','Talk','Messenger','Field Trip','Settings'];
   var CX=[66,180,295,409], CY=[136,274,413,552,690];
   build=function(){
     var s=$('shortcuts'); if(s){s.innerHTML='';s.style.display='none';}
