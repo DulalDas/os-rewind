@@ -16,9 +16,10 @@ window.DonutGallery = function (host, o) {
       '.dng-bar{height:44px;background:linear-gradient(#f7f7f7,#c9c9c9);border-bottom:1px solid #6f6f6f;display:flex;align-items:center;padding:0 12px;font-size:17px;color:#111}',
       '.dng-bar b{font-weight:normal;flex:1;text-align:center;margin-left:-20px}',
       '.dng-bar .back{width:26px;height:26px;border:1px solid #8c8c8c;border-radius:4px;background:linear-gradient(#fdfdfd,#d6d6d6);display:flex;align-items:center;justify-content:center;font-size:15px}',
-      '.dng-grid{flex:1;overflow:auto;background:#000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px}',
-      '.dng-t{position:relative;aspect-ratio:1/1;background-size:cover;background-position:center;border:2px solid #fff;box-sizing:border-box}',
-      '.dng-t.v::after{content:"";position:absolute;right:4px;bottom:4px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid #fff;transform:rotate(-90deg)}',
+      '.dng-grid{flex:1;overflow:auto;background:#000;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:3px;padding:3px}',
+      '.dng-t{position:relative;padding-top:100%;border:2px solid #fff;box-sizing:border-box;overflow:hidden}',
+      '.dng-t i{position:absolute;inset:0;background-size:cover;background-position:center;display:block}',
+      '.dng-t.v::after{content:"";position:absolute;right:5px;bottom:5px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #fff;transform:rotate(-90deg);z-index:2}',
       '.dng-view{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;z-index:3}',
       '.dng-ph{flex:1;background-size:contain;background-repeat:no-repeat;background-position:center}',
       '.dng-foot{height:52px;background:linear-gradient(#e9e9e9,#c2c2c2);border-top:1px solid #6f6f6f;display:flex;align-items:center;justify-content:space-around}',
@@ -70,13 +71,13 @@ window.DonutGallery = function (host, o) {
     grid.style.display = 'grid';
     PH.forEach(function (p, i) {
       var d = document.createElement('div'); d.className = 'dng-t';
-      d.style.backgroundImage = 'url("' + p.src + '")';
+      d.innerHTML = '<i style="background-image:url(\'' + p.src + '\')"></i>';
       d.onclick = function () { viewer(p.src, p.name, false); };
       grid.appendChild(d);
     });
     (o.videos || []).forEach(function (p) {
       var d = document.createElement('div'); d.className = 'dng-t v';
-      d.style.backgroundImage = 'url("' + p.src + '")';
+      d.innerHTML = '<i style="background-image:url(\'' + p.src + '\')"></i>';
       d.onclick = function () { viewer(p.src, p.name, true); };
       grid.appendChild(d);
     });
