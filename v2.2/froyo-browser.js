@@ -46,16 +46,23 @@ window.FroyoBrowser = function (host, o) {
     + '.eb .mt .fr{width:100%;height:120px;flex:0 0 auto;border:1px solid #d8d8d8;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.10);padding:7px 7px 5px;box-sizing:border-box}'
     + '.eb .mt .lb{font-size:20px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
     + '.eb .mt:active .fr{border-color:#8cc63f}'
-    + '.eb .mv{display:flex;flex-direction:column;gap:3px;height:100%;overflow:hidden}'
-    + '.eb .mv .mh{font-size:9px;font-weight:700;letter-spacing:.2px;line-height:1.1;margin-bottom:1px}'
-    + '.eb .mv .ml{height:3px;background:#cdcdcd;border-radius:2px}'
-    + '.eb .mv .ml.ms{width:62%}'
-    + '.eb .mv .mi{height:26px;background:#e2e8ee;border-radius:2px;border:1px solid #d2d9df}'
-    + '.eb .mv .mb{border:1px solid #d6d6d6;border-radius:2px;padding:2px;display:flex;flex-direction:column;gap:2px}'
-    + '.eb .mv .mr{display:flex;gap:3px;align-items:flex-start}'
-    + '.eb .mv .mq{width:18px;height:15px;background:#e2e8ee;flex:0 0 18px;border:1px solid #d2d9df}'
-    + '.eb .mv .mn{margin-top:auto;display:flex;gap:2px;border-top:1px solid #e6e6e6;padding-top:3px}'
-    + '.eb .mv .mn i{flex:1;height:3px;background:#dedede;border-radius:1px}'
+    + '.eb .mv{display:flex;flex-direction:column;gap:3px;height:100%;overflow:hidden;background:#fff}'
+    + '.eb .mv .mhdr{flex:0 0 auto;height:15px;display:flex;align-items:center;gap:3px;padding:0 4px;font-size:8px;font-weight:700;letter-spacing:.3px;color:#fff;overflow:hidden}'
+    + '.eb .mv .mwm{flex:0 0 auto;text-align:center;font-size:13px;font-weight:700;letter-spacing:-.3px;line-height:1.05;padding:1px 0 0}'
+    + '.eb .mv .mbox{flex:0 0 auto;border:1px solid #c6c6c6;border-radius:7px;height:11px;display:flex;align-items:center;padding:0 4px;background:#fff}'
+    + '.eb .mv .ml{height:2px;background:#d6d6d6;border-radius:1px;flex:0 0 auto}'
+    + '.eb .mv .ml.blue{background:#9db8e8}'
+    + '.eb .mv .mrow{display:flex;gap:3px;align-items:flex-start;flex:0 0 auto}'
+    + '.eb .mv .mcol{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}'
+    + '.eb .mv .mimg{flex:0 0 auto;background:#dfe4e8;border-radius:1px;position:relative;overflow:hidden}'
+    + '.eb .mv .mav{width:10px;height:10px;flex:0 0 10px;background:#dfe4e8;border-radius:1px}'
+    + '.eb .mv .msq{background:#e7e7e7;border-radius:1px;flex:1}'
+    + '.eb .mv .mplay{position:absolute;left:50%;top:50%;margin:-6px 0 0 -5px;width:0;height:0;border-left:10px solid #e0392b;border-top:7px solid transparent;border-bottom:7px solid transparent}'
+    + '.eb .mv .msun{position:absolute;right:7px;top:6px;width:15px;height:15px;border-radius:50%;background:#ffd451;box-shadow:0 0 0 3px rgba(255,212,81,.35)}'
+    + '.eb .mv .mtemp{position:absolute;left:7px;top:7px;color:#fff;font-size:15px;font-weight:700;line-height:1}'
+    + '.eb .mv .msmile{height:4px;border-bottom:2px solid #ff9900;border-radius:0 0 9px 9px;width:66%;margin:0 auto}'
+    + '.eb .mv .mnav{margin-top:auto;display:flex;gap:2px;border-top:1px solid #ebebeb;padding-top:2px;flex:0 0 auto}'
+    + '.eb .mv .mnav i{flex:1;height:2px;background:#e0e0e0;border-radius:1px}'
     /* page */
     + '.eb .page{flex:1;overflow-y:auto;background:#fff;-webkit-overflow-scrolling:touch}'
     + '.eb .wrap{padding:10px 12px 24px;font-size:17px;color:#222;line-height:1.4}'
@@ -144,39 +151,75 @@ window.FroyoBrowser = function (host, o) {
   var cur = null;      // site object when a page is open
   var lastSite = null; // for the forward arrow
 
+  /* Each Most visited tile is a small drawn mobile page in the site's own colours,
+     so the start page reads as nine previews rather than nine empty boxes. */
   function miniPage(s) {
-    var out = ['<div class="mv"><div class="mh" style="color:' + s.c + '">' + s.n + '</div>'];
-    var used = 2;
-    if (s.k === 'search') {
-      out.push('<div class="mb"><div class="ml" style="width:82%"></div></div>');
-      used += 4;
-    } else if (s.k === 'list') {
-      out.push('<div class="mi"></div>');
-      used += 4;
-      for (var i = 0; i < 2; i++) {
-        out.push('<div class="mr"><div class="mq"></div><div style="flex:1"><div class="ml"></div><div class="ml ms" style="margin-top:3px"></div></div></div>');
-        used += 3;
-      }
-    } else if (s.k === 'article') {
-      out.push('<div class="ml" style="width:88%"></div><div class="ml"></div><div class="ml ms"></div>');
-      used += 3;
-    } else if (s.k === 'feed') {
-      out.push('<div class="mb"><div class="ml" style="width:58%"></div><div class="ml"></div><div class="ml ms"></div></div>');
-      used += 5;
-    } else if (s.k === 'news') {
-      out.push('<div class="mi"></div>');
-      used += 5;
-    } else if (s.k === 'weather') {
-      out.push('<div style="font-size:15px;font-weight:700;line-height:1;color:' + s.c + '">24&deg;</div>');
-      used += 3;
-    } else {
-      out.push('<div class="mi"></div>');
-      used += 5;
+    var A = [];
+    function L(w, c) { A.push('<div class="ml' + (c ? ' ' + c : '') + '" style="width:' + w + '%"></div>'); }
+    function hdr(bg, label, fg) {
+      A.push('<div class="mhdr" style="background:' + bg + (fg ? ';color:' + fg : '') + '">' + label + '</div>');
     }
-    var n = 0;
-    while (used < 12) { out.push('<div class="l' + (n % 3 === 1 ? ' s' : '') + '"></div>'); used++; n++; }
-    out.push('<div class="mn"><i></i><i></i><i></i></div>');
-    return out.join('') + '</div>';
+    function img(h, bg, play) {
+      A.push('<div class="mimg" style="height:' + h + 'px' + (bg ? ';background:' + bg : '') + '">' + (play ? '<div class="mplay"></div>' : '') + '</div>');
+    }
+    function row(h, lines) {
+      var r = '<div class="mrow"><div class="mav" style="height:' + h + 'px"></div><div class="mcol">';
+      lines.forEach(function (w) { r += '<div class="ml" style="width:' + w + '%"></div>'; });
+      return r + '</div></div>';
+    }
+    if (s.n === 'Google') {
+      A.push('<div class="mwm"><span style="color:#4285f4">G</span><span style="color:#db4437">o</span><span style="color:#f4b400">o</span><span style="color:#4285f4">g</span><span style="color:#0f9d58">l</span><span style="color:#db4437">e</span></div>');
+      A.push('<div class="mbox"><div class="ml" style="width:58%"></div></div>');
+      A.push('<div class="mrow"><div class="msq" style="height:13px"></div><div class="msq" style="height:13px"></div><div class="msq" style="height:13px"></div></div>');
+      [['#9db8e8', 72], ['', 100], ['', 88], ['#9db8e8', 64], ['', 94], ['', 76]].forEach(function (r) { L(r[1], r[0] ? 'blue' : ''); });
+    } else if (s.n === 'YouTube') {
+      hdr('#1c1c1c', '<span style="display:inline-block;width:0;height:0;border-left:6px solid #e0392b;border-top:4px solid transparent;border-bottom:4px solid transparent"></span>YouTube');
+      img(34, '#2b2b2b', true);
+      L(84); L(58);
+      A.push(row(10, [88, 62]));
+      A.push(row(10, [78, 54]));
+      A.push(row(10, [92, 60]));
+    } else if (s.n === 'Wikipedia') {
+      A.push('<div class="mhdr" style="background:#f2f2f2;color:#333;font-family:Georgia,serif;font-size:10px">W</div>');
+      L(74); L(100); L(96); L(88);
+      img(26, '#e3e6e9');
+      L(100); L(92); L(97); L(70);
+    } else if (s.n === 'Facebook') {
+      hdr('#3b5998', '<span style="font-size:11px;line-height:1">f</span>facebook');
+      A.push('<div class="mimg" style="height:15px;background:#eceff5"></div>');
+      A.push(row(10, [86, 58]));
+      A.push(row(10, [92, 66]));
+      A.push(row(10, [74, 50]));
+    } else if (s.n === 'Yahoo!') {
+      hdr('#7b0099', 'YAHOO!');
+      img(30, '#e6e2ee');
+      L(90, 'blue'); L(74); L(96, 'blue'); L(82); L(88, 'blue'); L(60);
+    } else if (s.n === 'Android') {
+      hdr('#7ab800', 'android');
+      A.push('<div class="mimg" style="height:30px;background:#eef4e0"><div style="position:absolute;left:50%;top:6px;margin-left:-9px;width:18px;height:13px;border-radius:9px 9px 3px 3px;background:#a5c93a"></div><div style="position:absolute;left:50%;top:20px;margin-left:-11px;width:22px;height:2px;background:#a5c93a;border-radius:1px"></div></div>');
+      L(80); L(94); L(66);
+      A.push('<div class="mrow"><div class="msq" style="height:12px"></div><div class="msq" style="height:12px"></div></div>');
+      L(88); L(52);
+    } else if (s.n === 'BBC News') {
+      hdr('#bb1919', 'BBC NEWS');
+      img(30, '#e4e0e0');
+      L(96, 'blue'); L(84, 'blue'); L(100); L(90); L(72);
+    } else if (s.n === 'Weather') {
+      A.push('<div class="mimg" style="height:44px;background:linear-gradient(#5b9bd5,#2e6da4)"><div class="msun"></div><div class="mtemp">24&deg;</div><div style="position:absolute;left:7px;bottom:5px;color:#fff;font-size:7px;letter-spacing:.4px">SUNNY</div></div>');
+      L(62); L(48);
+      A.push(row(9, [70, 44]));
+      A.push(row(9, [64, 40]));
+      A.push(row(9, [72, 46]));
+    } else {
+      hdr('#232f3e', 'amazon');
+      A.push('<div class="mbox" style="border-radius:3px;height:10px"><div class="ml" style="width:52%"></div></div>');
+      A.push('<div class="mrow"><div class="msq" style="height:22px"></div><div class="msq" style="height:22px"></div></div>');
+      L(58, ''); L(34, '');
+      A.push('<div class="mrow"><div class="msq" style="height:22px"></div><div class="msq" style="height:22px"></div></div>');
+      A.push('<div class="msmile" style="background:none"></div>');
+    }
+    A.push('<div class="mnav"><i></i><i></i><i></i></div>');
+    return '<div class="mv">' + A.join('') + '</div>';
   }
 
   function sitePage(s) {
