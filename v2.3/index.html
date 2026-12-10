@@ -530,7 +530,11 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
 init();
 /* poster 6's lock prints "Charging" under the date; the page's carrier line is
    the same line on that screen, so it carries the poster's word. */
-(function(){var c=document.querySelector('#lock .car');if(c)c.textContent='Charging';})();
+(function(){var c=document.querySelector('#lock .car');if(!c)return;
+  /* the poster prints a plug glyph in front of the word, so the line carries one too */
+  c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M6 6h12v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6zM12 16v4M9 21h6" fill="none" stroke="#7dd23a" stroke-width="2" stroke-linecap="round"/></svg><span>Charging</span>';
+  c.style.display='flex';c.style.alignItems='center';c.style.justifyContent='center';c.style.gap='8px';
+  var sv=c.querySelector('svg');sv.style.width='22px';sv.style.height='22px';sv.style.flex='none';})();
 </script>
 </body>
 </html>
