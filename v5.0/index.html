@@ -387,7 +387,10 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #sb{height:40px;background:transparent!important;border:0!important;padding:0}
 #sb .r img,#sb .t,#sb #sba{display:none!important}
 #app.on ~ #sb{height:34px;background:#000!important}
-#app.on ~ #sb .r img{display:inline-block!important}
+#app.on ~ #sb .r img{display:none!important}
+#app.on ~ #sb .r{gap:6px;padding-right:4px}
+#app.on ~ #sb .r .ll-status{display:inline-block!important;width:73px;height:26px;opacity:1;filter:none}
+#app.on ~ #sb .t{font-size:18px;font-weight:400;margin:0 4px 0 0}
 #app.on ~ #sb .t,#app.on ~ #sb #sba{display:block!important;color:#fff!important}
 #app.on ~ #navb{background:#000!important}
 #lockbg{background:url("assets/wallpapers/ll-lock.jpg") 0 0/480px 880px no-repeat!important}
@@ -443,7 +446,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
       <div class="layer" id="egg"><img src="assets/fw/sym_def_app_icon.png" alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
       <div id="navb"><div id="nbBack"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></div><div class="home" id="nbHome"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div><div id="nbRecent"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div></div>
-      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
+      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><img class="ll-status" src="assets/ll/status.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
       <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
       <div id="toast"></div>
     </div>
@@ -454,7 +457,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
 </div>
-<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. The drawer icons come from the supplied poster. App interiors are museum reconstructions with sample content; no live accounts, calls, or playback are connected. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
+<div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. The drawer icons come from the supplied poster. Translate, Apps and the second Calculator keep the poster’s labels because the icons could not be matched with confidence. Their screens follow the printed labels. App interiors are museum reconstructions with sample content; no live accounts, calls, or playback are connected. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script src="ics-apps.js"></script>
 <script src="jb-apps.js"></script>

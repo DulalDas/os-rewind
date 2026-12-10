@@ -6,9 +6,8 @@
    centres and sizes, and the labels are drawn here at the poster's own type size
    and row pitch.
 
-   This poster's names are all readable and all name real Lollipop apps, so they are
-   kept exactly as the poster has them, including the two Chromes and the two
-   Calculators, which are two different tiles on the poster and stay two here. */
+   Icons and positions are unchanged. Hangouts is identified by the green bubble.
+   The unmatched Translate, Apps and second Calculator labels stay as printed. */
 (function () {
   var dr = document.getElementById('drawer');
   if (!dr) return;
@@ -19,10 +18,7 @@
   /* the page's own drawer rule carries !important, so the clean plate goes in as a
      rule too: flat background here, the plate itself inside the scroller below */
   var st = document.createElement('style');
-  /* the plate is the poster's own drawer crop, which carries the poster's status bar
-     and its 12:30 clock in the pixels; our own status bar has to stay on top of it,
-     the way it does on every other page, so the drawer never shows a second clock */
-  st.textContent = '#drawer{background:#f5f5f5!important;overflow-y:auto!important;overflow-x:hidden!important}#sb{z-index:80!important}';
+  st.textContent = '#drawer{background:#f5f5f5!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:66}';
   document.head.appendChild(st);
 
   /* poster metrics, in the drawer's own 480x880 space */
@@ -50,23 +46,20 @@
     var d = document.createElement('div');
     d.className = 'llc';
     d.title = n[0];
-    d.style.cssText = 'position:absolute;left:' + (cx - 40) + 'px;top:' + (cy - 40) + 'px;width:80px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent';
+    d.style.cssText = 'position:absolute;left:' + (cx - 50) + 'px;top:' + (cy - 40) + 'px;width:100px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent';
     var im = document.createElement('img');
     im.src = 'assets/ll/t' + ('0' + (i + 1)).slice(-2) + '.png';
     im.alt = '';
-    im.style.cssText = 'display:block;width:80px;height:80px';
+    im.style.cssText = 'display:block;width:80px;height:80px;margin:0 auto';
     d.appendChild(im);
     var sp = document.createElement('span');
     sp.textContent = n[0];
-    sp.style.cssText = 'display:block;margin-top:6px;font-size:13px;color:#5f6368;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    sp.style.cssText = 'display:block;margin-top:5px;font-size:18px;color:#212121;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
     d.appendChild(sp);
     d.onclick = function (e) {
       e.stopPropagation();
       try { if (window.snd) snd('tick'); } catch (err) {}
       try { dclose(); } catch (err) {}
-      /* the Apps tile is the home screen's all-apps shortcut, not an app of its own:
-         opening it as an app would leave an empty app layer over the drawer */
-      if (n[1] === 'appsfolder') { try { B.appsfolder(); } catch (err) {} return; }
       openApp(n[1]);
     };
     wrap.appendChild(d);

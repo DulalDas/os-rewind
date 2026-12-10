@@ -66,6 +66,10 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
 .himg div{width:100%;height:100%;background:linear-gradient(135deg,#0d3a63,#04101e 60%,#0a4d85);position:relative}
 .himg div:after{content:"";position:absolute;inset:0;
  background:radial-gradient(circle at 70% 30%,rgba(51,181,255,.5),transparent 55%)}
+/* Xoom home reference: free-positioned shortcuts on a tablet grid, not a dock. */
+.home-shortcuts{position:absolute;left:10%;top:56%;display:grid;grid-template-columns:repeat(2,128px);grid-auto-rows:98px;gap:4px 0}
+.home-shortcuts button{background:none;border:0;color:#eaf6ff;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-shadow:0 1px 4px #000}
+.home-shortcuts img{width:58px;height:58px;object-fit:contain}
 /* ---------- system bar ---------- */
 .sysbar{position:absolute;left:0;right:0;bottom:0;height:6.2%;z-index:50;display:flex;align-items:center;
  background:rgba(5,10,16,.92);border-top:1px solid rgba(51,181,255,.35);padding:0 1.6%}
@@ -171,6 +175,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
     <div class="hclock"><div class="t" id="wt">9:41</div><div class="d" id="wd">Tue, Feb 22</div></div>
     <div class="himg"><div></div></div>
    </div>
+   <div class="home-shortcuts" id="home-shortcuts" aria-label="Home shortcuts"></div>
   </div>
 
   <div class="lock" id="lock">
@@ -264,6 +269,13 @@ const grid=$('#grid');
 APPS.forEach(a=>{const d=document.createElement('div');d.className='appi';
  d.innerHTML='<img src="assets/icons/'+a.id+'.png" alt=""><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);grid.appendChild(d);});
+// Source: Ars Technica's 2011 Motorola Xoom review, Honeycomb home screen.
+// Its lower-left grid includes Camera, Gallery and Browser; use the apps this exhibit ships.
+['camera','gallery','browser'].forEach(id=>{
+ const a=APPS.find(item=>item.id===id), button=document.createElement('button');
+ button.innerHTML='<img src="assets/icons/'+id+'.png" alt=""><span>'+a.n+'</span>';
+ button.onclick=()=>openApp(a);$('#home-shortcuts').appendChild(button);
+});
 function openApp(a){$('#apptitle').textContent=a.n;const b=$('#appbody');b.innerHTML=VIEWS[a.id]();show('app');if(a.id==='calculator')wireCalc(b);if(a.id==='clock')wireClock(b);}
 function wireClock(b){const e=b.querySelector('#bct');const f=()=>{const d=FIXED;e.textContent=(((d.getHours()+11)%12)+1)+':'+String(d.getMinutes()).padStart(2,'0');};f();}
 const VIEWS={

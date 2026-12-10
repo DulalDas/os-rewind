@@ -171,13 +171,13 @@
     art.innerHTML =
       '<div style="font-size:21px;color:#202124;line-height:1.25;margin-bottom:6px">Android 5.0 Lollipop is here</div>' +
       '<div style="font-size:12px;color:#5f6368;margin-bottom:14px">November 3, 2014</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Lollipop is the release that redrew Android in Material, and the first one to run on phones and tablets the same way.</p>' +
+      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Lollipop introduced Material Design across Android phones and tablets.</p>' +
       '<div style="font-size:15px;color:#202124;margin:18px 0 6px">Material design</div>' +
       '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Flat colour, real depth, and motion that explains where a tap came from. Buttons answer under the finger with a ripple instead of a highlight.</p>' +
       '<div style="font-size:15px;color:#202124;margin:18px 0 6px">Notifications on the lock screen</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Notifications arrive over the lock screen, and a swipe opens the app underneath without unlocking first.</p>' +
+      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Notifications can appear on the lock screen. The owner controls which notification details are visible.</p>' +
       '<div style="font-size:15px;color:#202124;margin:18px 0 6px">ART</div>' +
-      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">The new runtime compiles apps when they are installed rather than while they run, which is why the drawer opens faster than it did on KitKat.</p>';
+      '<p style="font-size:13.5px;color:#3c4043;line-height:1.55;margin:0">Lollipop made ART the default Android runtime.</p>';
     s.body.appendChild(art);
     back = function () { show('home'); };
   }
@@ -237,10 +237,10 @@
   function youtube(b) {
     var s = frame(b, { title: 'YouTube', bar: '#c62828', fg: '#fff',
       acts: [[ICO.search, function () { toast('Search videos'); }, '#fff', 'Search'], [ICO.more, function () { toast('Account, Settings'); }, '#fff', 'More']] });
-    [['Android 5.0 Lollipop review', 'GSMArena Official \u00b7 1.4M views \u00b7 3 years ago', '#283593', '12:41'],
-     ['Material design in motion', 'Google Design \u00b7 890K views \u00b7 2 years ago', '#00695c', '6:18'],
-     ['Nexus 6 unboxing', 'Android Central \u00b7 420K views \u00b7 3 years ago', '#4e342e', '9:02'],
-     ['Battery life on Lollipop', 'MrMobile \u00b7 310K views \u00b7 2 years ago', '#37474f', '14:55']].forEach(function (v) {
+    [['Android 5.0 Lollipop review', 'Museum sample video', '#283593', '12:41'],
+     ['Material design in motion', 'Museum sample video', '#00695c', '6:18'],
+     ['Nexus 6 unboxing', 'Museum sample video', '#4e342e', '9:02'],
+     ['Battery life on Lollipop', 'Museum sample video', '#37474f', '14:55']].forEach(function (v) {
       var r = el('div');
       r.style.cssText = 'cursor:pointer';
       var th = el('div', '');
@@ -304,6 +304,33 @@
     back = function () { show('home'); };
   }
 
+  /* App management: a Lollipop-style screen for the poster tile labeled Apps.
+     Its icon is not identified; this is a museum interpretation of the label. */
+  function apps(b) {
+    var s = frame(b, { title: 'Apps', bar: '#00796b', fg: '#fff' });
+    var tabs = el('div');
+    tabs.style.cssText = 'display:flex;background:#00796b;color:#fff';
+    s.bar.after(tabs);
+    var groups = [['Chrome','Drive','Gmail','Spotify','YouTube'], ['Google Play services','Messages','Settings'], ['Calculator','Calendar','Chrome','Drive','Gmail','Hangouts','Messages','Photos','Settings']];
+    function list(i) {
+      Array.from(tabs.children).forEach(function(t,k){t.style.borderBottomColor = i === k ? '#fff' : 'transparent';});
+      s.body.replaceChildren();
+      groups[i].forEach(function(name){
+        var r = el('button','',name);
+        r.style.cssText = 'display:block;width:100%;border:0;border-bottom:1px solid #e0e0e0;background:#fff;color:#212121;text-align:left;padding:17px;font:inherit;cursor:pointer';
+        r.onclick = function(){toast(name + ' · Sample app');};
+        s.body.appendChild(r);
+      });
+    }
+    ['Downloaded','Running','All'].forEach(function(label,i){
+      var t = el('button','',label);
+      t.style.cssText = 'flex:1;padding:14px 0;border:0;border-bottom:2px solid transparent;background:none;color:inherit;text-transform:uppercase;cursor:pointer';
+      t.onclick = function(){list(i);}; tabs.appendChild(t);
+    });
+    list(0);
+    back = function(){show('home');};
+  }
+
   /* ---------- wiring ---------- */
   B.phone = phone;
   B.phone2 = phone;
@@ -314,6 +341,7 @@
   B.youtube = youtube;
   B.drive = drive;
   B.photos = photos;
+  B.appsfolder = apps;
   /* the poster carries two Calculator tiles; the second is the same app */
   B.calculator2 = B.calculator;
 })();
