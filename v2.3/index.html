@@ -254,6 +254,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
 <script src="gingerbread-phone.js"></script>
+<script src="gingerbread-browser.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v23a';
@@ -402,10 +403,7 @@ B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','
     setTimeout(()=>{S.msgs.push({m:0,x:t('reply'),at:now()});save();r();pushN('stat_notify_chat',t('newmsg'),'Rafi');},1400);};
   s.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};bar.append(i,s);b.append(th,bar);b.style.bottom='360px';$('app').appendChild(osk(i));};
 
-B.browser=b=>{const bar=el('div','bar');const i=el('input','fld');i.value='www.google.com';const g=el('button','btn',t('go'));const mk=el('button','btn','<img src="assets/fw/ic_menu_mark.png" style="width:30px;height:30px;vertical-align:middle" alt="">');mk.style.padding='6px 12px';bar.append(i,mk,g);
-  const pg=el('div','pg');const r=q=>{pg.innerHTML='<div class="gg"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div>'+(q&&q!=='www.google.com'?'<p>'+q.replace(/</g,'&lt;')+'</p>':'')+'<p>'+t('net')+'</p><p>3G &middot; 236 kbps</p>';};r('');
-  g.onclick=()=>r(i.value);i.onkeydown=e=>{if(e.key==='Enter')r(i.value);};mk.onclick=()=>{snd('tick');let ov=$('bmov');if(ov){ov.remove();return;}ov=el('div','bmov');ov.id='bmov';[['www.google.com','Google',0],['www.android.com','Android',4],['news.google.com','News',3],['osrewind.museum','Museum',5]].forEach(([u,nm2,ix])=>{const th=el('div');th.style.backgroundImage='url("'+wpu(ix)+'")';const sp=el('span',null,nm2);th.appendChild(sp);th.onclick=()=>{ov.remove();i.value=u;r(u);};ov.appendChild(th);});b.appendChild(ov);};b.append(bar,pg);b.style.bottom='360px';$('app').appendChild(osk(i));let cpt=null;pg.addEventListener('pointerdown',()=>{cpt=setTimeout(()=>toast(t('copied')),600);});['pointerup','pointermove','pointercancel'].forEach(ev=>pg.addEventListener(ev,()=>clearTimeout(cpt)));};
-
+B.browser=b=>{$('at').style.display='none';$('ab').style.top='38px';const gb=GingerbreadBrowser(b,{lang:S.lang,toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;show('home');}});window.appMenu=gb.menu;back=()=>gb.back();}
 B.calculator=b=>{let x='';const d=el('div','cd','0');const g=el('div','cg');
   ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','&#9003;','='].forEach(k=>{const e=el('button','',k);if('/*-+'.includes(k))e.className='o';if(k==='=')e.className='e';
     e.onclick=()=>{snd('tick');if(k==='C')x='';else if(k==='&#9003;')x=x.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent='Error';return;}}else x+=k;d.textContent=x||'0';};g.appendChild(e);});
