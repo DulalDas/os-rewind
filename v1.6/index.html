@@ -236,7 +236,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v16a';
-let S={wall:3,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+let S={wall:3,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
@@ -266,7 +266,7 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
+const APPS=[['phone','Dialer','ডায়ালার'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['maps','Maps','ম্যাপ'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -339,7 +339,7 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
-  [['phone',30,120],['contacts',170,120],['messaging',30,300],['browser',170,300]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+  [['phone',10,486],['contacts',130,486],['browser',260,486],['messaging',24,330]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
   const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
 $('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
@@ -413,6 +413,9 @@ B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots)
   (S.vids||[]).forEach(i=>{const d=el('div');d.style.backgroundImage='url("'+wpu(i)+'")';d.innerHTML='<div class="ply">&#9654;</div>';d.onclick=()=>view(i,true);g.appendChild(d);});b.appendChild(g);};
 
 /* settings */
+B.maps=b=>{const n=S.lang==='bn'?'অফলাইন ম্যাপ। এই পুনর্নির্মাণে ম্যাপ ডেটা নেই।':'Offline map. This reconstruction has no map data.';
+  b.innerHTML='<img src="assets/apps/mapview.png" style="width:100%;display:block" alt=""><div style="padding:16px 18px;font-size:20px;color:#d8d8d8;line-height:1.45">'+n+'</div>';};
+
 B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
   const na=()=>toast(t('na'));const bn=S.lang==='bn';
   R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
@@ -424,7 +427,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
   function sub(w){b.innerHTML='';back=()=>openApp('settings');
     if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
     if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:true,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
     if(w==='batt'){$('at').textContent=bn?'ব্যাটারি ব্যবহার':'Battery use';[[bn?'স্ক্রিন':'Screen',64],[bn?'সেল স্ট্যান্ডবাই':'Cell standby',18],[bn?'ফোন আইডল':'Phone idle',10],['Android System',8]].forEach(([nm2,p])=>{const r=el('div','row','<div style="flex:1">'+nm2+'<div style="height:12px;background:#222;border-radius:6px;margin-top:8px"><div style="height:12px;width:'+p+'%;background:#8cc63f;border-radius:6px"></div></div></div><span style="margin-left:14px">'+p+'%</span>');r.style.cursor='default';b.appendChild(r);});}
     if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
       const rows=[[bn?'মডেল':'Model','OS Rewind Hero'],[bn?'Android ভার্সন':'Android version','1.6'],[bn?'বিল্ড':'Build number','donut-2009'],[bn?'কার্নেল':'Kernel version','2.6.29'],['Baseband','n/a']];
