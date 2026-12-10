@@ -199,6 +199,13 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
 
+.hw{margin:10px 0 0;padding:0 10px}
+.hwrow{display:flex;align-items:center;justify-content:space-between}
+.hwk{width:44px;height:30px;border:0;background:none;color:#cfd3d8;font-size:18px;cursor:pointer;opacity:.9;font-family:inherit}
+.hwk:active{opacity:.55}
+.lockbar{display:flex;justify-content:center;margin:10px 0 0}
+.lockbar button{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #2a2d33;border-radius:16px;background:rgba(255,255,255,.03);color:#9aa0a6;font-family:inherit;font-size:12px;letter-spacing:.3px;cursor:pointer}
+.lockbar button:hover{color:#d5d8dc;border-color:#3a3f47}
 .chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#333336,#1b1b1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
 </style>
@@ -210,7 +217,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
   <div class="brand">htc</div>
   <div class="screen" id="screen">
     <div id="cv">
-      <div class="layer on" id="boot"><div id="boothint" onclick="document.getElementById('kEnd').click()">Press POWER or tap here to continue</div><svg viewBox="0 0 256 64"><defs><mask id="bm"><image href="assets/boot/android-logo-mask.png" width="256" height="64"/></mask><linearGradient id="bg1" x1="0" y1="0" x2="0.5" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#2a2a2a"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs><image href="assets/boot/android-logo-mask.png" width="256" height="64" opacity=".18"/><rect width="256" height="64" fill="url(#bg1)" mask="url(#bm)"/></svg></div>
+      <div class="layer on" id="boot"><div id="boothint" onclick="show('lock')">Tap to continue</div><svg viewBox="0 0 256 64"><defs><mask id="bm"><image href="assets/boot/android-logo-mask.png" width="256" height="64"/></mask><linearGradient id="bg1" x1="0" y1="0" x2="0.5" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#2a2a2a"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs><image href="assets/boot/android-logo-mask.png" width="256" height="64" opacity=".18"/><rect width="256" height="64" fill="url(#bg1)" mask="url(#bm)"/></svg></div>
       <div class="layer" id="lock">
         <div class="bg" id="lockbg"></div><div class="dim"></div>
         <div class="time" id="lt">9:41</div><div class="date" id="ldx">Sat, Oct 17, 2009</div><div class="chg">Charging: 90%</div><div class="car" data-i="car">Carrier Hanner</div>
@@ -236,12 +243,15 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
     </div>
     <div class="glare"></div>
   </div>
-
-  <div class="keys">
-    <button class="key glyph" id="kBack">&#8617;</button><button class="key glyph" id="kMenu">&#9776;</button><button class="key glyph" id="kHome">&#8962;</button><button class="key glyph" id="kSearch">&#128269;</button><button class="key glyph end" id="kEnd">&#9211;</button>
-  </div>
+  <div class="hw"><div class="hwrow">
+    <button class="hwk" id="kBack" title="Back">&#8617;</button>
+    <button class="hwk" id="kMenu" title="Menu">&#9776;</button>
+    <button class="hwk" id="kHome" title="Home">&#8962;</button>
+    <button class="hwk" id="kSearch" title="Search">&#128269;</button>
+  </div></div>
   <div class="chin"><span class="ball"></span></div>
 </div>
+<div class="lockbar"><button id="lockBtn">&#128274; Lock the phone</button></div>
 <div class="devname">OS Rewind Hero &middot; Android 1.6</div>
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
 
@@ -342,7 +352,7 @@ $('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='
 $('kBack').onclick=()=>{if($('hmenu').classList.contains('open')){hmenu(false);return;}
   if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))$('drawer').classList.remove('open');};
 $('kSearch').onclick=()=>{snd('tick');openApp('browser');};
-$('kEnd').onclick=()=>{save();show('lock');};
+$('lockBtn').onclick=()=>{save();show('lock');};
 if($('kCall'))$('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
 $('egg').onclick=()=>show('home');
 $('wsearch').onclick=()=>{snd('tick');openApp('browser');};
