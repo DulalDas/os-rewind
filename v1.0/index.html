@@ -273,20 +273,28 @@ function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});
 
 /* scale canvas */
 function fit(){const s=$('screen');
-  /* The canvas scales to the screen's width. On a short phone viewport that makes
-     the whole handset taller than the window, so the top of the frame starts off
-     screen. Cap the handset's own scale by the height it has to fit in; on a
-     window tall enough for it this changes nothing. */
+  /* Fit the whole page column, not just the handset: the crumb line and the footer
+     take room too, and on a short window the centred column used to overflow at
+     both ends. Cap the handset's scale by the room actually left, and stop centring
+     once the column no longer fits. A window tall enough for everything is
+     untouched. */
   const ph=document.querySelector('.phone');
-  if(ph){const h=ph.offsetHeight,cs=getComputedStyle(document.body),
+  if(ph){
+    const h=ph.offsetHeight,cs=getComputedStyle(document.body),
       pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),
-      room=innerHeight-pad-16,k=h>room?room/h:1;
-    if(k<1){
-      /* too tall for the window: scale the handset down and stop centring the page
-         column, so the top of the frame stays on screen and the rest scrolls */
-      ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';
-      document.body.style.justifyContent='flex-start';
-    } else {ph.style.transform='';ph.style.marginBottom='';document.body.style.justifyContent='';}}
+      gap=parseFloat(cs.rowGap||cs.gap)||0;
+    let chrome=pad;
+    [...document.body.children].forEach(function(e){if(e.tagName!=='SCRIPT'&&e!==ph)chrome+=e.offsetHeight+gap;});
+    const room=innerHeight-chrome-16,k=h>room?room/h:1;
+    /* a handset fixed to the viewport keeps its own horizontal centring */
+    const fixed=getComputedStyle(ph).position==='fixed';
+    if(k<1){ph.style.transformOrigin='top center';
+      ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
+      ph.style.marginBottom=fixed?'':(-(1-k)*h)+'px';
+      if(fixed)ph.style.top=(pad/2)+'px';}
+    else{ph.style.transform='';ph.style.marginBottom='';if(fixed)ph.style.top='';}
+    document.body.style.justifyContent=chrome+k*h+gap>innerHeight?'flex-start':'';
+  }
   $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
 
