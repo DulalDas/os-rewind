@@ -210,8 +210,11 @@
     });
   })();
 
-  var nav = document.createElement('img');
-  nav.className = 'nav'; nav.src = 'assets/ten-drawer/nav.png'; dr.appendChild(nav);
+  /* The poster's bottom dock strip (nav.png) carries the poster's own garbled labels
+     ("Play Slot", "St Neonts") baked into the pixels, and it sat on top of the drawer's
+     last row. Dropped: the same five icons are already cut clean (t21..t25) and the
+     drawer's last row now shows them with their corrected labels. Android 10 has no
+     dock bar under the drawer anyway; the gesture pill is drawn by #tenpill. */
 
   /* app screens: the pill at the bottom is home */
   var appLayer = $('app');
