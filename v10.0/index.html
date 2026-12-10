@@ -404,18 +404,19 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #home.on~#navb,#drawer.open~#navb{background:transparent!important;border:0!important}
 #home.on~#navb svg,#drawer.open~#navb svg{opacity:0}
 /* ===== Android 9 Pie: poster 14 shell ===== */
-#cv{width:480px!important;height:1078px!important}
-.screen{aspect-ratio:480/1078!important}
-.phone{width:480px;height:1078px;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--piefit,1));transform-origin:center center}
+:root{--cw:480px;--ch:982px}
+#cv{width:var(--cw)!important;height:var(--ch)!important}
+.screen{aspect-ratio:var(--cw)/var(--ch)!important}
+.phone{width:var(--cw);height:var(--ch);padding:0;border:0;border-radius:0;background:#000;box-shadow:none;position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--piefit,1));transform-origin:center center}
 html,body{overflow:hidden!important;height:100%}
 .foot,.devname,.keys,.brand,.crumb,.how,#boothint,#shade,.hw,.speaker,.chin{display:none!important}
-.screen{width:480px;height:1078px;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
+.screen{width:var(--cw);height:var(--ch);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 #sb,#navb,#livebg,#wsearch,#wclock,#jclock,#dots,#hgoogle,#hplay,#shortcuts,#botbar,#dtabs,#wgt,#shade,#homeclock,#wpow,#hmenu,#egg{display:none!important}
 .dim{display:none!important}
 #lkm,#lt,#ld,.car,#ring,#lockchev,#camlock,#lockhint,#lockmore,.slider{display:none!important}
-#lockbg{background:url("assets/wallpapers/ten-lock.jpg") 0 0/480px 1078px no-repeat!important}
-#hbg{background:url("assets/wallpapers/ten-home.jpg") 0 0/480px 1078px no-repeat!important}
-#piestrip{position:absolute;left:0;bottom:0;width:480px;height:60px;background:url("assets/wallpapers/pie-strip.png") 0 0/480px 60px no-repeat;z-index:83;cursor:pointer}
+#lockbg{background:url("assets/wallpapers/ten-lock.jpg") 0 0/var(--cw) var(--ch) no-repeat!important}
+#hbg{background:url("assets/wallpapers/ten-home.jpg") 0 0/var(--cw) var(--ch) no-repeat!important}
+#piestrip{display:none!important;position:absolute;left:0;bottom:0;width:480px;height:60px;background:url("assets/wallpapers/pie-strip.png") 0 0/480px 60px no-repeat;z-index:83;cursor:pointer}
 #pierail{position:absolute;left:470px;top:128px;width:9px;height:64px;border-radius:5px;background:#2d6fcd;opacity:.9;z-index:83}
 #drawer::before{content:"";position:absolute;left:0;top:0;width:480px;height:40px;background:url("assets/wallpapers/pie-drawer-sb.png") 0 0/480px 40px no-repeat;z-index:82;pointer-events:none}
 #drawer{background:#e9ecf1!important;z-index:80!important;top:0!important;left:0!important;right:0!important;bottom:0!important;padding-top:0!important;overflow:hidden!important}
@@ -428,7 +429,7 @@ html,body{overflow:hidden!important;height:100%}
 #piepill .lg{width:30px;height:26px;margin-right:auto;display:block}
 #piepill .a{width:22px;height:22px}
 #piediv{position:absolute;left:37px;right:37px;top:251px;height:1px;background:#cfd6db;z-index:81}
-#piegrid{position:absolute;left:0;top:0;width:480px;height:1078px;z-index:81}
+#piegrid{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);z-index:81}
 #piegrid .pc{position:absolute;width:84px;text-align:center;cursor:pointer}
 #piegrid .pc img{width:60px;height:60px;display:block;margin:0 auto}
 #piegrid .pc span{display:block;margin-top:0;font:400 13px Roboto,Arial,sans-serif;color:#1a1a1a;
@@ -506,7 +507,7 @@ const AU={tick:'assets/audio/Effect_Tick.ogg',sms:'assets/audio/F1_New_SMS.ogg',
 function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});}catch(e){}}
 
 /* scale canvas */
-function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+function fit(){const s=$('screen'),c=$('cv');$('cv').style.transform='scale('+(s.clientWidth/(c.offsetWidth||480))+')';}
 addEventListener('resize',fit);
 
 /* i18n */
@@ -565,13 +566,13 @@ function ring(a){pushN('stat_notify_alarm',t('ringing'),a,true);snd('alarm');$('
 function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
 function unlock(){snd('tick');show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
 (function(){const kn=$('kn'),sl=$('sl');let dr=false,x0=0;
-  const scale=()=>$('screen').clientWidth/480;
+  const scale=()=>$('screen').clientWidth/($('cv').offsetWidth||480);
   kn.addEventListener('pointerdown',e=>{dr=true;x0=e.clientX;kn.setPointerCapture(e.pointerId);});
   kn.addEventListener('pointermove',e=>{if(!dr)return;const dx=Math.max(0,Math.min((e.clientX-x0)/scale(),sl.clientWidth-110));kn.style.transform='translateX('+dx+'px)';kn.dataset.dx=dx;});
   const up=()=>{if(!dr)return;dr=false;if((+kn.dataset.dx||0)>sl.clientWidth-200){kn.style.transform='';kn.dataset.dx=0;unlock();}else{kn.style.transition='transform .25s';kn.style.transform='';setTimeout(()=>kn.style.transition='',260);kn.dataset.dx=0;}};
   kn.addEventListener('pointerup',up);kn.addEventListener('pointercancel',up);})();
 (function(){const kn=$('knL'),sl=$('slL');let dr=false,x0=0;
-  const scale=()=>$('screen').clientWidth/480;
+  const scale=()=>$('screen').clientWidth/($('cv').offsetWidth||480);
   kn.addEventListener('pointerdown',e=>{dr=true;x0=e.clientX;kn.setPointerCapture(e.pointerId);});
   kn.addEventListener('pointermove',e=>{if(!dr)return;const dx=Math.max(0,Math.min((x0-e.clientX)/scale(),sl.clientWidth-110));kn.style.transform='translateX('+(-dx)+'px)';kn.dataset.dx=dx;});
   const up2=()=>{if(!dr)return;dr=false;const ok=(+kn.dataset.dx||0)>sl.clientWidth-200;kn.style.transition='transform .25s';kn.style.transform='';setTimeout(()=>kn.style.transition='',260);kn.dataset.dx=0;if(ok){S.silent=!S.silent;save();kn.querySelector('img').src='assets/fw/'+(S.silent?'ic_lock_silent_mode.png':'ic_lock_silent_mode_off.png');toast(S.silent?'Silent mode':'Sound on');snd('tick');}};
@@ -958,7 +959,9 @@ init();
 <script>
 
 /* poster 14: fit the whole frame as one unit, never rescale the screen on its own */
-(function(){function fit(){var s=Math.min(1, window.innerWidth/480, window.innerHeight/1078);
+(function(){function fit(){var cv=document.getElementById('cv');
+  var w=cv.offsetWidth||480, h=cv.offsetHeight||982;
+  var s=Math.min(1, (window.innerWidth-8)/w, (window.innerHeight-8)/h);
   document.documentElement.style.setProperty('--piefit', s);}
   window.addEventListener('resize', fit); fit();})();
 /* poster 14 shell patch: Pie hotspots over the poster's own panels, and the drawer redrawn */
