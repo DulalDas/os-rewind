@@ -368,6 +368,18 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #hgoogle{position:absolute;left:36px;bottom:400px;width:84px;height:84px;cursor:pointer}
 #hplay{position:absolute;right:36px;bottom:400px;width:84px;height:84px;cursor:pointer}
 #app .bd{top:34px !important;bottom:56px !important}
+/* poster 11: real icon crops from the poster drawer/home, poster sizing */
+#hgoogle{left:26px !important;bottom:192px !important;width:56px !important;height:56px !important}
+#hplay{right:39px !important;bottom:192px !important;width:58px !important;height:58px !important}
+#hgoogle img,#hplay img{width:100% !important;height:100% !important}
+#botbar{height:104px !important;bottom:52px !important;padding:0 26px !important}
+#botbar img{width:53px !important;height:53px !important}
+#bbGrid{width:53px !important;height:53px !important}
+#bbGrid img{width:53px !important;height:53px !important}
+#dg .ai img{width:56px !important;height:56px !important}
+
+#hgoogle::after,#hplay::after{content:attr(data-lbl);position:absolute;left:50%;transform:translateX(-50%);bottom:-19px;font-size:12px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);white-space:nowrap}
+#azbar span{font-size:9px !important;color:#555 !important}
 #navb{background:rgba(0,0,0,.55) !important;gap:104px !important}
 #navb div{width:70px !important;height:56px !important}
 #navb svg{width:34px !important;height:34px !important;fill:rgba(255,255,255,.9)}
@@ -404,6 +416,10 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #azbar{position:absolute;right:0;top:64px;bottom:4px;width:16px;background:#fff;font-size:8px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-size:9px;color:#9aa0a6;z-index:6;pointer-events:none}
 #drawer .g{padding-right:18px !important}
 #dg .ai img{width:52px !important;height:52px !important}
+#dg .ai img{width:52px !important;height:52px !important;margin:0 auto 6px !important}
+#dg .ai .lb{font-size:13px !important;color:#4a4a4a !important}
+#dg .g{gap:20px 0 !important;padding-top:12px !important}
+#azbar span{font-size:10px !important;color:#555 !important}
 </style>
 </head>
 <body>
@@ -438,7 +454,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
         <div class="aclock" id="wclock" style="left:130px;top:238px;width:220px;height:220px"><img src="assets/clock/gb_dial.png" alt=""><img class="hH" src="assets/clock/gb_hour.png" alt=""><img class="hM" src="assets/clock/gb_minute.png" alt=""></div>
         <div id="homeclock" style="display:none"><div class="t" id="hct">12:28</div><div class="d" id="hcd"></div></div>
         <div id="jclock"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="4"/><line id="jh" x1="100" y1="100" x2="100" y2="46" stroke="#fff" stroke-width="7" stroke-linecap="round"/><line id="jm" x1="100" y1="100" x2="100" y2="26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#fff"/></svg></div>
-        <div id="dots"><i></i><i class="on"></i><i></i></div><div id="hgoogle" title="Google"><img src="assets/icons/google_g.png" alt="" style="width:84px;height:84px"></div><div id="hplay" title="Play Store"><img src="assets/icons/play.png" alt="" style="width:84px;height:84px"></div><div id="shortcuts"></div>
+        <div id="dots"><i></i><i class="on"></i><i></i></div><div id="hgoogle" title="Google" data-lbl="Google"><img src="assets/icons/google_g.png" alt="" style="width:84px;height:84px"></div><div id="hplay" title="Play Store" data-lbl="Play Store"><img src="assets/icons/play.png" alt="" style="width:84px;height:84px"></div><div id="shortcuts"></div>
         <div id="wpow"></div>
         <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><img src="assets/icons/talk.png" id="bbTalk" alt=""><div id="bbGrid"><img src="assets/icons/allapps.png" alt=""></div><img src="assets/icons/chrome.png" id="bbChrome" alt=""><img src="assets/icons/camera.png" id="bbCam" alt=""></div>
         <div id="drawer"><div id="dtabs"><div id="dtsearch"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span>Search apps…</span></div></div><div class="g" id="dg"></div><div id="azbar"></div><div id="wgt"></div></div>
