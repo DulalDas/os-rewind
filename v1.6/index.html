@@ -198,6 +198,9 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+.chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#333336,#1b1b1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -237,6 +240,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
   <div class="keys">
     <button class="key glyph" id="kBack">&#8617;</button><button class="key glyph" id="kMenu">&#9776;</button><button class="key glyph" id="kHome">&#8962;</button><button class="key glyph" id="kSearch">&#128269;</button><button class="key glyph end" id="kEnd">&#9211;</button>
   </div>
+  <div class="chin"><span class="ball"></span></div>
 </div>
 <div class="devname">OS Rewind Hero &middot; Android 1.6</div>
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>

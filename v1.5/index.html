@@ -82,10 +82,10 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .aclock .hH,.aclock .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
 #tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
 #tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
-#drawer{position:absolute;left:0;right:0;top:auto;bottom:0;height:46%;background:linear-gradient(rgba(20,24,30,.88),rgba(10,12,16,.95));border-top:1px solid #55606b;display:none;z-index:8}
+#drawer{position:absolute;left:0;right:0;top:auto;bottom:0;height:54%;background:linear-gradient(rgba(16,20,26,.985),rgba(8,10,14,.995));border-top:1px solid #55606b;display:none;z-index:8}
 #drawer.open{display:block;transform:none}
-#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 0;padding:34px 0 10px}
-.ai{text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 2px #000;cursor:pointer;padding:6px 2px}.ai img{width:74px;height:74px;display:block;margin:0 auto 5px}.ai:active img{transform:scale(.88)}
+#drawer .dbar{position:absolute;left:26px;right:26px;top:34px;height:46px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 12px;gap:9px;font-size:19px;color:#4a4a4a}#drawer .dbar .mic{width:20px;height:20px;margin-left:auto}#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 0;padding:88px 0 6px}
+.ai{text-align:center;font-size:14px;color:#fff;text-shadow:0 1px 2px #000;cursor:pointer;padding:6px 2px}.ai img{width:62px;height:62px;display:block;margin:0 auto 5px}.ai:active img{transform:scale(.88)}
 #dtab{position:absolute;left:50%;top:0;margin-left:-48px;width:96px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
 /* home menus (long-press / MENU key) */
@@ -195,6 +195,9 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
  .phone{transform:scale(.52);transform-origin:top center;margin-bottom:-340px}
 }
 #boothint{position:absolute;left:50%;transform:translateX(-50%);bottom:13%;text-align:center;color:#eef2f6;font-size:12px;letter-spacing:1.2px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:16px;animation:bpulse 1.8s infinite;white-space:nowrap}#boothint:hover{color:#dfe6ee;cursor:pointer}@keyframes bpulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+.chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#333336,#1b1b1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -213,12 +216,12 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div id="wsearch"><span class="gb">g</span><span class="gt">Google</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
+        <div id="wsearch"><span class="gb">g</span><span class="gt">Google</span><svg class="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="10" rx="3" fill="#6f6f6f"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-linecap="round"/><rect x="11" y="17.5" width="2" height="4" rx="1" fill="#6f6f6f"/></svg></div>
         <div class="aclock" id="wclock" style="left:155px;top:92px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div class="hint" style="display:none"></div>
         <div id="tab"><i></i><i></i><i></i></div>
-        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
+        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="dbar"><span class="gb">g</span><span class="gt">Google</span><svg class="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="10" rx="3" fill="#6f6f6f"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0" fill="none" stroke="#6f6f6f" stroke-width="2" stroke-linecap="round"/><rect x="11" y="17.5" width="2" height="4" rx="1" fill="#6f6f6f"/></svg></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
@@ -233,6 +236,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
   <div class="keys">
     <button class="key glyph" id="kBack">&#8617;</button><button class="key glyph" id="kMenu">&#9776;</button><button class="key glyph" id="kHome">&#8962;</button><button class="key glyph" id="kSearch">&#128269;</button><button class="key glyph end" id="kEnd">&#9211;</button>
   </div>
+  <div class="chin"><span class="ball"></span></div>
 </div>
 <div class="devname">OS Rewind Magic &middot; Android 1.5</div>
 <div class="foot">Icons, wallpapers, sounds and fonts are from the Android Open Source Project (Apache License 2.0). Android is a trademark of Google LLC. Fan-made museum, not affiliated with or endorsed by Google. <a href="assets/notices/NOTICE-frameworks-base.txt">Licenses &amp; credits</a></div>
