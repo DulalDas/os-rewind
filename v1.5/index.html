@@ -15,9 +15,10 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .foot{color:#4a5360;font-size:11px;text-align:center;max-width:380px;line-height:1.5}.foot a{color:#6b7a8c}
 
 /* phone body */
-.phone{width:min(390px,96vw);background:linear-gradient(160deg,#4a4a4c,#2a2a2c 45%,#1c1c1e);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
+.phone{position:relative;width:min(390px,96vw);background:linear-gradient(160deg,#c2c5c9,#9aa0a5 40%,#767b80 72%,#8d9297);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
   box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;position:relative}
-.brand{text-align:center;color:#8d8f94;font-size:15px;letter-spacing:3px;font-weight:700;margin:-4px 0 6px}
+.sensor{position:absolute;right:26px;top:24px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#43464b,#0b0c0e);box-shadow:0 0 0 1px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.25)}
+.brand-unused{text-align:center;color:#8d8f94;font-size:15px;letter-spacing:3px;font-weight:700;margin:-4px 0 6px}
 .speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin:0 auto 12px}
 .screen{position:relative;width:100%;aspect-ratio:2/3;background:#000;border-radius:4px;overflow:hidden;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036}
 .glare{position:absolute;inset:0;pointer-events:none;z-index:90;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 36%)}
@@ -199,12 +200,12 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 
 .hw{margin:10px 0 0;padding:0 10px}
 .hwrow{display:flex;align-items:center;justify-content:space-between}
-.hwk{width:44px;height:30px;border:0;background:none;color:#cfd3d8;font-size:18px;cursor:pointer;opacity:.9;font-family:inherit}
+.hwk{width:44px;height:30px;border:0;background:none;color:#23262a;font-size:18px;cursor:pointer;opacity:.9;font-family:inherit}
 .hwk:active{opacity:.55}
 .lockbar{display:flex;justify-content:center;margin:10px 0 0}
 .lockbar button{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid #2a2d33;border-radius:16px;background:rgba(255,255,255,.03);color:#9aa0a6;font-family:inherit;font-size:12px;letter-spacing:.3px;cursor:pointer}
 .lockbar button:hover{color:#d5d8dc;border-color:#3a3f47}
-.chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#333336,#1b1b1d);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#a6abaf,#7c8186);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
 </style>
 </head>
@@ -212,7 +213,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
 <div class="phone">
   <div class="speaker"></div>
-  <div class="brand">htc</div>
+  <div class="sensor"></div>
   <div class="screen" id="screen">
     <div id="cv">
       <div class="layer on" id="boot"><div id="boothint" onclick="show('lock')">Tap to continue</div><svg viewBox="0 0 256 64"><defs><mask id="bm"><image href="assets/boot/android-logo-mask.png" width="256" height="64"/></mask><linearGradient id="bg1" x1="0" y1="0" x2="0.5" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#2a2a2a"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs><image href="assets/boot/android-logo-mask.png" width="256" height="64" opacity=".18"/><rect width="256" height="64" fill="url(#bg1)" mask="url(#bm)"/></svg></div>
