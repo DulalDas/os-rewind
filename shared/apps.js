@@ -295,7 +295,7 @@
   api.maps = function (host, o) {
     var root = rootEl(host, o);
     var L = o.lang === 'bn';
-    var x = -80, y = -60, z = 1;
+    var x = -40, y = -40, z = 1;
     var wrap = el('div', 'mapwrap');
     var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
@@ -313,7 +313,7 @@
     add('path', { d: 'M0 700 L900 640', stroke: '#f0d79a', 'stroke-width': 26, fill: 'none' });
     add('path', { d: 'M420 0 L470 900', stroke: '#f0d79a', 'stroke-width': 22, fill: 'none' });
     ['MG Road', 'Park Street', 'Lake View', 'Station Rd', 'Market Sq'].forEach(function (nm, k) {
-      var t = add('text', { x: 70 + (k % 3) * 260, y: 150 + k * 130, fill: '#8a8375', 'font-size': 15, 'font-family': 'sans-serif' });
+      var t = add('text', { x: 120 + (k % 3) * 260, y: 150 + k * 130, fill: '#8a8375', 'font-size': 15, 'font-family': 'sans-serif' });
       t.textContent = nm;
     });
     wrap.appendChild(svg);
