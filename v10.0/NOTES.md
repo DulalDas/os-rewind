@@ -59,6 +59,12 @@ Settings tile and the sheet scrolls. The poster's own 25 tiles are untouched.
 Source: GSMArena "Android 10 review" p3, screenshot 001 "System navigation",
 .../reviews/19/android-q-beta/sshots/-1080/gsmarena_001.jpg (1080x2160).
 The illustration card, the back/search/help glyphs and the three radio rings are cut from it.
+Card edges measured in the capture: columns 210..869, rows 225..879, which is 293 x 291 at 480
+spanning x 93.3..386.2. The first cut was taken 4 px inside the left edge and 5 px short at the
+bottom; it now carries the capture's own edges.
+Rings are 56 x 56 capture px centred at x 76.5, y 1071.5 / 1432.5 / 1747.5. The first cut was
+centred 3 px left of that, which clipped the right side and made ours look thinner.
+Row title cap tops measured at 416.8 / 588.4 / 738.6, bodies 26 px below each.
 Row titles sit at y 419/585/735 and body blocks at 445/611/761 in the 480-wide view, carried
 straight across with the same 19.3 px shift. Line breaks are the capture's own.
 Way in: the Settings list has an eleventh row, "System", below the fold, which opens this screen.
@@ -71,8 +77,10 @@ It is not in the capture's visible ten rows; it is ours, the same compromise as 
 Everything the poster itself draws is untouched.
 
 ## Search pill
-The pill is a straight cut from capture 017. Its fill is #424242 in the PNG and #424242 in the
-capture; measured strip means are 73.3 against 73.8. It is not taken from the theme.
+The pill is a straight cut from capture 017, avatar included. Its fill is #424242 in the PNG and
+#424242 in the capture; measured strip means are 73.3 against 73.8. It is not taken from the theme.
+The avatar inside it measures 40 x 38 in the capture and 40 x 39 in our render, so it is already
+the capture's own size and was left alone.
 
 ## Phone and Chrome
 Phone has no Android 10 dialer capture, so it stays on the "not available in this museum" notice.

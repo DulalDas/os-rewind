@@ -113,23 +113,23 @@
      poster's taller status bar. */
   var N = 'assets/ten-nav/';
   var NAV = [
-    [476, 'Fully gestural navigation',
+    [476.4, 'Fully gestural navigation',
       ['To go Home, swipe up from the bottom of the',
        'screen. To go Back, swipe from either the left or',
        'right edge of the screen. To switch apps, start',
        'swiping up from the bottom of the screen and',
        'hold before releasing.']],
-    [632, '2-button navigation',
+    [636.4, '2-button navigation',
       ['To switch apps, swipe up on the Home button.',
        'Swipe up again to see all apps. Works from',
        "any screen. You'll no longer have an Overview",
        'button on the bottom right of your screen.']],
-    [782, '3-button navigation',
+    [776.4, '3-button navigation',
       ['Classic Android navigation mode where going',
        'Home, switching apps, and going Back are',
        'accessible via buttons.']]
   ];
-  var ROWT = [419, 585, 735], ROWB = [445, 611, 761];
+  var ROWT = [416.8, 588.4, 738.6], ROWB = [442.8, 614.4, 764.6];
 
   function navGlyph(src, cx, cy, w, h) {
     var g = document.createElement('img');
@@ -150,7 +150,7 @@
     w.appendChild(band);
     var ill = document.createElement('img');
     ill.src = N + 'illus.png';
-    ill.style.cssText = 'position:absolute;left:' + (214 * F) + 'px;top:' + (225 * F + SHIFT) + 'px;width:' + (652 * F) + 'px;height:' + (641 * F) + 'px';
+    ill.style.cssText = 'position:absolute;left:' + (210 * F) + 'px;top:' + (225 * F + SHIFT) + 'px;width:' + (660 * F) + 'px;height:' + (655 * F) + 'px';
     w.appendChild(ill);
 
     var ti = document.createElement('div');
@@ -167,7 +167,7 @@
       var cy = r[0] + SHIFT;   /* r[0] was read off the 480-wide view, so it is already canvas px */
       var ring = document.createElement('img');
       ring.src = N + 'radio-' + (i === 0 ? 'on' : 'off') + '.png';
-      ring.style.cssText = 'position:absolute;left:' + (31 - 13.35) + 'px;top:' + (cy - 13.35) + 'px;width:' + (60 * F) + 'px;height:' + (60 * F) + 'px;cursor:pointer';
+      ring.style.cssText = 'position:absolute;left:' + (34.2 - 12.45) + 'px;top:' + (cy - 12.45) + 'px;width:' + (56 * F) + 'px;height:' + (56 * F) + 'px;cursor:pointer';
       w.appendChild(ring);
       rings.push(ring);
 
