@@ -410,8 +410,10 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #lkm,#lt,#ld,.car,#ring,#lockchev,#camlock,#lockhint,#lockmore,.slider{display:none!important}
 #lockbg{background:url("assets/wallpapers/pie-lock.jpg") 0 0/480px 948px no-repeat!important}
 #hbg{background:url("assets/wallpapers/pie-home.jpg") 0 0/480px 948px no-repeat!important}
+#piestrip{position:absolute;left:0;bottom:0;width:480px;height:52px;background:url("assets/wallpapers/pie-strip.png") 0 0/480px 52px no-repeat;z-index:83;cursor:pointer}
+#pierail{position:absolute;left:468px;top:126px;width:9px;height:64px;border-radius:5px;background:#2d6fcd;opacity:.9;z-index:83}
 #drawer::before{content:"";position:absolute;left:0;top:0;width:480px;height:40px;background:url("assets/wallpapers/pie-drawer-sb.png") 0 0/480px 40px no-repeat;z-index:82;pointer-events:none}
-#drawer{background:#e6ebee!important;z-index:80!important;top:0!important;left:0!important;right:0!important;bottom:0!important;padding-top:0!important;overflow:hidden!important}
+#drawer{background:#e9ecf1!important;z-index:80!important;top:0!important;left:0!important;right:0!important;bottom:0!important;padding-top:0!important;overflow:hidden!important}
 #dg{display:none!important}
 #app.on ~ #navb{display:flex!important;background:#000!important;height:44px;z-index:72}
 #app .tb{display:none!important}
@@ -423,8 +425,8 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #piediv{position:absolute;left:34px;right:34px;top:236px;height:1px;background:#cfd6db;z-index:81}
 #piegrid{position:absolute;left:0;top:0;width:480px;height:948px;z-index:81}
 #piegrid .pc{position:absolute;width:84px;text-align:center;cursor:pointer}
-#piegrid .pc img{width:63px;height:63px;display:block;margin:0 auto}
-#piegrid .pc span{display:block;margin-top:6px;font:400 13px Roboto,Arial,sans-serif;color:#1a1a1a;
+#piegrid .pc img{width:60px;height:60px;display:block;margin:0 auto}
+#piegrid .pc span{display:block;margin-top:2px;font:400 13px Roboto,Arial,sans-serif;color:#1a1a1a;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
@@ -975,7 +977,7 @@ init();
   hot(hm,140,74,200,60,function(){openApp('calendar');},'At a Glance');
 
   /* drawer: 5 x 6 of the poster's own cells, cut from the poster at these centres */
-  var CX=[65,154,242,330,418], CY=[165,304,428,553,677,801];
+  var CX=[65,154,242,330,418], CY=[165,302,439,576,713,850];
   var IC=[['toprop5','5smart','camera','playstore','apps'],
           ['phone','messages','settings','google','news'],
           ['twitter','calendar','calendar_b','pubside','playmusic'],
@@ -1007,13 +1009,23 @@ init();
   for(var r=0;r<6;r++)for(var c=0;c<5;c++){
     (function(r,c){
       var d=document.createElement('div'); d.className='pc';
-      d.style.left=(CX[c]-42)+'px'; d.style.top=(CY[r]-27.5)+'px';
+      d.style.left=(CX[c]-42)+'px'; d.style.top=(CY[r]-30)+'px';
       d.innerHTML='<img src="assets/icons/'+IC[r][c]+'.png" alt=""><span>'+NM[r][c]+'</span>';
       d.onclick=function(){snd('tick');dr.classList.remove('open');hm.classList.remove('dopen');openApp(TG[r][c]);};
       g.appendChild(d);
     })(r,c);
   }
   dr.appendChild(g);
+
+  var rail=document.createElement('div'); rail.id='pierail'; rail.title='Scroll'; dr.appendChild(rail);
+  var strip=document.createElement('div'); strip.id='piestrip'; strip.title='Recent apps';
+  dr.appendChild(strip);
+  [[62,'camera','Recent app'],[160,'settings','Settings'],[255,'browser','Recent app'],
+   [345,'browser','Maps'],[440,'gmail','Email']].forEach(function(d){
+    hot(strip,d[0]-28,0,56,56,function(){
+      snd('tick');dr.classList.remove('open');hm.classList.remove('dopen');openApp(d[1]);
+    },d[2]);
+  });
 
   var lastApp=null,_open=openApp;
   window.openApp=function(id){lastApp=id;_open(id);};
