@@ -208,7 +208,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_btn_speak_now.png" id="mic" style="width:30px;height:36px;cursor:pointer" alt=""><img src="assets/fw/ic_menu_search.png" alt=""></div>
+        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_menu_search.png" alt=""></div>
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
@@ -332,7 +332,6 @@ $('kEnd').onclick=()=>{save();show('lock');};
 $('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
 $('egg').onclick=()=>show('home');
 $('wsearch').onclick=()=>{snd('tick');openApp('browser');};
-$('mic').onclick=e=>{e.stopPropagation();snd('tick');toast(t('listening'),1100);setTimeout(()=>openApp('browser'),1100);};
 function buildPower(){const w=$('wpow');if(!w)return;w.innerHTML='';[['wifi','Wi-Fi'],['bt','Bluetooth'],['gps','GPS'],['sync','Sync'],['br','Bright']].forEach(([k,lb])=>{const d=el('div','pw'+(S.pw&&S.pw[k]?' on':''),'<i></i>'+lb);d.onclick=()=>{S.pw[k]=S.pw[k]?0:1;save();snd('tick');buildPower();};w.appendChild(d);});}
 function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';if($('wpow')){$('wpow').style.display=S.wpower?'flex':'none';buildPower();}}
 $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
