@@ -10,7 +10,7 @@
 @font-face{font-family:'DroidSans';src:url(assets/fonts/DroidSans-Bold.ttf);font-weight:700}
 html,body{height:100%;background:#0a0e16;font-family:'DroidSans','Droid Sans',Helvetica,Arial,sans-serif;color:#dff2ff}
 body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26px}
-.brand{color:#8a97ab;font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.brand{color:#8a97ab;font-size:13px;letter-spacing:2px;margin-bottom:10px;text-decoration:none;display:inline-block}
 /* ---------- tablet ---------- */
 .tab{width:min(96vw,1180px);width:min(96vw,1180px,calc((100svh - 200px)*1.6));aspect-ratio:1280/800;background:#1a1d22;border-radius:2.6%/3.7%;
  padding:2.2% 2.6%;box-shadow:0 24px 70px rgba(0,0,0,.8),inset 0 0 0 2px #2b2f36;position:relative}
@@ -157,7 +157,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:14px 10px 26p
 </style>
 </head>
 <body>
-<div class="brand">&larr; OS Rewind &mdash; all eras</div>
+<a class="brand" href="../">&larr; OS Rewind &mdash; all eras</a>
 <div class="tab">
  <div class="scr" id="scr">
   <div class="scaler locked" id="scaler">
