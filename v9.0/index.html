@@ -971,7 +971,23 @@ B.talk=kkHangouts; B.hangouts=kkHangouts; B.now=kkNow; B.music=kkMusic;
   B[id]=function(b){$('at').style.display='none';$('ab').style.top='34px';back=()=>{$('at').style.display='';$('ab').style.top='90px';show('home');};base(b);};
 });
 
-B.appsfolder=function(b){snd('tick');show('home');$('drawer').classList.add('open');toast('All apps');};
+/* the poster's home-screen folder: the drawer's "Apps" tile opens a folder sheet
+   of that era's app icons instead of dropping back to an empty app screen */
+B.appsfolder=function(b){snd('tick');
+ const ids=['gmail','maps','chrome','youtube','drive','photos','calendar','music'];
+ const g=document.createElement('div');
+ g.style.cssText='position:absolute;inset:0;background:#12141a;padding:26px 10px;box-sizing:border-box;overflow:auto';
+ const hd=document.createElement('div');
+ hd.style.cssText='color:#e8eaed;font:500 15px Roboto,Arial,sans-serif;margin:0 0 16px 8px';hd.textContent='Apps';g.appendChild(hd);
+ const gr=document.createElement('div');
+ gr.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px';
+ ids.forEach(function(id){const a=APPS.find(z=>z[0]===id);if(!a)return;
+  const c=document.createElement('div');
+  c.style.cssText='display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer';
+  c.innerHTML='<img src="assets/icons/'+id+'.png" alt="" style="width:46px;height:46px"><span style="color:#e8eaed;font:400 11px Roboto,Arial,sans-serif;text-align:center">'+nm(a)+'</span>';
+  c.onclick=function(){snd('tick');openApp(id);};
+  gr.appendChild(c);});
+ g.appendChild(gr);b.appendChild(g);};
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
   if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
