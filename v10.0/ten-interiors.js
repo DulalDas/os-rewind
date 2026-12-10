@@ -33,8 +33,19 @@
     ['Storage', '41% used - 37.95 GB free'],
     ['Privacy', 'Permissions, account activity, personal data'],
     ['Location', 'On - 162 apps can access location'],
-    ['Security', '']
+    ['Security', ''],
+    ['System', 'Languages & input, gestures, backup, date & time']
   ];
+
+  /* The tenth row is the capture's last visible one; the eleventh sits below the fold in the
+     capture too and is our way in to the System navigation screen. */
+  function openInterior(name, title) {
+    var b = $('ab');
+    document.querySelectorAll('.osk').forEach(function (e) { e.remove(); });
+    b.innerHTML = ''; b.onclick = null;
+    if ($('at')) $('at').textContent = title;
+    B[name](b); show('app');
+  }
 
   function statusBar(b) {
     var bar = document.createElement('div');
@@ -85,8 +96,105 @@
 
       var hit = document.createElement('div');
       hit.style.cssText = 'position:absolute;left:0;top:' + (cy - PITCH / 2) + 'px;width:var(--cw);height:' + PITCH + 'px;cursor:pointer';
-      hit.onclick = function (e) { e.stopPropagation(); snd('tick'); toast(r[0]); };
+      hit.onclick = function (e) {
+        e.stopPropagation(); snd('tick');
+        if (r[0] === 'System') openInterior('nav', 'System navigation');
+        else toast(r[0]);
+      };
       w.appendChild(hit);
     });
   };
+  /* --- System navigation -------------------------------------------------
+     Source: GSMArena, "Android 10 review", page 3, screenshot 001, "System navigation",
+     .../reviews/19/android-q-beta/sshots/-1080/gsmarena_001.jpg (1080x2160).
+     Every position is the capture's own pixel carried by 480/1080 = 0.4444. The app-bar glyphs,
+     the three radio rings and the illustration card are cut from the capture; the words are the
+     capture's own, with its line breaks. The same 19.3 px shift as the Settings list clears the
+     poster's taller status bar. */
+  var N = 'assets/ten-nav/';
+  var NAV = [
+    [476, 'Fully gestural navigation',
+      ['To go Home, swipe up from the bottom of the',
+       'screen. To go Back, swipe from either the left or',
+       'right edge of the screen. To switch apps, start',
+       'swiping up from the bottom of the screen and',
+       'hold before releasing.']],
+    [632, '2-button navigation',
+      ['To switch apps, swipe up on the Home button.',
+       'Swipe up again to see all apps. Works from',
+       "any screen. You'll no longer have an Overview",
+       'button on the bottom right of your screen.']],
+    [782, '3-button navigation',
+      ['Classic Android navigation mode where going',
+       'Home, switching apps, and going Back are',
+       'accessible via buttons.']]
+  ];
+  var ROWT = [419, 585, 735], ROWB = [445, 611, 761];
+
+  function navGlyph(src, cx, cy, w, h) {
+    var g = document.createElement('img');
+    g.src = N + src;
+    g.style.cssText = 'position:absolute;left:' + (cx - w / 2) + 'px;top:' + (cy - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px';
+    return g;
+  }
+
+  B.nav = function (b) {
+    b.style.background = '#000';
+    var w = document.createElement('div');
+    w.style.cssText = 'position:absolute;inset:0;background:#000';
+    b.appendChild(w);
+    statusBar(b);
+
+    var band = document.createElement('div');
+    band.style.cssText = 'position:absolute;left:0;top:' + (220 * F + SHIFT) + 'px;width:var(--cw);height:' + ((879 - 220) * F) + 'px;background:#1b1b1b';
+    w.appendChild(band);
+    var ill = document.createElement('img');
+    ill.src = N + 'illus.png';
+    ill.style.cssText = 'position:absolute;left:' + (214 * F) + 'px;top:' + (225 * F + SHIFT) + 'px;width:' + (652 * F) + 'px;height:' + (641 * F) + 'px';
+    w.appendChild(ill);
+
+    var ti = document.createElement('div');
+    ti.textContent = 'System navigation';
+    ti.style.cssText = "position:absolute;left:" + (182 * F) + 'px;top:' + (110 * F + SHIFT) + "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:20px;font-weight:400;color:#fff;line-height:1;white-space:nowrap";
+    w.appendChild(ti);
+
+    w.appendChild(navGlyph('back.png', 35.1, 62.2 + SHIFT, 26.7, 26.7));
+    w.appendChild(navGlyph('search.png', 389.3, 63.1 + SHIFT, 26.7, 26.7));
+    w.appendChild(navGlyph('help.png', 451.1, 63.1 + SHIFT, 32.9, 32.9));
+
+    var rings = [];
+    NAV.forEach(function (r, i) {
+      var cy = r[0] + SHIFT;   /* r[0] was read off the 480-wide view, so it is already canvas px */
+      var ring = document.createElement('img');
+      ring.src = N + 'radio-' + (i === 0 ? 'on' : 'off') + '.png';
+      ring.style.cssText = 'position:absolute;left:' + (31 - 13.35) + 'px;top:' + (cy - 13.35) + 'px;width:' + (60 * F) + 'px;height:' + (60 * F) + 'px;cursor:pointer';
+      w.appendChild(ring);
+      rings.push(ring);
+
+      var h = document.createElement('div');
+      h.textContent = r[1];
+      h.style.cssText = "position:absolute;left:" + (196 * F) + 'px;top:' + (ROWT[i] + SHIFT - 0.13 * 18.7) + "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:18.7px;font-weight:400;color:#e8eaed;line-height:1;white-space:nowrap";
+      w.appendChild(h);
+
+      var body = document.createElement('div');
+      body.style.cssText = "position:absolute;left:" + (196 * F) + 'px;top:' + (ROWB[i] + SHIFT - 0.13 * 16.4) + "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:16.4px;font-weight:400;color:#9aa0a6;line-height:23px;white-space:nowrap";
+      r[2].forEach(function (ln, j) {
+        var d = document.createElement('div');
+        d.textContent = ln;
+        d.style.height = '23px';
+        body.appendChild(d);
+      });
+      w.appendChild(body);
+
+      var hit = document.createElement('div');
+      hit.style.cssText = 'position:absolute;left:0;top:' + (cy - 60) + 'px;width:var(--cw);height:150px;cursor:pointer';
+      hit.onclick = function (e) {
+        e.stopPropagation(); snd('tick');
+        rings.forEach(function (x, k) { x.src = N + 'radio-' + (k === i ? 'on' : 'off') + '.png'; });
+      };
+      w.appendChild(hit);
+    });
+  };
+
+  B.openInterior = openInterior;
 })();

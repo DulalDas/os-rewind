@@ -54,3 +54,26 @@ notification settings with smart actions (003/004), gestures (046).
 
 Reachability: poster 15's drawer has no Settings tile, so a sixth row sits below the fold with a
 Settings tile and the sheet scrolls. The poster's own 25 tiles are untouched.
+
+## System navigation interior
+Source: GSMArena "Android 10 review" p3, screenshot 001 "System navigation",
+.../reviews/19/android-q-beta/sshots/-1080/gsmarena_001.jpg (1080x2160).
+The illustration card, the back/search/help glyphs and the three radio rings are cut from it.
+Row titles sit at y 419/585/735 and body blocks at 445/611/761 in the 480-wide view, carried
+straight across with the same 19.3 px shift. Line breaks are the capture's own.
+Way in: the Settings list has an eleventh row, "System", below the fold, which opens this screen.
+It is not in the capture's visible ten rows; it is ours, the same compromise as the drawer tile.
+
+## What is ours, not the poster's
+- The sixth drawer row and its Settings tile, and the gear on that tile: the poster's drawer has
+  no Settings entry, and the gear is the museum's existing icon, not cut from an Android 10 capture.
+- The "System" row at the bottom of the Settings list.
+Everything the poster itself draws is untouched.
+
+## Search pill
+The pill is a straight cut from capture 017. Its fill is #424242 in the PNG and #424242 in the
+capture; measured strip means are 73.3 against 73.8. It is not taken from the theme.
+
+## Phone and Chrome
+Phone has no Android 10 dialer capture, so it stays on the "not available in this museum" notice.
+Chrome stays a notice too.
