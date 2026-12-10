@@ -540,6 +540,13 @@ function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});
 
 /* scale canvas */
 function fit(){const s=$('screen');
+  /* The canvas is pinned at its poster size here (480x880), so it sets the shape of
+     the screen: scale it to the frame's inner width and give the screen box the
+     canvas's own aspect. Without this the 2/3 screen box clipped the bottom of the
+     poster art, which is where the dock and the nav bar are drawn. */
+  const cvEl=$('cv'),k0=s.clientWidth/480,cvH=cvEl.offsetHeight||720;
+  cvEl.style.setProperty('transform','scale('+k0+')','important');
+  s.style.height=(cvH*k0)+'px';
   /* Fit the whole page column, not just the handset: the crumb line and the footer
      take room too, and on a short window the centred column used to overflow at
      both ends. Cap the handset's scale by the room actually left, and stop centring
@@ -565,8 +572,7 @@ function fit(){const s=$('screen');
       if(fixed)ph.style.top=(pad/2)+'px';}
     else{ph.style.transform='';ph.style.marginBottom='';if(fixed)ph.style.top='';}
     document.body.style.justifyContent=(!portrait||chrome+k*h+gap>innerHeight)?'flex-start':'';
-  }
-  $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+  }}
 addEventListener('resize',fit);
 
 /* i18n */
