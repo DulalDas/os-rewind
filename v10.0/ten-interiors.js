@@ -67,6 +67,11 @@
     b.appendChild(w);
     statusBar(b);
 
+    var body = document.createElement('div');
+    body.id = 'setbody';
+    body.style.cssText = 'position:absolute;left:0;top:0;width:var(--cw);height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none';
+    w.appendChild(body);
+
     var pill = document.createElement('img');
     pill.src = A + 'searchpill.png';
     pill.style.cssText = 'position:absolute;left:' + (22 * F) + 'px;top:' + (95 * F + SHIFT) + 'px;width:' + (1036 * F) + 'px;height:' + (125 * F) + 'px';
@@ -78,20 +83,20 @@
       ic.src = A + 'i' + ('0' + (i + 1)).slice(-2) + '.png';
       var s = ICON * F;
       ic.style.cssText = 'position:absolute;left:' + ((106 - ICON / 2) * F) + 'px;top:' + (cy - s / 2) + 'px;width:' + s + 'px;height:' + s + 'px';
-      w.appendChild(ic);
+      body.appendChild(ic);
 
       var ti = document.createElement('div');
       ti.textContent = r[0];
       ti.style.cssText = "position:absolute;left:" + (TEXTX * F) + 'px;top:' + ((TITLE0 + 196 * i) * F + SHIFT - 0.13 * 18.7) +
         "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:18.7px;font-weight:400;color:#e8eaed;line-height:1;white-space:nowrap";
-      w.appendChild(ti);
+      body.appendChild(ti);
 
       if (r[1]) {
         var su = document.createElement('div');
         su.textContent = r[1];
         su.style.cssText = "position:absolute;left:" + (TEXTX * F) + 'px;top:' + ((SUB0 + 196 * i) * F + SHIFT - 0.13 * 16.4) +
           "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:16.4px;font-weight:400;color:#9aa0a6;line-height:1;white-space:nowrap";
-        w.appendChild(su);
+        body.appendChild(su);
       }
 
       var hit = document.createElement('div');
@@ -99,10 +104,14 @@
       hit.onclick = function (e) {
         e.stopPropagation(); snd('tick');
         if (r[0] === 'System') openInterior('nav', 'System navigation');
+        else if (r[0] === 'Apps & notifications') openInterior('notif', 'Notifications');
         else toast(r[0]);
       };
-      w.appendChild(hit);
+      body.appendChild(hit);
     });
+    var sp = document.createElement('div');
+    sp.style.cssText = 'height:1200px';
+    body.appendChild(sp);
   };
   /* --- System navigation -------------------------------------------------
      Source: GSMArena, "Android 10 review", page 3, screenshot 001, "System navigation",
@@ -158,7 +167,10 @@
     ti.style.cssText = "position:absolute;left:" + (182 * F) + 'px;top:' + (110 * F + SHIFT) + "px;font-family:'RobotoTen',Roboto,Arial,sans-serif;font-size:20px;font-weight:400;color:#fff;line-height:1;white-space:nowrap";
     w.appendChild(ti);
 
-    w.appendChild(navGlyph('back.png', 35.1, 62.2 + SHIFT, 26.7, 26.7));
+    var back = navGlyph('back.png', 35.1, 62.2 + SHIFT, 26.7, 26.7);
+    back.style.cursor = 'pointer';
+    back.onclick = function (e) { e.stopPropagation(); snd('tick'); openInterior('settings', 'Settings'); };
+    w.appendChild(back);
     w.appendChild(navGlyph('search.png', 389.3, 63.1 + SHIFT, 26.7, 26.7));
     w.appendChild(navGlyph('help.png', 451.1, 63.1 + SHIFT, 32.9, 32.9));
 
@@ -193,6 +205,82 @@
         rings.forEach(function (x, k) { x.src = N + 'radio-' + (k === i ? 'on' : 'off') + '.png'; });
       };
       w.appendChild(hit);
+    });
+  };
+
+  /* --- Notifications, with smart actions ---------------------------------
+     Source: GSMArena, "Android 10 review", page 3, screenshot 003,
+     .../reviews/19/android-q-beta/sshots/-1080/gsmarena_003.jpg (1080x2160).
+     Toggles, the chevron, the Gmail and Google icons and the app-bar glyphs are cut from it.
+     Positions were read off the capture at 480 wide and carried across with the same 19.3 px
+     shift; the words and the line breaks are the capture's own. */
+  var NOTIF = [
+    { t: 'Notification Assistant', ty: 122, s: ['Notification Assistant'], sy: 148 },
+    { t: 'Automatic Notification Prioritizer', ty: 209, s: ['Automatically silence and demote less', 'important notifications'], sy: 235, tog: 239.8 },
+    { t: 'Smart actions and replies', ty: 316, s: ['Automatically add contextual', 'notification actions and quick replies', 'to notifications'], sy: 342, tog: 355.3 },
+    { t: 'Hide silent notification status icons', ty: 446, s: ['Hide icons for silent notifications in', 'the status bar'], sy: 495, tog: 486.4, wrap: ['Hide silent notification status', 'icons'] }
+  ];
+
+  function notifText(txt, x, y, size, colour, weight, ls) {
+    var d = document.createElement('div');
+    d.textContent = txt;
+    d.style.cssText = "position:absolute;left:" + x + 'px;top:' + y + 'px;font-family:RobotoTen,Roboto,Arial,sans-serif;font-size:' + size +
+      'px;font-weight:' + (weight || 400) + ';color:' + colour + ';line-height:1;white-space:nowrap' + (ls ? ';letter-spacing:' + ls + 'px' : '');
+    return d;
+  }
+
+  B.notif = function (b) {
+    b.style.background = '#000';
+    var w = document.createElement('div');
+    w.style.cssText = 'position:absolute;inset:0;background:#000';
+    b.appendChild(w);
+    statusBar(b);
+
+    w.appendChild(notifText('Notifications', 81, 48 + SHIFT, 20, '#fff'));
+    var back = navGlyph('back.png', 35.1, 62.2 + SHIFT, 26.7, 26.7);
+    back.style.cursor = 'pointer';
+    back.onclick = function (e) { e.stopPropagation(); snd('tick'); openInterior('settings', 'Settings'); };
+    w.appendChild(back);
+    w.appendChild(navGlyph('search.png', 389.3, 63.1 + SHIFT, 26.7, 26.7));
+    w.appendChild(navGlyph('help.png', 451.1, 63.1 + SHIFT, 32.9, 32.9));
+
+    NOTIF.forEach(function (r) {
+      (r.wrap || [r.t]).forEach(function (ln, i) {
+        w.appendChild(notifText(ln, 87, r.ty + i * 25 + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+      });
+      r.s.forEach(function (ln, i) {
+        w.appendChild(notifText(ln, 87, r.sy + i * 23 + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
+      });
+      if (r.tog) {
+        var g = document.createElement('img');
+        g.src = N + 'toggle.png';
+        g.style.cssText = 'position:absolute;left:' + (932 * F) + 'px;top:' + (r.tog - 15.1 + SHIFT) + 'px;width:' + (98 * F) + 'px;height:' + (68 * F) + 'px;cursor:pointer';
+        g.onclick = function (e) { e.stopPropagation(); snd('tick'); toast('Notifications'); };
+        w.appendChild(g);
+      }
+    });
+
+    w.appendChild(navGlyph('chev.png', 35, 619 + SHIFT, 24.9, 24.9));
+    w.appendChild(notifText('Advanced', 87, 602 + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+    w.appendChild(notifText('Swipe actions, On lock screen, Allow notificatio..', 87, 628 + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
+
+    w.appendChild(notifText('RECENTLY SENT', 87, 731 + SHIFT, 15, '#8ab4f8', 500, 1));
+
+    [['gmail', 'Gmail', '28 minutes ago', 772, 797, 797.5],
+     ['google', 'Google', '60 minutes ago', 864, 889, 884.1]].forEach(function (r) {
+      var ic = document.createElement('img');
+      ic.src = N + r[0] + '.png';
+      ic.style.cssText = 'position:absolute;left:' + (42 * F) + 'px;top:' + (r[3] - 4 + SHIFT) + 'px;width:' + (90 * F) + 'px;height:' + (90 * F) + 'px';
+      w.appendChild(ic);
+      w.appendChild(notifText(r[1], 87, r[3] + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+      w.appendChild(notifText(r[2], 87, r[4] + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
+      var v = document.createElement('div');
+      v.style.cssText = 'position:absolute;left:399px;top:' + (r[3] - 22 + SHIFT) + 'px;width:1px;height:' + (r[4] - r[3] + 46) + 'px;background:#2b2b2b';
+      w.appendChild(v);
+      var g = document.createElement('img');
+      g.src = N + 'toggle.png';
+      g.style.cssText = 'position:absolute;left:' + (932 * F) + 'px;top:' + (r[5] - 15.1 + SHIFT) + 'px;width:' + (98 * F) + 'px;height:' + (68 * F) + 'px';
+      w.appendChild(g);
     });
   };
 

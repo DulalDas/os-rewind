@@ -85,3 +85,16 @@ the capture's own size and was left alone.
 ## Phone and Chrome
 Phone has no Android 10 dialer capture, so it stays on the "not available in this museum" notice.
 Chrome stays a notice too.
+
+## Notifications interior
+Source: GSMArena "Android 10 review" p3, screenshot 003 (1080x2160). Toggles, the chevron and the
+Gmail and Google icons are cut from it; words and line breaks are the capture's own. Reached by
+tapping "Apps & notifications" in Settings. Both interiors' back arrows return to Settings.
+
+## Walk fixes (v10.0)
+- `tap()` in ten-apps.js built its hit areas without `position:absolute`, so every tap target it
+  created stacked at the top of its layer. The home screen's All apps tab was unreachable: the
+  drawer could not be opened by tapping. Fixed in the helper; the poster's own pixels are unchanged.
+- The Settings list is now its own scroll container, so the rows below the fold (including the
+  System row that opens System navigation) can be reached. Settings still renders 0.000 different
+  from the approved render after the change.

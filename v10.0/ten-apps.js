@@ -62,7 +62,7 @@
     return d;
   }
   function tap(parent, l, t, w, h, fn, title) {
-    var d = mk(parent, 'tap', 'left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px');
+    var d = mk(parent, 'tap', 'position:absolute;left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px');
     if (title) d.title = title;
     d.onclick = function (e) { e.stopPropagation(); snd('tick'); fn(); };
     return d;
