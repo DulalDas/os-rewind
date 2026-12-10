@@ -207,6 +207,54 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .lockbar button:hover{color:#d5d8dc;border-color:#3a3f47}
 .chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#a6abaf,#7c8186);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
+
+/* poster 2 (Android 1.5) panel-accurate home + drawer */
+#wclock{left:28.1%!important;top:11.2%!important;width:44.7%!important;height:0!important;padding-top:44.7%!important}
+#wsearch{left:4.3%!important;right:3.8%!important;top:53.8%!important;height:8.7%!important}
+#wsearch .gb{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:9px!important;font-size:28px!important;line-height:42px!important}
+#wsearch .gt{font-size:21px!important}
+#wsearch .mic{width:26px;height:26px;margin-left:auto}
+.sc{width:25%!important;transform:translateX(-50%)!important;font-size:0!important;text-shadow:none!important}
+.sc img{width:71px!important;height:71px!important;object-fit:contain;margin:0 auto 3px!important}
+.sc .lbl{display:inline-block;font-size:19px;background:rgba(22,26,34,.78);border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:1px 9px;color:#fff;text-shadow:0 1px 2px #000;line-height:1.35}
+#tab{width:176px!important;margin-left:-88px!important;height:56px!important;border-radius:10px 10px 0 0!important;background:linear-gradient(#d2d2d2,#a9a9a9)!important;border:1px solid #6b6b6b!important;border-bottom:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+#tab i{background:#7c7c7c!important}
+#tab:after{content:'\2193';position:absolute;left:50%;top:6px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9a9a9a,#5c5c5c);color:#fff;font-size:22px;line-height:40px;text-align:center;box-shadow:inset 0 -2px 3px rgba(0,0,0,.45)}
+#drawer{height:44%!important;background:linear-gradient(rgba(14,18,24,.66),rgba(8,10,14,.78))!important;border-top:1px solid #6d7681!important}
+#drawer .dbar{opacity:.92}
+#dtab{left:50%!important;top:6px!important;margin-left:-88px!important;width:176px!important;height:56px!important;border-radius:10px!important;background:linear-gradient(#d2d2d2,#a9a9a9)!important;border:1px solid #6b6b6b!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+#dtab i{background:#7c7c7c!important}
+#dtab:after{content:'\2193';position:absolute;left:50%;top:6px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9a9a9a,#5c5c5c);color:#fff;font-size:22px;line-height:40px;text-align:center;box-shadow:inset 0 -2px 3px rgba(0,0,0,.45)}
+#drawer .g{padding-top:84px!important;gap:26px 0!important}
+.ai{font-size:15px!important}.ai img{width:62px!important;height:62px!important;object-fit:contain}
+
+/* drawer panel: poster 2 proportions */
+#home.drawer-open .sc,#home.drawer-open #wsearch,#home.drawer-open .aclock,#home.drawer-open #tab{opacity:1!important}
+#drawer{height:41%!important;background:rgba(26,26,26,.94)!important;border-top:1px solid #5c5c5c!important}
+#drawer .dbar{display:none!important}
+#dtab{top:-28px!important}
+#drawer .g{padding-top:46px!important;gap:24px 0!important}
+.ai{font-size:16px!important;color:#fff!important}.ai img{width:64px!important;height:64px!important}
+
+/* drawer open: only the panel's own handle shows */
+#home.drawer-open #tab{opacity:0!important}
+#home.drawer-open .sc{opacity:0!important}
+#drawer{height:38%!important;background:rgba(24,24,24,.97)!important}
+#drawer .g{padding-top:38px!important;gap:14px 0!important}
+.ai{font-size:15px!important;line-height:1.15}.ai img{width:58px!important;height:58px!important;margin:0 auto 3px!important}
+
+#drawer{z-index:30!important}
+#drawer .g{padding-top:40px!important;gap:20px 0!important}
+.ai img{width:60px!important;height:60px!important}
+
+#drawer .g{padding-top:54px!important;gap:32px 0!important}
+.ai{font-size:18px!important}.ai img{width:64px!important;height:64px!important}
+
+#wclock{left:25%!important;width:50%!important;padding-top:50%!important;top:10.6%!important}
+
+#drawer{height:40%!important}
+#drawer .g{padding-top:44px!important;gap:16px 0!important}
+.ai{font-size:17px!important}.ai img{width:56px!important;height:56px!important}
 </style>
 </head>
 <body>
@@ -357,8 +405,8 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
   const HLAB={phone:['Dialer','ডায়ালার']};
-  [['phone',20,536],['browser',140,536],['contacts',260,536],['settings',380,536]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
+  [['phone','12.1%','71.4%'],['browser','37%','71.4%'],['contacts','61.1%','71.4%'],['settings','85.9%','71.4%']].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+';top:'+y;
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt=""><span class="lbl">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a))+'</span>';d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
   const g=$('dg');g.innerHTML='';['market','browser','calculator','camera','gmail','maps','youtube','settings'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');closeDrawer();openApp(id);};g.appendChild(d);});}
 function openDrawer(){$('drawer').classList.add('open');$('home').classList.add('drawer-open');}
 function closeDrawer(){$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');}
