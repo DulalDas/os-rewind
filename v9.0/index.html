@@ -1001,7 +1001,9 @@ init();
   }
   var lk=$('lock'),hm=$('home'),dr=$('drawer');
   /* land on the poster's lock screen: the boot layer's logo asset is not in this build */
-  (function(){var b=$('boot'); if(b) b.classList.remove('on'); if(lk) lk.classList.add('on');})();
+  (function(){var b=$('boot'); if(b) b.classList.remove('on');
+    /* the poster begins at the lock screen, but a deep link to a screen has to win */
+    if(lk&&!location.hash.slice(1)) lk.classList.add('on');})();
   function openDrawer(){snd('tick');dr.classList.add('open');hm.classList.add('dopen');}
   window.openDrawer=openDrawer;
 
@@ -1075,7 +1077,8 @@ init();
 
 <script>/* the posters begin at the lock screen: no boot layer, no page chrome */
 (function(){function go(){var b=document.getElementById('boot');if(b)b.classList.remove('on');
-var l=document.getElementById('lock');if(l&&!document.querySelector('.layer.on'))l.classList.add('on');}
+/* only fall back to the lock screen when the URL asked for no particular screen */
+var l=document.getElementById('lock');if(l&&!location.hash.slice(1)&&!document.querySelector('.layer.on'))l.classList.add('on');}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
 
 <script>/* a builder that throws must not leave a blank screen: say so instead */
