@@ -532,6 +532,39 @@ B.youtube=b=>{const bn=S.lang==='bn';
   V.forEach(v=>{const r=el('div','row','<img src="assets/icons/youtube.png" alt=""><div>'+v[0]+'<small>'+v[1]+'</small></div>');r.onclick=()=>{snd('tick');play(v);};b.appendChild(r);});
   back=null;};
 
+/* Calculator and Camera are in this era's drawer but had no interior, so their
+   tiles did nothing. Both are drawn here in Cupcake's grey-on-black, self-contained
+   so they do not depend on another era's stylesheet. */
+B.calculator=b=>{const bn=S.lang==='bn';let x='';
+  const d=el('div','');d.style.cssText='margin:14px;padding:14px 16px;background:#111;color:#eee;border:1px solid #555;border-radius:6px;font-size:34px;text-align:right;min-height:52px';
+  d.textContent='0';
+  const g=el('div','');g.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 14px 14px';
+  ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','\u232b','='].forEach(k=>{
+    const e=el('button','',k);
+    e.style.cssText='padding:16px 0;font-size:22px;border-radius:6px;border:1px solid #666;background:#2b2b2b;color:#eee;cursor:pointer';
+    if('/*-+'.includes(k))e.style.background='#3a3a3a';
+    if(k==='=')e.style.cssText+=';background:#4f8a2a;border-color:#5f9a3a';
+    e.onclick=()=>{snd('tick');
+      if(k==='C')x='';
+      else if(k==='\u232b')x=x.slice(0,-1);
+      else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent=bn?'ভুল':'Error';return;}}
+      else x+=k;
+      d.textContent=x||'0';};
+    g.appendChild(e);});
+  b.append(d,g);};
+
+B.camera=b=>{const bn=S.lang==='bn';
+  const c=el('div','');c.style.cssText='position:absolute;inset:0;background:#000 center/cover no-repeat;background-image:url("'+wpu(S.wall)+'")';
+  const vf=el('div','');vf.style.cssText='position:absolute;inset:18px;border:2px solid rgba(255,255,255,.35);border-radius:4px';
+  const fl=el('div','');fl.style.cssText='position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .4s';
+  const sh=el('div','');sh.style.cssText='position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(#1b1b1b,#0b0b0b);display:flex;align-items:center;justify-content:center;gap:26px';
+  const bt=el('button','');bt.style.cssText='width:64px;height:64px;border-radius:50%;border:3px solid #bbb;background:radial-gradient(#6d6d6d,#2a2a2a);cursor:pointer';
+  bt.onclick=()=>{snd('cam');fl.style.transition='none';fl.style.opacity=.92;
+    setTimeout(()=>{fl.style.transition='opacity .4s';fl.style.opacity=0;},60);
+    S.shots.push(S.wall);save();toast(bn?'ছবি সেভ হয়েছে':'Saved to Gallery');};
+  sh.appendChild(bt);
+  c.append(vf,fl);b.append(c,sh);};
+
 B.settings=b=>{const ws=wallSub;wallSub=false;OSApps.settings(b,{lang:S.lang,theme:ERA,era:'1.5',apps:APPS,state:S,
   wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,icons:OSApps.eraIcons('assets/settings'),start:ws?'wallpaper':null,
   onWall:i=>{S.wall=i;save();wall();},
