@@ -20,6 +20,11 @@
     "#tenhome .ti:active{filter:brightness(.8)}",
     "#tenhome .tap{position:absolute;cursor:pointer;z-index:7}",
     "#drawer{background:#1f2024!important;overflow:hidden!important}",
+    /* this release's chrome: the gesture pill, not Pie's three buttons. The pill is the way out. */
+    "#cv #app.on~#navb,#cv #navb{display:none!important}",
+    "#tenpill{position:absolute;left:50%;margin-left:-56px;bottom:6px;width:113px;height:12px;background:url(assets/ten-drawer/navpill.png) 0 0/113px 12px no-repeat;z-index:74;pointer-events:none}",
+    "#tenpillhit{position:absolute;left:50%;margin-left:-100px;bottom:0;width:200px;height:28px;z-index:75;cursor:pointer}",
+    "#tendrawer .rail{position:absolute;left:471.3px;top:139.1px;width:9.7px;height:71.5px;pointer-events:none}",
     "#piepill,#piegrid,#piediv,#pierail{display:none!important}",
     "#drawer::before{content:none!important;display:none!important}",
     "#tendrawer{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);z-index:81;overflow:hidden}",
@@ -176,8 +181,20 @@
     };
   });
 
+  var rail = document.createElement('img');
+  rail.className = 'rail'; rail.src = 'assets/ten-drawer/rail.png'; dr.appendChild(rail);
+
   var nav = document.createElement('img');
   nav.className = 'nav'; nav.src = 'assets/ten-drawer/nav.png'; dr.appendChild(nav);
+
+  /* app screens: the pill at the bottom is home */
+  var appLayer = $('app');
+  if (appLayer) {
+    var pill2 = document.createElement('div'); pill2.id = 'tenpill'; appLayer.appendChild(pill2);
+    var hit = document.createElement('div'); hit.id = 'tenpillhit'; hit.title = 'Home';
+    hit.onclick = function (e) { e.stopPropagation(); snd('tick'); show('home'); };
+    appLayer.appendChild(hit);
+  }
 
   window.tenDrawer = function () { snd('tick'); drawer.classList.add('open'); home.classList.add('dopen'); };
   tap(home, 24, 838, 432, 56, window.tenDrawer, 'All apps');

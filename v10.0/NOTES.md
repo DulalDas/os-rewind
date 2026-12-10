@@ -28,3 +28,13 @@ numbers. Nothing in the file hardcodes 480x968 or 480x1078 any more.
   33.25 + 92.75i, rows at 379 + 132j, tile 60px, labels white at 16px.
 - The poster's invented names are kept exactly as drawn: Asi Maps, Springs, Sounds, Messon, Banano,
   Clocks, Sone, Play Voider, Christibaer, All Sports, Play Slot, St Neonts, Google D...
+
+## Chrome on app screens
+This release has no three-button bar. `#navb` is hidden on v10 and the gesture pill cut from the
+poster (assets/ten-drawer/navpill.png, poster x 195..301, y 1004..1007) sits at the bottom centre;
+tapping it goes home, so the escape hatch is the pill itself rather than faked navigation.
+The status bar for app screens goes in with each interior's own chrome: the shared app library
+already draws its own status bar, so a second overlay would double it.
+
+## Drawer scroll indicator
+Cut from the poster at x 488..496, y 144..216 (assets/ten-drawer/rail.png), placed flush right.

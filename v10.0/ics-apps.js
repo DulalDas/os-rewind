@@ -164,8 +164,8 @@ window.ICS.builders = (function () {
     var M = [
       { f: 'gsmarena team', a: '#b8302a', s: T('Your weekly digest', 'সাপ্তাহিক ডাইজেস্ট'), p: T('The phones that made the week', 'সপ্তাহের ফোনগুলো'), t: 'Dec 27', u: 1,
         m: [{ f: 'gsmarena team', t: 'Dec 27', b: T('The phones that made the week, and the ones that did not.', 'সপ্তাহের ফোনগুলো, আর যেগুলো পারল না।') }] },
-      { f: 'Facebook', a: '#3b5998', s: T('You have notifications pending', 'তোমার নোটিফিকেশন বাকি আছে'), p: T('DeePak Chowdhary added you on Google+', 'দীপক চৌধুরী গুগল+ এ যোগ করেছেন'), t: 'Dec 27', u: 1,
-        m: [{ f: 'Facebook', t: 'Dec 27', b: T('DeePak Chowdhary added you on Google+ and 3 other people you may know.', 'দীপক চৌধুরী গুগল+ এ যোগ করেছেন, আরও তিনজনকে চিনতে পারো।') }] },
+      { f: 'Facebook', a: '#3b5998', s: T('You have notifications pending', 'তোমার নোটিফিকেশন বাকি আছে'), p: T('DeePak Chowdhary sent you a friend request', 'দীপক চৌধুরী তোমাকে ফ্রেন্ড রিকোয়েস্ট পাঠিয়েছেন'), t: 'Dec 27', u: 1,
+        m: [{ f: 'Facebook', t: 'Dec 27', b: T('DeePak Chowdhary sent you a friend request and 3 other people you may know.', 'দীপক চৌধুরী ফ্রেন্ড রিকোয়েস্ট পাঠিয়েছেন, আরও তিনজনকে চিনতে পারো।') }] },
       { f: 'Rafi', a: '#5d8f22', s: T('Bike service on Friday', 'শুক্রবার বাইকের সার্ভিস'), p: T('The workshop has a slot at 10', 'ওয়ার্কশপে ১০টায় স্লট আছে'), t: 'Dec 26', u: 0,
         m: [{ f: 'Rafi', t: 'Dec 26', b: T('The workshop has a slot at 10 on Friday, shall I book it?', 'শুক্রবার ১০টায় স্লট আছে, বুক করব?') }] },
       { f: 'Pizza House', a: '#c8622a', s: T('Order #4821 is on the way', 'অর্ডার #৪৮২১ আসছে'), p: T('Left the kitchen at 9:52', '৯:৫২-এ বেরিয়েছে'), t: 'Dec 25', u: 0,
