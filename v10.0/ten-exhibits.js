@@ -142,6 +142,33 @@
     q.oninput=function(){list(mode);};list(0);
   };
 
+  B.music=function(b){
+    var s=screen(b,'Play Music'), items=[['Morning Signal','Museum Sessions','#ad4f26'],['Blue Hour','Evening Archive','#34527c'],['After the Rain','Museum Sessions','#427258']], mode=0;
+    function list(k){mode=k;s.bar.replaceChildren(btn('☰',menu),node('strong','Play Music'));s.body.replaceChildren();cap(s.body,k===0?'Listen Now · offline sample':'Music Library · sample albums');items.forEach(function(t){var r=row(s.body,t[0],t[1],function(){album(t);});r.style.borderLeft='6px solid '+t[2];});back=function(){show('home');};}
+    function menu(){s.body.replaceChildren();['Listen Now','Music Library'].forEach(function(n,k){row(s.body,n,null,function(){list(k);});});back=function(){list(mode);};}
+    function album(t){s.body.replaceChildren();var a=node('article');var art=node('div','♫');art.style.cssText='text-align:center;padding:36px;font-size:36px;background:'+t[2];a.append(art,node('h2',t[0]),node('p',t[1]),node('small','Fictional album. No music plays in this sample.'),btn('Back to music',function(){list(mode);}));s.body.append(a);back=function(){list(mode);};}
+    list(0);
+  };
+
+  B.maps=function(b){
+    var s=screen(b,'Maps'), q=textField('Search sample places'),mode=0;
+    var places=[['Museum','Museum entrance',36,52],['Library','Reading rooms',65,30],['Park','Lakeside path',72,69]];
+    s.bar.replaceChildren(q);q.oninput=function(){draw(mode);};
+    function draw(k){mode=k;s.body.replaceChildren();var m=node('div');m.setAttribute('aria-label','Fictional map');m.style.cssText='height:340px;position:relative;background:linear-gradient(110deg,transparent 45%,#cadfe0 46%,#cadfe0 50%,transparent 51%),repeating-linear-gradient(35deg,#d7ddd5 0,#d7ddd5 30px,#faf6ed 31px,#faf6ed 39px,#e7e2d4 40px,#e7e2d4 70px)';
+      places.filter(function(p){return p[0].toLowerCase().includes(q.value.trim().toLowerCase());}).forEach(function(p){var marker=btn(p[0],function(){place(p);});marker.style.cssText='position:absolute;left:'+p[2]+'%;top:'+p[3]+'%;transform:translate(-50%,-50%);padding:5px 9px;background:#fff;color:#133354;border-radius:16px;box-shadow:0 1px 5px #777';m.append(marker);});
+      s.body.append(m);cap(s.body,['Offline exhibit map · fictional places','No commute is configured in this sample.','No personalized recommendations.'][k]);bottomTabs(s,['Explore','Commute','For you'],k,draw);back=function(){show('home');};}
+    function place(p){s.body.replaceChildren();var a=node('article');a.append(node('h2',p[0]),node('p',p[1]+' · Fictional place'),btn('Back to map',function(){draw(mode);}));s.body.append(a);back=function(){draw(mode);};}
+    draw(0);
+  };
+
+  B.messenger=function(b){
+    var s=screen(b,'Messenger'),tabsList=['Chats','People','Discover'];
+    var chats=[['Jordan','The gallery is ready for a walkthrough.'],['Taylor','I will check the poster captions.']];
+    function list(k){s.bar.replaceChildren(node('strong',tabsList[k]));s.body.replaceChildren();cap(s.body,'Messenger · signed-out sample');if(k===2){cap(s.body,'No live businesses or recommendations.');}else chats.forEach(function(d){row(s.body,d[0],k?null:d[1],function(){thread(d,k);});});bottomTabs(s,tabsList,k,list);back=function(){show('home');};}
+    function thread(d,k){s.bar.replaceChildren(btn('‹',function(){list(k);}),node('strong',d[0]));s.body.replaceChildren();var a=node('article'),msg=node('p',d[1]);msg.style.cssText='padding:12px;border-radius:20px;background:#303136';a.append(msg,node('small','Fictional chat. Nothing can be sent.'));s.body.append(a);back=function(){list(k);};}
+    list(0);
+  };
+
   /* Google Calendar dark theme (May 2019) and Play Movies' Home/Library/Watchlist. */
   B.calendar=function(b){
     var s=screen(b,'Calendar'), month=8,year=2019,mode=0,selected=3;
