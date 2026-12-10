@@ -209,6 +209,49 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .lockbar button:hover{color:#d5d8dc;border-color:#3a3f47}
 .chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#a6abaf,#7c8186);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
+/* ===== poster 3 (Donut) geometry: measured off /downloads/zipui/3.png ===== */
+#wsearch{left:28px;right:30px;top:85px;height:77px;border-radius:11px;padding:0;gap:0;background:linear-gradient(#fdfdfd,#e6e6e6);border:2px solid #b3b3b3;box-shadow:0 2px 6px rgba(0,0,0,.32)}
+#wsearch .gb{position:relative;width:46px;height:46px;flex:0 0 46px;margin-left:9px;border-radius:9px;background:linear-gradient(#4c81e2,#2d5cc0);color:#fff;font-weight:700;font-size:36px;line-height:44px;text-align:center;font-style:normal;font-family:Georgia,'Times New Roman',serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.3)}
+#wsearch .gb::after{content:'';position:absolute;left:50%;margin-left:-7px;top:50px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid #9c9c9c}
+#wsearch .fldw{flex:1;height:56px;margin:0 8px 0 11px;border:1px solid #bcbcbc;border-radius:6px;background:linear-gradient(#ffffff,#f1f1f1);display:flex;align-items:center;padding:0 12px;box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
+#wsearch .gt{color:#8d8d8d;font-size:26px}
+#wsearch .micbtn{width:58px;height:56px;margin-right:9px;border:1px solid #bcbcbc;border-radius:7px;background:linear-gradient(#f6f6f6,#dedede);display:flex;align-items:center;justify-content:center}
+#wsearch .micbtn svg{width:30px;height:30px;margin:0}
+#wpow{left:24px;right:25px;top:215px;height:121px;border-radius:9px;background:linear-gradient(#414141,#242424);border:1px solid #101010;box-shadow:0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16);overflow:hidden}
+#wpow .pw{border-right:1px solid #151515;padding-bottom:17px}
+#wpow .pw img{width:46px;height:46px;filter:grayscale(1) brightness(1.35);opacity:.92}
+#wpow .pw.on img{filter:grayscale(1) brightness(1.5)}
+#wpow .bar{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:17px!important;background:#313131!important;overflow:hidden!important}
+#wpow .bar i{display:none!important}
+#wpow .pw.on .bar{background:#8cc63f!important}
+#wpow .pw:first-child.on .bar{background:#48a9e2!important}
+#tab{left:50%;margin-left:-76px;width:152px;height:80px;bottom:0;border-radius:13px 13px 0 0;background:linear-gradient(#dcdcdc,#b3b3b3 58%,#969696);border:1px solid #808080;border-bottom:none;box-shadow:0 2px 7px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.75);display:flex;align-items:flex-start;justify-content:center;z-index:20;padding-top:14px}
+#tab i{display:none}
+#tab .dots{position:absolute;top:15px;width:22px;height:48px;background-image:radial-gradient(circle at 3.5px 3.5px,#8a8a8a 2.2px,transparent 2.4px);background-size:11px 12px}
+#tab .dots.l{left:12px}#tab .dots.r{right:12px}
+#tab .ring{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#8e8e8e 0 40%,#b4b4b4 41% 60%,#a0a0a0 61% 100%);display:flex;align-items:center;justify-content:center}
+#tab .ring::after{content:'';width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#6c6c6c,#878787)}
+.sc{width:96px;font-size:19px;line-height:19px;text-shadow:none}
+.sc img{width:66px;height:66px;margin:0 auto 3px}
+.sc .chip{display:inline-block;background:rgba(0,0,0,.6);border-radius:10px;padding:2px 9px;color:#fff;font-size:18px;line-height:18px}
+#drawer{top:38px;background:#000;z-index:30}
+#dtab{position:absolute;left:0;right:0;top:0;height:74px;background:transparent;border:none;padding:0;display:block}
+#dtab .all{position:absolute;left:40px;top:19px;font-size:25px;font-weight:700;color:#fff;letter-spacing:.4px}
+#dtab .strip{position:absolute;left:0;right:0;top:62px;height:9px;background:#4a4a4a}
+#dtab .strip i{display:block;width:92px;height:9px;margin:0 0 0 8px;border-radius:0;background:#cfcfcf}
+#drawer .g{padding:105px 6px 0;gap:0;grid-auto-rows:157px;align-items:start}
+.ai{height:157px;padding:0 2px;font-size:19px;line-height:21px;text-shadow:none}
+.ai img{width:70px;height:70px;margin:0 auto 9px}
+.ai .lb{display:block;max-width:118px;margin:0 auto}
+#lock .time{top:116px;font-size:92px}
+#lock .date{top:218px;font-size:22px}
+#lock .chg{top:252px;font-size:22px}
+#lock .slider{left:22px;right:22px;top:512px;bottom:auto;height:87px;border-radius:14px;background:linear-gradient(#3f3f3f,#171717);border:1px solid #6d6d6d}
+#lock .knob{left:8px;top:7px;width:72px;height:72px;border-radius:50%;background:linear-gradient(#fcfcfc,#d3d3d3);border:1px solid #9a9a9a;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+#lock .knob img{width:40px;height:40px}
+#lock .slider .txt{left:98px;font-size:25px}
+#lock .car{bottom:39px;font-size:22px}
+
 </style>
 </head>
 <body>
@@ -227,13 +270,13 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div id="wsearch"><span class="gb">g</span><span class="gt">Quick Search Box</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
+        <div id="wsearch"><span class="gb">g</span><span class="fldw"><span class="gt">Quick Search Box</span></span><span class="micbtn"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#6f6f6f"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#6f6f6f" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#6f6f6f"/></svg></span></div>
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
         <div class="hint" style="display:none"></div>
-        <div id="tab"><i></i><i></i><i></i></div>
-        <div id="drawer"><div id="dtab"><b><i></i><i></i><i></i></b><span class="all">All</span></div><div class="g" id="dg"></div></div>
+        <div id="tab" title="All applications"><span class="dots l"></span><span class="ring"></span><span class="dots r"></span></div>
+        <div id="drawer"><div id="dtab"><span class="all">All</span><span class="strip"><i></i></span></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
@@ -263,7 +306,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v16a';
-var HLAB={};let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+var HLAB={};let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:0}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
@@ -366,10 +409,11 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
-  HLAB=window.HLAB={market:['Market','\u09ae\u09be\u09b0\u09cd\u0995\u09c7\u099f'],gallery:['Gallery','\u0997\u09cd\u09af\u09be\u09b2\u09be\u09b0\u09bf']};
-  [['market',20,560],['browser',180,560],['camera',340,560]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';['market','camcorder','gallery','speechrec','voicesearch','settings','gmail'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});}
+  HLAB=window.HLAB={market:['Market','\u09ae\u09be\u09b0\u09cd\u0995\u09c7\u099f']};
+  const DRW={market:['Android Market','\u0985\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u09cd\u09b0\u09af\u09bc\u09c7\u09a1 \u09ae\u09be\u09b0\u09cd\u0995\u09c7\u09df'],gallery:['Gallery','\u0997\u09cd\u09af\u09be\u09b2\u09be\u09b0\u09bf']};
+  [['market',19],['browser',131],['camera',364]].forEach(([id,x])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:507px';
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt=""><span class="chip">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a))+'</span>';d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
+  const g=$('dg');g.innerHTML='';['market','camcorder','gallery','speechrec','voicesearch','settings','gmail'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt=""><span class="lb">'+((DRW[id]||HLAB[id])?(S.lang==='bn'?(DRW[id]||HLAB[id])[1]:(DRW[id]||HLAB[id])[0]):nm(a))+'</span>';d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});}
 $('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
 function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
 
@@ -575,7 +619,7 @@ B.settings=b=>{const ws=wallSub;wallSub=false;OSApps.settings(b,{lang:S.lang,the
   wallpapers:WP.map((w,i)=>wpu(i)),wallIndex:S.wall,start:ws?'wallpaper':null,icons:OSApps.eraIcons('assets/settings'),
   onWall:i=>{S.wall=i;save();wall();},
   onLang:c=>{S.lang=c;save();i18n();build();rn();openApp('settings');},
-  onReset:()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);},
+  onReset:()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:0}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);},
   onExit:()=>show('home'),toast:toast,tick:()=>snd('tick'),onEgg:()=>{show('egg');},
   about:{model:'OS Rewind Hero',version:'1.6',build:'donut-2009',kernel:'2.6.29',baseband:'n/a'}});sharedBack();};
 
