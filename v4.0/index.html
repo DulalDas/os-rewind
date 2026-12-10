@@ -255,9 +255,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
 #botbar img{width:58px;height:58px;cursor:pointer}
 #bbGrid{width:58px;height:58px;border-radius:50%;padding:0;background:none;border:0;display:flex;align-items:center;justify-content:center}
 #bbGrid i{display:none}
-#bbGrid:before{content:'';width:52px;height:52px;border-radius:26px;border:2px solid rgba(235,240,246,.85);background:rgba(20,26,32,.55)}
-#bbGrid:after{content:'';position:absolute;width:44px;height:44px;border-radius:22px;
-  background:radial-gradient(circle at 50% 50%,#dbe6f0 0 30%,transparent 31%),conic-gradient(from 0deg,#dbe6f0 0 8%,transparent 8% 17%,#dbe6f0 17% 25%,transparent 25% 34%,#dbe6f0 34% 42%,transparent 42% 51%,#dbe6f0 51% 59%,transparent 59% 68%,#dbe6f0 68% 76%,transparent 76% 85%,#dbe6f0 85% 93%,transparent 93%);opacity:.9}
+
 #bbGrid{position:relative}
 /* system nav bar */
 #navb{position:absolute;left:0;right:0;bottom:0;height:56px;background:#05070a;display:flex;align-items:center;justify-content:center;gap:96px;z-index:70}
@@ -309,7 +307,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#101820,#05070a 70%)}
         <div id="homeclock"><div class="t" id="hct">12:28</div><div class="d" id="hcd"></div></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
-        <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><img src="assets/icons/contacts.png" id="bbPeople" alt=""><div id="bbGrid"><i></i></div><img src="assets/icons/messaging.png" id="bbMsg" alt=""><img src="assets/icons/browser.png" id="bbBrowser" alt=""></div>
+        <div id="botbar"><img src="assets/icons/phone.png" id="bbPhone" alt=""><img src="assets/icons/contacts.png" id="bbPeople" alt=""><div id="bbGrid"><img src="assets/icons/allapps.png" alt=""></div><img src="assets/icons/messaging.png" id="bbMsg" alt=""><img src="assets/icons/browser.png" id="bbBrowser" alt=""></div>
         <div id="drawer"><div id="dtabs"><div class="dt on" id="dtApps">APPS</div><div class="dt" id="dtWidgets">WIDGETS</div><div class="bag" id="dtBag" title="Apps"><svg viewBox="0 0 24 24"><path d="M7 7V5a5 5 0 0 1 10 0v2h2l1 14H4L5 7zm2 0h6V5a3 3 0 0 0-6 0z"/></svg></div></div><div class="g" id="dg"></div><div id="wgt"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
@@ -448,7 +446,7 @@ $('egg').onclick=()=>show('home');
 $('wsearch').onclick=()=>{snd('tick');openApp('browser');};
 $('mic').onclick=e=>{e.stopPropagation();snd('tick');toast(t('listening'),1100);setTimeout(()=>openApp('browser'),1100);};
 function buildPower(){const w=$('wpow');if(!w)return;w.innerHTML='';[['wifi','Wi-Fi'],['bt','Bluetooth'],['gps','GPS'],['sync','Sync'],['br','Bright']].forEach(([k,lb])=>{const d=el('div','pw'+(S.pw&&S.pw[k]?' on':''),'<i></i>'+lb);d.onclick=()=>{S.pw[k]=S.pw[k]?0:1;save();snd('tick');buildPower();};w.appendChild(d);});}
-function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';if($('wpow')){$('wpow').style.display=S.wpower?'flex':'none';buildPower();}}
+function placeWidget(){if($('wclock'))$('wclock').style.display='none';if($('wpow')){$('wpow').style.display=S.wpower?'flex':'none';buildPower();}}
 $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
@@ -456,7 +454,7 @@ function build(){const s=$('shortcuts');s.innerHTML='';s.style.display='none';
   [['messaging',30,120],['contacts',170,120]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
   const g=$('dg');g.innerHTML='';DRAWER.forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');dclose();openApp(a[0]);};g.appendChild(d);});}
-$('bbGrid').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('dopen');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbPeople').onclick=()=>{snd('tick');openApp('contacts');};$('bbMsg').onclick=()=>{snd('tick');openApp('messaging');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>dclose();
+$('bbGrid').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('dopen');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbPeople').onclick=()=>{snd('tick');openApp('contacts');};$('bbMsg').onclick=()=>{snd('tick');openApp('messaging');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};if($('dtab'))$('dtab').onclick=()=>dclose();
 function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classList.toggle('on',lv);if(!lb.childElementCount)for(let i=0;i<4;i++){const bm=document.createElement('div');bm.className='beam';bm.style.left=(i*120)+'px';bm.style.animationDelay=(i*-1.7)+'s';lb.appendChild(bm);}}const u=lv?'none':'url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=lv?'url("'+wpu(0)+'")':u;}
 
 /* app framework */
