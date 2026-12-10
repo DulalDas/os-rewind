@@ -98,3 +98,15 @@ tapping "Apps & notifications" in Settings. Both interiors' back arrows return t
 - The Settings list is now its own scroll container, so the rows below the fold (including the
   System row that opens System navigation) can be reached. Settings still renders 0.000 different
   from the approved render after the change.
+
+## OPEN: the lock flash (v10.0)
+Scripted walk: a real `show('lock')` fires about 490 ms after the Settings screen is rebuilt from the
+Notifications back arrow, and lands the visitor on the lock. Established so far:
+- It is not the back tap: the app layer is still on at +0, +50 and +400 ms after that click.
+- The hash is empty and the router in init() runs once, so the hash path is out.
+- `boot()` is not called again (wrapped, never logged).
+- Clearing the keyboard End key handler (:611) does not stop it.
+Remaining candidates: a `show(<variable>)` call where the variable holds 'lock', or a timer created
+inside the poster-14/15 patch IIFEs that captured the layer name. Next step: wrap show() to log the
+caller via Error().stack at the moment of the call (the earlier attempt only caught the wrapper).
+Do not ship until this is resolved.
