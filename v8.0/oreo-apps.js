@@ -64,13 +64,15 @@
   /* the grey strip the source screenshots carry above the app bar:
      signal, wifi, battery, percentage and the clock, right aligned */
   function statusbar(time,pct){
+    /* the captures put the whole cluster on the right, in this order:
+       wifi, signal, percentage, battery, clock - and leave the left empty */
     var d=el('div',null,
-      '<div style="position:absolute;left:32px;top:5px;font:700 19px '+MONO+';color:#3c4043">'+(time||'15:46')+'</div>'+
       '<div style="position:absolute;right:18px;top:8px;display:flex;gap:5px;align-items:center">'+
-        icon('M2 20h20L12 4z',17,'#3c4043')+
         icon('M12 20.5 1.5 8.5a16 16 0 0 1 21 0z',17,'#3c4043')+
-        icon('M8 5h8a1 1 0 0 1 1 1v15H7V6a1 1 0 0 1 1-1zm1 3v11h6V8zM10 2h4v3h-4z',15,'#3c4043')+
+        icon('M2 20h20L12 4z',17,'#3c4043')+
         '<span style="font:400 15px '+MONO+';color:#3c4043">'+(pct||'61%')+'</span>'+
+        icon('M8 5h8a1 1 0 0 1 1 1v15H7V6a1 1 0 0 1 1-1zm1 3v11h6V8zM10 2h4v3h-4z',15,'#3c4043')+
+        '<span style="font:400 19px '+MONO+';color:#3c4043;margin-left:4px">'+(time||'15:46')+'</span>'+
       '</div>');
     d.style.cssText='position:relative;height:34px;background:#ededed;flex:0 0 auto';
     return d;
