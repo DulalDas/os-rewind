@@ -29,7 +29,7 @@
            ['Google', 'browser'], ['Calendar', 'calendar'], ['Gmail', 'gmail'], ['Play Store', 'play'],
            ['Drive', 'drive'], ['Phone', 'phone2'], ['Chrome', 'chrome2'], ['Contacts', 'contacts'],
            ['Maps', 'maps'], ['Calendar', 'calendar2'], ['Play Movies', 'movies'], ['Files', 'downloads'],
-           [null, 'gallery'], ['Search', 'browser'], ['Messenger', 'messenger'], ['Docs', 'docs'],
+           ['Gallery', 'gallery'], ['Search', 'browser'], ['Messenger', 'messenger'], ['Docs', 'docs'],
            ['Google', 'browser'], ['Hangouts', 'hangouts'], ['Settings', 'settings'], ['Calculator', 'calculator']];
 
   var wrap = document.createElement('div');
@@ -52,9 +52,6 @@
       sp.textContent = n[0];
       sp.style.cssText = 'display:block;margin-top:3px;font-size:' + row[2] + 'px;color:' + row[3] +
         ';line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
-    } else {
-      /* the poster drew a pill here and named nothing: draw the pill, name nothing */
-      sp.style.cssText = 'display:block;margin:5px auto 0;width:' + (size - 4) + 'px;height:11px;border-radius:6px;background:#dcdcdc';
     }
     d.appendChild(sp);
     d.onclick = function (e) {
