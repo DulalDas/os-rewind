@@ -223,6 +223,24 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .lockbar button:hover{color:#d5d8dc;border-color:#3a3f47}
 .chin{position:relative;height:46px;margin:10px 0 -6px;border-radius:0 0 34px 34px;background:linear-gradient(#a6abaf,#7c8186);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
 .chin .ball{position:absolute;left:50%;top:11px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#77777a,#26262a);box-shadow:inset 0 -2px 4px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.08)}
+
+/* poster 4 (Eclair 2.0 / 2.1) geometry */
+#wsearch{left:25px;right:48px;top:76px;height:62px;border-radius:9px;background:linear-gradient(#ffffff,#e2e2e2);border:2px solid #a8a8a8;padding:0 10px 0 6px;gap:8px}
+#wsearch .gb{width:36px;height:42px;flex:0 0 36px;border-radius:4px;background:linear-gradient(#4b86dd,#2f62c4);font-size:30px;line-height:42px;font-style:italic;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#wsearch .gb .gdd{bottom:-11px;border-top-color:#2f62c4}
+#wsearch .gt{flex:1;height:42px;line-height:42px;border:1px solid #b5b5b5;border-radius:4px;background:linear-gradient(#fdfdfd,#ececec);color:#7a7a7a;font-size:22px;padding:0 10px;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+#wsearch .mic{width:30px;height:30px;flex:0 0 30px;margin:0 10px}
+.sc{width:120px;font-size:16px;line-height:1.15;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.65)}
+.sc img{width:55px;height:55px;margin:0 auto 6px}
+#tab{left:101px;right:auto;bottom:26px;margin-left:0;width:259px;height:80px;border-radius:16px;background:linear-gradient(rgba(74,74,76,.92),rgba(32,32,34,.95));border:1px solid rgba(255,255,255,.10);box-shadow:0 4px 14px rgba(0,0,0,.5);justify-content:space-around;padding:0 16px}
+#tab .dico{width:54px;height:54px;margin:0}
+#tab .tdots{position:absolute;top:50%;margin-top:-4px;padding:0}
+#tab .tdots:nth-of-type(1){left:-58px}
+#tab .tdots:nth-of-type(2){right:-58px}
+#drawer{left:30px;right:35px;top:76px;bottom:71px;z-index:30;border-radius:14px;background:linear-gradient(rgba(58,58,60,.86),rgba(38,38,40,.90));border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 26px rgba(0,0,0,.5)}
+#drawer .g{grid-template-columns:repeat(3,1fr);gap:12px 0;padding:34px 0 16px}
+.ai{font-size:20px;line-height:1.15;padding:4px 2px;text-shadow:0 1px 3px #000}
+.ai img{width:76px;height:76px;margin:0 auto 8px}
 </style>
 </head>
 <body>
@@ -252,7 +270,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div class="hint" style="display:none"></div>
-        <div id="tab"><span class="tdots"><i></i><i></i></span><img class="dico" id="dPhone" src="assets/icons/phone.png" alt=""><img class="dico" id="dGrid" src="assets/icons/dots_grid.png" alt=""><img class="dico" id="dBrowser" src="assets/icons/browser.png" alt=""><span class="tdots"><i></i><i></i></span></div>
+        <div id="tab"><span class="tdots"><i></i><i></i></span><img class="dico" id="dPhone" src="assets/icons/dockphone.png" alt=""><img class="dico" id="dGrid" src="assets/icons/dots_grid.png" alt=""><img class="dico" id="dBrowser" src="assets/icons/browser.png" alt=""><span class="tdots"><i></i><i></i></span></div>
         <div id="drawer"><div id="dtab"><b><i></i><i></i><i></i></b><span class="all">All</span></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
@@ -392,10 +410,10 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
-  HLAB=window.HLAB={};
-  [['phone',18,566],['calculator',138,566],['shotpoints',258,566],['market',378,566]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+  HLAB=window.HLAB={phone:['Dialer','ডায়ালার'],calculator:['Calculator','ক্যালকুলেটর'],shotpoints:['ShopSavvy','শপস্যাভি'],market:['Market','মার্কেট']};
+  [['phone',2,501],['calculator',84,501],['shotpoints',181,501],['market',284,501]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';['browser','calculator','calendar','camera','clock','gallery','maps','market','phone','settings','youtube','messaging'].forEach(id=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');openApp(id);};g.appendChild(d);});}
+  const DL={phone:['Phone','ফোন']};const g=$('dg');g.innerHTML='';['browser','calculator','calendar','camera','clock','gallery','maps','market','phone','settings','youtube'].forEach(id=>{const a=APPS.find(z=>z[0]===id)||[id,id];const d=document.createElement('div');d.className='ai';const dl=DL[id]||HLAB[id];d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(dl?(S.lang==='bn'?dl[1]:dl[0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');openApp(id);};g.appendChild(d);});}
 $('tab').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('drawer-open');snd('tick');};
 $('dtab').onclick=()=>{$('drawer').classList.remove('open');$('home').classList.remove('drawer-open');};
 $('dPhone').onclick=e=>{e.stopPropagation();snd('tick');openApp('phone');};
