@@ -1064,6 +1064,14 @@ init();
     d.className='mh'; d.textContent=txt; hm.appendChild(d);
   }
   lab(-3,672,'Google'); lab(355,672,'Play Store');
+  /* the poster's page dots, drawn over the wallpaper's smudged copies */
+  var dt=document.createElement('div');
+  dt.style.cssText='position:absolute;left:0;right:0;top:694px;height:22px;display:flex;align-items:center;justify-content:center;gap:9px;pointer-events:none;z-index:20';
+  dt.className='mh';
+  dt.innerHTML='<i style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.62);display:block"></i>'+
+               '<i style="width:12px;height:12px;border-radius:50%;background:#fff;display:block"></i>'+
+               '<i style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.62);display:block"></i>';
+  hm.appendChild(dt);
   hot(hm,20,44,440,58,function(){openApp('browser');},'Google');
   hot(hm,20,588,86,90,function(){openApp('googleapp');},'Google');
   hot(hm,378,588,86,90,function(){openApp('play');},'Play Store');
