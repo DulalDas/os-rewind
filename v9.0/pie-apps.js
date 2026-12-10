@@ -245,7 +245,7 @@
     strack.style.cssText='position:absolute;left:0;top:2px;width:39px;height:20px;border-radius:10px;'+
       'background:#c6dbfa;transition:background .15s';
     var sthumb=el('div',null,'');
-    sthumb.style.cssText='position:absolute;top:0;left:14px;width:23px;height:23px;border-radius:50%;'+
+    sthumb.style.cssText='position:absolute;top:1px;left:16px;width:23px;height:23px;border-radius:50%;'+
       'background:#1d70e1;box-shadow:0 1px 2px rgba(0,0,0,.28);transition:left .15s,background .15s';
     sw.appendChild(strack);sw.appendChild(sthumb);
     var swOn=true;
@@ -254,7 +254,7 @@
       swOn=!swOn;
       strack.style.background=swOn?'#c6dbfa':'#e0e0e0';
       sthumb.style.background=swOn?'#1d70e1':'#8f8f8f';
-      sthumb.style.left=swOn?'14px':'2px';
+      sthumb.style.left=swOn?'16px':'0px';
       toast(swOn?'Turn on automatically on':'Turn on automatically off');
     };
     var r=el('div',null,'<div style="flex:1;font:400 20px '+MONO+';color:'+INK+'">Turn on automatically</div>');
