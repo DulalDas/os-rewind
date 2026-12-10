@@ -153,3 +153,9 @@ These are offline reconstructions and sample data, not a claim of full app funct
 Calendar no longer opens the inherited December 2011 screen. It starts in September 2019, with sample events and working Schedule and Month views. The dark palette and the names of the views follow the May 2019 app: https://9to5google.com/2019/05/20/google-calendar-dark-mode/. The exhibit simplifies navigation and provides no account or sync.
 
 Play Movies & TV no longer opens the legacy local video list. Its museum catalog uses fictional titles, with the pre-Google-TV Home, Library and Watchlist navigation taken from https://9to5google.com/2018/03/12/google-play-movies-bottom-bar-redesign/. The 2019 release record is https://digital-overload.com/2019/07/24/google-play-movies-tv-4-14-18-update-introduces-new-user-interface-changes-for-easier-navigation/. Saving is in memory for the open screen only. Nothing can be streamed, rented or bought.
+
+## Gmail, Play Store and Drive
+
+- Gmail reflects the September 2019 Android dark theme and search-led inbox: https://workspaceupdates.googleblog.com/2019/09/dark-theme-android-ios.html. Mail is fictional and the composer can save only an in-memory sample draft.
+- Play Store's 2019 bottom navigation separates Games and Apps: https://android-developers.googleblog.com/2019/08/the-google-play-stores-visual-refresh.html. The catalog is fictional and has no installing, purchasing or streaming.
+- Drive's 2019 Material design moves Home, Starred, Shared and Files to a bottom bar: https://9to5google.com/2019/04/08/google-drive-material-theme-dark-mode/. Stars are held only for the open screen.

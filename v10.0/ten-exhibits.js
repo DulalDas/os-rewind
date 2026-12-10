@@ -73,6 +73,46 @@
     gallery(0);
   };
 
+  /* 2019 Gmail, Drive, and Play Store navigation, using offline museum samples. */
+  B.gmail=function(b){
+    var s=screen(b,'Gmail'),q=textField('Search mail'),folder=0;
+    var messages=[['Museum team','Android 10 exhibit','The new app screens are ready to review.','Sep 24'],['Alex','Poster references','The reference images are in the exhibit archive.','Sep 19'],['Sam','Welcome to the museum','This inbox contains fictional messages.','Sep 3']];
+    var saved=[];
+    s.bar.replaceChildren(btn('☰',function(){folder=folder?0:1;inbox();}),q);
+    q.oninput=inbox;
+    function inbox(){s.body.replaceChildren();cap(s.body,folder?'Drafts · local samples':'Primary · sample inbox');
+      var data=(folder?saved:messages).filter(function(m){return m.join(' ').toLowerCase().includes(q.value.toLowerCase());});
+      if(!data.length)cap(s.body,'No matching mail.');
+      data.forEach(function(m){row(s.body,m[0]+' · '+m[3],m[1]+' — '+m[2],function(){detail(m);});});
+      var composeBtn=btn('+',compose,'rwfab');composeBtn.setAttribute('aria-label','Compose');s.body.append(composeBtn);back=function(){show('home');};}
+    function detail(m){s.body.replaceChildren();var a=node('article');a.append(node('h2',m[1]),node('small',m[0]+' · '+m[3]),node('p',m[2]),btn('Back to mail',inbox));s.body.append(a);back=inbox;}
+    function compose(){s.body.replaceChildren();var a=node('article'),subject=textField('Subject'),text=textField('Message');a.append(node('h2','New draft'),subject,node('p'),text,node('p'),btn('Save draft',function(){if(!subject.value&&!text.value)return;saved.unshift(['Me',subject.value||'(No subject)',text.value,'Draft']);folder=1;q.value='';inbox();}),btn('Discard',inbox));s.body.append(a);cap(s.body,'Nothing is sent. Drafts are held only while this screen is open.');back=inbox;}
+    inbox();
+  };
+
+  B.drive=function(b){
+    var s=screen(b,'Drive'),q=textField('Search Drive'),mode=0;
+    var files=[['Museum checklist','Document',true,false],['Exhibit posters','Folder',false,true],['Device inventory','Spreadsheet',false,false]];
+    s.bar.replaceChildren(q);q.oninput=function(){list(mode);};
+    function list(k){mode=k;s.body.replaceChildren();cap(s.body,'Google Drive · sample files');var data=files.filter(function(f){return (k===1?f[2]:k===2?f[3]:true)&&f[0].toLowerCase().includes(q.value.toLowerCase());});
+      if(!data.length)cap(s.body,'No matching files.');data.forEach(function(f){row(s.body,f[0],f[1],function(){details(f);});});
+      bottomTabs(s,['Home','Starred','Shared','Files'],k,list);back=function(){show('home');};}
+    function details(f){s.body.replaceChildren();var a=node('article');a.append(node('h2',f[0]),node('p',f[1]+' · Offline sample'),btn(f[2]?'Remove star':'Star file',function(){f[2]=!f[2];details(f);}),btn('Back to files',function(){list(mode);}));s.body.append(a);back=function(){list(mode);};}
+    list(0);
+  };
+
+  B.play=function(b){
+    var s=screen(b,'Google Play'),q=textField('Search Google Play'),mode=0;
+    var names=['Games','Apps','Movies & TV','Books'];
+    var picks=[[['Grid puzzle','Puzzle'],['Retro racer','Racing']],[['Note Pad','Productivity'],['Field Guide','Reference']],[['The Red Planet','Science fiction']],[['The Museum Guide','Nonfiction']]];
+    s.bar.replaceChildren(q);q.oninput=function(){list(mode);};
+    function list(k){mode=k;s.body.replaceChildren();cap(s.body,'Google Play · offline sample catalog');
+      var hit=picks[k].filter(function(d){return d[0].toLowerCase().includes(q.value.toLowerCase());});if(!hit.length)cap(s.body,'No matching items.');
+      hit.forEach(function(d){row(s.body,d[0],d[1],function(){s.body.replaceChildren();var a=node('article');a.append(node('h2',d[0]),node('p',d[1]+' · Museum listing'),node('small','This sample cannot install, purchase, or stream content.'),btn('Back to '+names[k],function(){list(k);}));s.body.append(a);back=function(){list(k);};});});
+      bottomTabs(s,names,k,list);back=function(){show('home');};}
+    list(0);
+  };
+
   /* Google Calendar dark theme (May 2019) and Play Movies' Home/Library/Watchlist. */
   B.calendar=function(b){
     var s=screen(b,'Calendar'), month=8,year=2019,mode=0,selected=3;
