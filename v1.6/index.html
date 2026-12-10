@@ -15,8 +15,9 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .foot{color:#4a5360;font-size:11px;text-align:center;max-width:380px;line-height:1.5}.foot a{color:#6b7a8c}
 
 /* phone body */
-.phone{width:min(390px,96vw);background:linear-gradient(160deg,#d8d5cf,#b0ada5 45%,#c2bfb7);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
+.phone{width:min(390px,96vw);background:linear-gradient(160deg,#4a4a4c,#2a2a2c 45%,#1c1c1e);border-radius:34px 34px 46px 46px;padding:20px 14px 16px;
   box-shadow:0 30px 70px rgba(0,0,0,.75),0 2px 0 #4a4e55 inset,0 -3px 8px rgba(0,0,0,.6) inset,0 0 0 1px #08090a;position:relative}
+.brand{text-align:center;color:#8d8f94;font-size:15px;letter-spacing:3px;font-weight:700;margin:-4px 0 6px}
 .speaker{width:70px;height:6px;border-radius:3px;background:linear-gradient(#050506,#1b1d20);box-shadow:0 1px 0 rgba(255,255,255,.12);margin:0 auto 12px}
 .screen{position:relative;width:100%;aspect-ratio:2/3;background:#000;border-radius:4px;overflow:hidden;border:3px solid #050506;box-shadow:0 0 0 1px #2d3036}
 .glare{position:absolute;inset:0;pointer-events:none;z-index:90;background:linear-gradient(115deg,rgba(255,255,255,.08),rgba(255,255,255,0) 36%)}
@@ -25,6 +26,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .key{flex:1;height:34px;border:1px solid #0b0c0e;border-radius:17px;cursor:pointer;font-family:inherit;font-size:10.5px;letter-spacing:.8px;color:#cfd3d8;
   background:linear-gradient(#4a4e55,#23262a);box-shadow:0 2px 0 #060708,0 1px 0 rgba(255,255,255,.12) inset}
 .key:active{transform:translateY(2px);box-shadow:none}
+.key.glyph{font-size:17px;line-height:1}
 .key.call{background:linear-gradient(#5aa63a,#2d6a17);color:#eaffdc}.key.end{background:linear-gradient(#b04a4a,#6d1d1d);color:#ffe3e3}
 
 /* 480x720 canvas */
@@ -47,21 +49,24 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 /* lock */
 #lock .dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45))}
 #lock .time{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:92px;font-weight:700;text-shadow:0 2px 6px #000}
+#lock .chg{position:absolute;top:232px;left:0;right:0;text-align:center;font-size:22px;color:#cfd8e2;text-shadow:0 1px 3px #000}
 #lock .date{position:absolute;top:185px;left:0;right:0;text-align:center;font-size:28px;text-shadow:0 1px 4px #000}
-#lock .car{position:absolute;top:240px;left:0;right:0;text-align:center;font-size:22px;color:#ddd}
+#lock .car{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:22px;color:#dfe6ee;text-shadow:0 1px 3px #000}
 #lock .slider{position:absolute;left:24px;right:24px;bottom:70px;height:110px;border-radius:16px;background:linear-gradient(rgba(60,60,60,.85),rgba(15,15,15,.9));border:2px solid #666;overflow:hidden}
 #lock .slider .txt{position:absolute;left:130px;right:0;top:0;bottom:0;display:flex;align-items:center;font-size:26px;color:#ddd}
-#lock .knob{position:absolute;left:10px;top:10px;width:90px;height:86px;border-radius:12px;background:linear-gradient(#8bd24a,#3f7a18);border:2px solid #1f4a0a;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
-#lock .knob img{width:54px;height:54px}
-#lock .emg{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:22px;color:#bbb}
+#lock .knob{position:absolute;left:8px;top:8px;width:56px;height:56px;border-radius:8px;background:linear-gradient(#fbfbfb,#cfcfcf);border:1px solid #8b8b8b;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+#lock .knob img{width:34px;height:34px}
+#lock .emg{display:none}
 
 /* home */
 #home .hint{position:absolute;bottom:56px;width:100%;text-align:center;font-size:20px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
 .sc{position:absolute;width:120px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000;font-size:20px}
 .sc img{width:72px;height:72px;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
 /* google search widget (era look, text only) */
-#wsearch{position:absolute;left:14px;right:14px;top:46px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-#wsearch .gl{font-weight:700;font-size:26px;letter-spacing:-1px}
+#wsearch{position:absolute;left:26px;right:26px;top:96px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#wsearch .gb{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#3a6fd8;color:#fff;font-weight:700;font-size:26px;line-height:36px;text-align:center;font-style:italic}
+#wsearch .gt{color:#5f5f5f;font-size:22px}
+#wsearch .mic{width:24px;height:24px;flex:0 0 24px;margin-left:auto}
 #wsearch .gl b:nth-child(1){color:#3366cc}#wsearch .gl b:nth-child(2){color:#dc3912}#wsearch .gl b:nth-child(3){color:#ff9900}#wsearch .gl b:nth-child(4){color:#3366cc}#wsearch .gl b:nth-child(5){color:#109618}#wsearch .gl b:nth-child(6){color:#dc3912}
 #wsearch .ph{color:#8a8a8a;font-size:22px;flex:1}
 #wsearch img{width:34px;height:34px}
@@ -71,11 +76,12 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .aclock .hH,.aclock .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
 #tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
 #tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
-#drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:rgba(0,0,0,.97);z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
-#drawer.open{transform:translateY(0)}
-#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0}
-.ai{text-align:center;cursor:pointer;font-size:20px;text-shadow:0 1px 2px #000}.ai img{width:84px;height:84px;display:block;margin:0 auto 2px;transition:transform .12s}.ai:active img{transform:scale(.88)}
-#dtab{position:absolute;left:50%;top:0;margin-left:-48px;width:96px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#drawer{position:absolute;left:0;right:0;top:26px;bottom:0;background:#0a0a0a;display:none;z-index:8}
+#drawer.open{display:block;transform:none}
+#drawer .g{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 0;padding:70px 0 10px}
+.ai{text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 2px #000;cursor:pointer;padding:6px 2px}.ai img{width:58px;height:58px;display:block;margin:0 auto 5px}.ai:active img{transform:scale(.88)}
+#dtab{position:absolute;left:0;right:0;top:0;height:56px;background:linear-gradient(#e4e4e4,#b4b4b4);border-bottom:1px solid #6f6f6f;display:flex;align-items:center;padding:0 18px;cursor:pointer;color:#222;font-size:22px}
+#dtab b{display:none}#dtab .all{font-weight:700;color:#1d1d1d}
 #dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
 /* home menus (long-press / MENU key) */
 .hmenu{position:absolute;left:36px;right:36px;bottom:110px;background:rgba(30,30,30,.97);border:2px solid #7a7a7a;border-radius:12px;z-index:45;display:none;overflow:hidden}
@@ -105,12 +111,12 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .fld{background:#fff;color:#000;border:2px solid #888;border-radius:6px;font-family:inherit;font-size:26px;padding:10px 12px;outline:none}
 
 /* power control widget (Donut) */
-#wpow{position:absolute;left:14px;right:14px;bottom:110px;height:64px;border-radius:8px;background:linear-gradient(#3c3c3c,#1c1c1c);border:2px solid #555;display:none;z-index:5}
-#wpow .pw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:#888;cursor:pointer;border-right:1px solid #333}
+#wpow{position:absolute;left:24px;right:24px;top:186px;height:76px;border-radius:8px;background:linear-gradient(#3c3c3c,#1c1c1c);border:2px solid #555;display:none;z-index:5;align-items:center}
+#wpow .pw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-right:1px solid #333;height:100%}
 #wpow .pw:last-child{border-right:none}
 #wpow .pw.on{color:#b6e38a}
-#wpow .pw i{width:12px;height:12px;border-radius:50%;background:#444;margin-bottom:5px}
-#wpow .pw.on i{background:#8cc63f;box-shadow:0 0 8px #8cc63f}
+#wpow .pw img{width:24px;height:24px;filter:grayscale(1) brightness(.55)}
+#wpow .pw.on img{filter:none}
 /* on-screen keyboard (Cupcake introduced it) */
 .osk{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#424242,#1e1e1e);padding:8px 6px 10px;z-index:12;border-top:2px solid #000}
 .osk .kr{display:flex;gap:5px;justify-content:center;margin:5px 0}
@@ -197,24 +203,25 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
 <div class="phone">
   <div class="speaker"></div>
+  <div class="brand">htc</div>
   <div class="screen" id="screen">
     <div id="cv">
       <div class="layer on" id="boot"><div id="boothint" onclick="document.getElementById('kEnd').click()">Press POWER or tap here to continue</div><svg viewBox="0 0 256 64"><defs><mask id="bm"><image href="assets/boot/android-logo-mask.png" width="256" height="64"/></mask><linearGradient id="bg1" x1="0" y1="0" x2="0.5" y2="0"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#2a2a2a"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="1.1s" repeatCount="indefinite"/></linearGradient></defs><image href="assets/boot/android-logo-mask.png" width="256" height="64" opacity=".18"/><rect width="256" height="64" fill="url(#bg1)" mask="url(#bm)"/></svg></div>
       <div class="layer" id="lock">
         <div class="bg" id="lockbg"></div><div class="dim"></div>
-        <div class="time" id="lt">9:41</div><div class="date" id="ld"></div><div class="car" data-i="car">OS Rewind Wireless</div>
-        <div class="slider" id="sl"><div class="knob" id="kn"><img src="assets/fw/ic_lock_idle_lock.png" alt=""></div><div class="txt" data-i="slide">Slide to unlock</div></div>
+        <div class="time" id="lt">9:41</div><div class="date" id="ldx">Sat, Oct 17, 2009</div><div class="chg">Charging: 90%</div><div class="car" data-i="car">Carrier Hanner</div>
+        <div class="slider" id="sl"><div class="knob" id="kn"><img src="assets/icons/lock_glyph.png" alt=""></div><div class="txt">Sliding unlock bar</div></div>
         <div class="emg" data-i="emg">Emergency call</div>
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><span class="ph" data-i="searchhint">Search</span><img src="assets/fw/ic_menu_search.png" alt=""></div>
+        <div id="wsearch"><span class="gb">g</span><span class="gt">Quick Search Box</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
         <div class="aclock" id="wclock" style="left:286px;top:108px;width:170px;height:170px"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
         <div id="shortcuts"></div>
         <div id="wpow"></div>
-        <div class="hint" data-i="hint">Tap the tab below for all applications</div>
+        <div class="hint" style="display:none"></div>
         <div id="tab"><i></i><i></i><i></i></div>
-        <div id="drawer"><div id="dtab"><i></i><i></i><i></i></div><div class="g" id="dg"></div></div>
+        <div id="drawer"><div id="dtab"><b><i></i><i></i><i></i></b><span class="all">All</span></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
@@ -227,7 +234,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
   </div>
 
   <div class="keys">
-    <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
+    <button class="key glyph" id="kBack">&#8617;</button><button class="key glyph" id="kMenu">&#9776;</button><button class="key glyph" id="kHome">&#8962;</button><button class="key glyph" id="kSearch">&#128269;</button><button class="key glyph end" id="kEnd">&#9211;</button>
   </div>
 </div>
 <div class="devname">OS Rewind Hero &middot; Android 1.6</div>
@@ -236,7 +243,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v16a';
-let S={wall:3,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
+var HLAB={};let S={wall:0,lang:'en',msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};
 try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
 const WP=[['default','Lake'],['canyon','Canyon'],['bentgrass','Grass'],['goldengate','Coast'],['grass','Blades'],['leaves','Leaves'],['jellyfish','Jellyfish'],['monumentvalley','Valley'],['electric','Electric'],['despair','Despair']];
@@ -251,13 +258,13 @@ function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWid
 addEventListener('resize',fit);
 
 /* i18n */
-const T={en:{car:'OS Rewind Wireless',slide:'Slide to unlock',emg:'Emergency call',hint:'Tap the tab below for all applications',notifs:'Notifications',clear:'Clear notifications',
+const T={en:{car:'Carrier Hanner',slide:'Slide to unlock',emg:'Emergency call',hint:'Tap the tab below for all applications',notifs:'Notifications',clear:'Clear notifications',
  egg:'You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.',welcome:'Welcome to 2009',welcomesub:'Android 1.6 Donut is running.',none:'No notifications',na:'Not available in this museum',
  ringing:'Alarm',saved:'Picture saved',calling:'Calling...',end:'End',call:'Call',send:'Send',go:'Go',setalarm:'Set alarm',reset:'Phone reset. Restarting...',
  reply:'Nice! Call me later :)',hi:'Hi! Trying out this new phone thing',net:'The museum has no internet. In 2008 this page would crawl in over 3G.',
  tapsleft:'{n} more taps to the launch pad',searchhint:'Search',addhome:'Add to Home screen',shortcuts:'Shortcuts',widgets:'Widgets',wallpapers:'Wallpapers',
  analog:'Analog clock',search:'Search',settings:'Settings',newmsg:'New message',me:'Me',menu:'Add',copied:'Text copied',vidsaved:'Video saved',power:'Power control',listening:'Listening...',silent:'Slide for sound off'},
- bn:{car:'ওএস রিওইন্ড ওয়্যারলেস',slide:'আনলক করতে স্লাইড করো',emg:'জরুরি কল',hint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',notifs:'নোটিফিকেশন',clear:'নোটিফিকেশন মুছো',
+ bn:{car:'Carrier Hanner',slide:'আনলক করতে স্লাইড করো',emg:'জরুরি কল',hint:'সব অ্যাপের জন্য নিচের ট্যাবে চাপ দাও',notifs:'নোটিফিকেশন',clear:'নোটিফিকেশন মুছো',
  egg:'লঞ্চ প্যাড খুঁজে পেয়েছ!<br>একদম শূন্য থেকে বানানো।<br>ফিরতে যেকোনো জায়গায় চাপ দাও।',welcome:'২০০৯ এ স্বাগতম',welcomesub:'Android 1.6 চলছে।',none:'কোনো নোটিফিকেশন নেই',na:'এই মিউজিয়ামে নেই',
  ringing:'অ্যালার্ম',saved:'ছবি সেভ হয়েছে',calling:'কল হচ্ছে...',end:'শেষ',call:'কল',send:'পাঠাও',go:'যাও',setalarm:'অ্যালার্ম দাও',reset:'ফোন রিসেট। আবার চালু হচ্ছে...',
  reply:'সুন্দর! পরে ফোন করিস :)',hi:'হাই! নতুন ফোনটা ট্রাই করছি',net:'মিউজিয়ামে ইন্টারনেট নেই। ২০০৮ এ এই পেজ ৩জিতে ধীরে আসত।',tapsleft:'লঞ্চ প্যাড থেকে আর {n} ট্যাপ',
@@ -266,7 +273,7 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Dialer','ডায়ালার'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['maps','Maps','ম্যাপ'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
+const APPS=[['market','Android Market','অ্যান্ড্রয়েড মার্কেট'],['gmail','Gmail','জিমেইল'],['camcorder','Camcorder','ক্যামকর্ডার'],['speechrec','Speech Recorder','স্পিচ রেকর্ডার'],['voicesearch','Voice Search','ভয়েস সার্চ'],['phone','Dialer','ডায়ালার'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['maps','Maps','ম্যাপ'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Pictures','ছবি'],['settings','Settings','সেটিংস']];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -278,7 +285,7 @@ const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
   $('st').textContent=hm+' '+ap;$('lt').textContent=hm;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
+  const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();if($('ld'))$('ld').textContent=ds;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
   const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
@@ -328,19 +335,21 @@ $('home').addEventListener('pointerdown',e=>{if(e.target.closest('.sc,#tab,#draw
 $('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='home'){$('drawer').classList.remove('open');hmenu(false);}};
 $('kBack').onclick=()=>{if($('hmenu').classList.contains('open')){hmenu(false);return;}
   if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))$('drawer').classList.remove('open');};
+$('kSearch').onclick=()=>{snd('tick');openApp('browser');};
 $('kEnd').onclick=()=>{save();show('lock');};
-$('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
+if($('kCall'))$('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
 $('egg').onclick=()=>show('home');
 $('wsearch').onclick=()=>{snd('tick');openApp('browser');};
-function buildPower(){const w=$('wpow');if(!w)return;w.innerHTML='';[['wifi','Wi-Fi'],['bt','Bluetooth'],['gps','GPS'],['sync','Sync'],['br','Bright']].forEach(([k,lb])=>{const d=el('div','pw'+(S.pw&&S.pw[k]?' on':''),'<i></i>'+lb);d.onclick=()=>{S.pw[k]=S.pw[k]?0:1;save();snd('tick');buildPower();};w.appendChild(d);});}
+function buildPower(){const w=$('wpow');if(!w)return;w.innerHTML='';[['wifi','Wi-Fi'],['bt','Bluetooth'],['gps','GPS'],['sync','Sync'],['br','Bright']].forEach(([k,lb])=>{const d=el('div','pw'+(S.pw&&S.pw[k]?' on':''),'<img src="assets/icons/pw_'+k+'.png" alt="">');d.title=lb;d.onclick=()=>{S.pw[k]=S.pw[k]?0:1;save();snd('tick');buildPower();};w.appendChild(d);});}
 function placeWidget(){$('wclock').style.display=S.wclock?'block':'none';if($('wpow')){$('wpow').style.display=S.wpower?'flex':'none';buildPower();}}
 $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 
 /* home + drawer */
 function build(){const s=$('shortcuts');s.innerHTML='';
-  [['phone',10,486],['contacts',130,486],['browser',260,486],['messaging',24,330]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
+  HLAB=window.HLAB={market:['Market','\u09ae\u09be\u09b0\u09cd\u0995\u09c7\u099f'],gallery:['Gallery','\u0997\u09cd\u09af\u09be\u09b2\u09be\u09b0\u09bf']};
+  [['market',20,560],['browser',180,560],['camera',340,560]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
+  const g=$('dg');g.innerHTML='';['market','camcorder','gallery','speechrec','voicesearch','settings','gmail'].forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});}
 $('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
 function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
 
@@ -415,6 +424,18 @@ B.gallery=b=>{const g=el('div','gal');const all=WP.map((w,i)=>i).concat(S.shots)
 B.maps=b=>{const n=S.lang==='bn'?'অফলাইন ম্যাপ। এই পুনর্নির্মাণে ম্যাপ ডেটা নেই।':'Offline map. This reconstruction has no map data.';
   b.innerHTML='<img src="assets/apps/mapview.png" style="width:100%;display:block" alt=""><div style="padding:16px 18px;font-size:20px;color:#d8d8d8;line-height:1.45">'+n+'</div>';};
 
+B.market=b=>{const rows=[['Barcode Scanner','Free','1.9 MB'],['Bubble','Free','0.4 MB'],['Ringdroid','Free','0.6 MB'],['TuneWiki','Free','2.1 MB']];
+  b.appendChild(el('div','sect','Apps \u00b7 Top free'));
+  rows.forEach(([n,pr,sz])=>{const r=el('div','row','<img src="assets/icons/market.png" alt=""><div>'+n+'<small>'+pr+' \u00b7 '+sz+'</small></div>');r.onclick=()=>toast(t('na'));b.appendChild(r);});};
+B.gmail=b=>{const rows=[['Play Store','Your app is ready','9:41'],['Rafi','Re: photos from Sunday','8:12'],['T-Mobile','Your bill is ready','Jul 2']];
+  rows.forEach(([w,sj,tm])=>{const r=el('div','row','<img src="assets/icons/gmail.png" alt=""><div>'+w+'<small>'+sj+'</small></div><small style="margin-left:auto">'+tm+'</small>');r.onclick=()=>toast(t('na'));b.appendChild(r);});};
+B.camcorder=b=>{const c=el('div','cam');c.style.backgroundImage='url("'+wpu(S.wall)+'")';c.appendChild(el('div','vf'));
+  const rec=el('div','','&#9679; REC');rec.style.cssText='position:absolute;top:16px;left:16px;color:#f44;font-size:26px';c.appendChild(rec);
+  const sh=el('div','sh');const bt=el('button');bt.onclick=()=>{snd('cam');toast(t('vidsaved'));};sh.appendChild(bt);b.append(c,sh);};
+B.speechrec=b=>{const w=el('div','al','<div style="font-size:26px;margin:40px 0 20px">Speech Recorder</div>');
+  const r=el('button','btn g','Record');r.style.cssText='margin:0 auto;display:block';r.onclick=()=>{snd('tick');toast(t('na'));};w.appendChild(r);b.appendChild(w);};
+B.voicesearch=b=>{const w=el('div','al','<div style="font-size:26px;margin:60px 0 20px">Speak now</div><div style="font-size:60px;color:#7ab">&#127908;</div>');
+  const r=el('button','btn','Try again');r.style.cssText='margin:30px auto;display:block';r.onclick=()=>toast(t('na'));w.appendChild(r);b.appendChild(w);};
 B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
   const na=()=>toast(t('na'));const bn=S.lang==='bn';
   R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
@@ -426,7 +447,7 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
   function sub(w){b.innerHTML='';back=()=>openApp('settings');
     if(w==='wall'){$('at').textContent=bn?'ওয়ালপেপার':'Wallpaper';const g=el('div','wp');WP.forEach((x,i)=>{const d=el('div',S.wall===i?'s':'');d.style.backgroundImage='url("'+wpu(i)+'")';d.onclick=()=>{S.wall=i;save();wall();sub('wall');};g.appendChild(d);});b.appendChild(g);}
     if(w==='lang'){$('at').textContent=bn?'ভাষা বাছাই':'Select language';[['en','English'],['bn','বাংলা']].forEach(([c,n])=>{const r=el('div','row',n+(S.lang===c?' &#10003;':''));r.onclick=()=>{S.lang=c;save();i18n();build();rn();openApp('settings');};b.appendChild(r);});}
-    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:false,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
+    if(w==='priv'){$('at').textContent=bn?'প্রাইভেসি':'Privacy';const r=el('div','row',bn?'ফ্যাক্টরি ডেটা রিসেট':'Factory data reset');r.onclick=()=>{S={wall:3,lang:S.lang,msgs:null,shots:[],alarm:null,greeted:false,wclock:false,vids:[],wpower:true,silent:false,pw:{wifi:1,bt:0,gps:1,sync:1,br:1}};save();wall();placeWidget();toast(t('reset'),2400);setTimeout(boot,900);};b.appendChild(r);}
     if(w==='batt'){$('at').textContent=bn?'ব্যাটারি ব্যবহার':'Battery use';[[bn?'স্ক্রিন':'Screen',64],[bn?'সেল স্ট্যান্ডবাই':'Cell standby',18],[bn?'ফোন আইডল':'Phone idle',10],['Android System',8]].forEach(([nm2,p])=>{const r=el('div','row','<div style="flex:1">'+nm2+'<div style="height:12px;background:#222;border-radius:6px;margin-top:8px"><div style="height:12px;width:'+p+'%;background:#8cc63f;border-radius:6px"></div></div></div><span style="margin-left:14px">'+p+'%</span>');r.style.cursor='default';b.appendChild(r);});}
     if(w==='about'){$('at').textContent=bn?'ফোন সম্পর্কে':'About phone';let taps=0;
       const rows=[[bn?'মডেল':'Model','OS Rewind Hero'],[bn?'Android ভার্সন':'Android version','1.6'],[bn?'বিল্ড':'Build number','donut-2009'],[bn?'কার্নেল':'Kernel version','2.6.29'],['Baseband','n/a']];
