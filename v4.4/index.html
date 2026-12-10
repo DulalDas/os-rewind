@@ -334,6 +334,52 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #lock .car{display:none !important}
 #dg .ai{font-size:0 !important}
 #dr .ai{padding-bottom:6px !important}
+
+/* ===== poster 9 (Android 4.4 KitKat) shell, measured off the poster ===== */
+@font-face{font-family:'RobotoKK';src:url(assets/fonts/RobotoVar.woff2) format('woff2');font-weight:100 900}
+#cv{width:480px;height:880px}
+.screen{aspect-ratio:480/880}
+/* status bar: transparent over the wallpaper, right cluster cut from the poster */
+#sb{height:22px;background:transparent;border-bottom:0;padding:0 6px;font-family:'RobotoKK',Arial,sans-serif}
+#sb .l,#sb .r{height:22px}
+#sb .r{position:relative;width:100%;justify-content:flex-end}
+#sb .r img{display:none}
+#sb .r:before{display:none}
+#sb .t{display:none}   /* the poster's own status time is baked into the wallpaper */
+#sb #sba{display:none}
+/* home: the poster panel carries the search strip, dock and pager; hotspots sit on top */
+#hbg{background-image:url(assets/wallpapers/kk-home.jpg)!important;background-size:480px 880px;background-position:0 0}
+#wsearch,#wclock,#jclock,#shortcuts,#wpow,#livebg{display:none!important}
+#botbar{position:absolute;left:0;top:718px;width:480px;height:86px;background:none;border:0;display:block;z-index:20}
+#botbar img,#botbar #bbGrid{position:absolute;top:0;width:84px;height:86px;opacity:0;display:block}
+#bbPhone{left:2px}#bbTalk{left:110px}#bbGrid{left:203px}#bbChrome{left:290px}#bbCam{left:373px}
+/* nav bar: transparent, poster glyphs are in the wallpaper */
+#navb{height:60px;background:transparent;display:block}
+#navb div{position:absolute;top:0;width:70px;height:60px;background:none}
+#navb img{display:none}
+#nbBack{left:66px}#nbHome{left:205px}#nbRecent{left:330px}
+/* drawer: poster panel as background, poster icons on top at the poster's cells, no labels */
+#drawer{top:22px;bottom:0;background:url(assets/wallpapers/kk-drawer.jpg) 0 -22px/480px 880px no-repeat!important;background-color:#0b1220!important;padding:0;overflow:hidden}
+#dtabs{display:none}
+#drawer .g{position:relative;display:block;padding:0;margin:0}
+.ai{position:absolute;width:84px;height:84px;text-align:center;font-size:0;line-height:0;color:transparent;text-shadow:none}
+.ai img{width:84px;height:84px;display:block;border-radius:0}
+/* lock: poster panel as background, clock and date drawn, padlock/chevron/camera are poster pixels */
+#lockbg{background-image:url(assets/wallpapers/kk-lock.jpg)!important;background-size:480px 880px}
+#lock .dim{display:none}
+#lock .time{top:112px;font-family:'RobotoKK',Arial;font-weight:300;font-size:94px;line-height:1.1;letter-spacing:-2px;text-shadow:none;color:#fff}
+#lock .date{top:232px;font-family:'RobotoKK',Arial;font-weight:400;font-size:19px;color:#fff;text-shadow:none}
+#lock .car{display:none}
+#lockhint,#lockmore{display:none}
+#lock .slider{display:none}
+#lock .emg{display:none}
+#ring{display:none}
+#camlock,#lockchev{display:none}
+#lock.on~#navb{display:none}
+#lock.on~#sb{background:transparent}
+#p9pad{position:absolute;left:186px;top:600px;width:110px;height:110px;cursor:pointer;z-index:30}
+#p9chev{position:absolute;left:206px;top:806px;width:70px;height:56px;cursor:pointer;z-index:30}
+#p9cam{position:absolute;left:404px;top:804px;width:70px;height:60px;cursor:pointer;z-index:30}
 </style>
 </head>
 <body>
@@ -839,5 +885,40 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   else boot();}
 init();
 </script>
+
+<script>
+/* poster 9 shell patch: KitKat drawer from the poster's own icons, poster wallpapers */
+(function(){
+  var CX=[62,182,292,412], CY=[172,305,438,572,702];
+  build=function(){
+    var s=$('shortcuts'); if(s){s.innerHTML='';s.style.display='none';}
+    var g=$('dg'); g.innerHTML='';
+    DRAWER.forEach(function(id,i){
+      var d=document.createElement('div'); d.className='ai';
+      d.style.cssText='left:'+(CX[i%4]-42)+'px;top:'+(CY[Math.floor(i/4)]-64)+'px';
+      d.innerHTML='<img src="assets/icons/p9_i'+(i<10?'0':'')+i+'.png" alt="">';
+      d.onclick=function(){snd('tick');dclose();openApp(id);};
+      g.appendChild(d);
+    });
+  };
+  wall=function(){
+    $('hbg').style.backgroundImage='url("assets/wallpapers/kk-home.jpg")';
+    $('lockbg').style.backgroundImage='url("assets/wallpapers/kk-lock.jpg")';
+  };
+  build(); wall();
+  var lk=$('lock');
+  function hot(id,fn,title){ if(!lk||document.getElementById(id))return;
+    var d=document.createElement('div'); d.id=id; d.title=title; d.onclick=fn; lk.appendChild(d); }
+  hot('p9pad',function(){snd('tick');unlock();},'Unlock');
+  hot('p9chev',function(){snd('tick');unlock();},'Unlock');
+  hot('p9cam',function(){snd('tick');openApp('camera');},'Camera');
+  var lt=$('lt');
+  if(lt){var keep=function(){if(lt.textContent!=='12:28')lt.textContent='12:28';};keep();setInterval(keep,500);}
+  var st0=$('st');
+  if(st0){var fix=function(){var v=st0.textContent.replace(/\s*(AM|PM)\s*$/,'');if(st0.textContent!==v)st0.textContent=v;};fix();
+    new MutationObserver(fix).observe(st0,{childList:true,characterData:true,subtree:true});}
+})();
+</script>
 </body>
 </html>
+
