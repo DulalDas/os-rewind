@@ -387,7 +387,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #sb{height:40px;background:transparent!important;border:0!important;padding:0}
 #sb .r img,#sb .t,#sb #sba{display:none!important}
 #app.on ~ #sb{height:34px;background:#000!important}
-#app.on ~ #sb .r img{display:inline-block!important}
+#app.on ~ #sb .r img.ng-status{display:inline-block!important;width:72px;height:22px;margin:0 8px 0 0}
 #app.on ~ #sb .t,#app.on ~ #sb #sba{display:block!important;color:#fff!important}
 #app.on ~ #navb{background:#000!important}
 #lockbg{background:url("assets/wallpapers/ll-lock.jpg") 0 0/480px 880px no-repeat!important}
@@ -448,7 +448,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
       <div class="layer" id="app"><div class="tb" id="at"></div><div class="bd" id="ab"></div></div>
       <div class="layer" id="egg"><img src="assets/fw/sym_def_app_icon.png" alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
       <div id="navb"><div id="nbBack"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></div><div class="home" id="nbHome"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div><div id="nbRecent"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div></div>
-      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
+      <div id="sb"><div class="l" id="sbl"></div><div class="r"><img src="assets/status/stat_sys_data_connected_3g.png" alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><img class="ng-status" src="assets/ng/status.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
       <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
       <div id="toast"></div>
     </div>
@@ -507,7 +507,8 @@ function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===
 function dclose(){$('drawer').classList.remove('open');$('home').classList.remove('dopen');}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
-function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
+const FIXED=new Date(2016,7,22,9,16,0);
+function tickClock(){const d=FIXED;let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
   const hc=$('hct'),hcd=$('hcd');if(hc)hc.textContent=hm;if(hcd)hcd.textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   const jh=document.getElementById('jh'),jm=document.getElementById('jm');
   if(jh)jh.setAttribute('transform','rotate('+((d.getHours()%12)*30+d.getMinutes()*0.5)+' 100 100)');
@@ -519,7 +520,7 @@ function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'
   document.querySelectorAll('.hM').forEach(e=>e.style.transform='rotate('+(d.getMinutes()*6)+'deg)');
   const c=$('liveclock');if(c)c.textContent=hm+' '+ap;
   if(S.alarm&&hm===S.alarm.replace(/^0/,'')){const a=S.alarm;S.alarm=null;save();ring(a);}}
-setInterval(tickClock,1000);
+tickClock();
 
 /* notifications */
 let N=[];

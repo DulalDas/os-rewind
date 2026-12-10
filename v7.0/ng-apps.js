@@ -1,8 +1,8 @@
 /* OS Rewind - Android 7.0 Nougat: the three screens the page was missing.
 
-   The drawer's shared wiring table points every tile at a builder by name, and three
-   of those names were never built for this page: Phone, Chrome and Docs. The click
-   threw and the drawer closed onto home. These three are written here in the same
+   The drawer's shared wiring table points every tile at a builder by name, and four
+   of those names were never built for this page: Phone, Chrome, Docs and Photos. The
+   click threw and the drawer stayed open on home. These four are written here in the same
    Nougat language as the page's other interiors (white app bar, Roboto, #212121 on
    white, the 56px bar under the status strip), reusing the .ng classes that
    nougat-apps.js already defines so nothing here invents a second look.
@@ -64,7 +64,12 @@
     + '.ng .doc .dg{width:26px;height:34px;flex:0 0 26px;background:#1a73e8;border-radius:2px;position:relative}'
     + '.ng .doc .dg:after{content:"";position:absolute;left:5px;top:7px;right:5px;height:2px;background:#fff;box-shadow:0 5px 0 #fff,0 10px 0 #fff,0 15px 0 #fff}'
     + '.ng .doc .dn{font-size:15px;color:#202124}'
-    + '.ng .doc .ds{font-size:12px;color:#80868b;margin-top:3px}';
+    + '.ng .doc .ds{font-size:12px;color:#80868b;margin-top:3px}'
+    + '.ng .phead{font-size:13px;color:#5f6368;padding:12px 16px 8px}'
+    + '.ng .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 2px}'
+    + '.ng .pcell{position:relative;padding-top:100%;cursor:pointer}'
+    + '.ng .pcell:active{opacity:.75}'
+    + '.ng .pthumb{width:42px;height:42px;flex:0 0 42px;border-radius:4px}';
 
   var st = document.createElement('style');
   st.textContent = CSS;
@@ -242,9 +247,40 @@
     back = function () { show('home'); };
   }
 
+  /* ---------- Photos: the 2016 grid, sample tiles only ---------- */
+  function photos(b) {
+    $('at').style.display = 'none'; $('ab').style.top = '34px'; $('ab').style.bottom = '56px';
+    var s = shell(b);
+    s.bar.append(el('div', 'ti', 'Photos'),
+      act(s.bar, ICON.search, function () { toast('Search photos'); }, 'Search'),
+      act(s.bar, ICON.dots, function () { toast('Select, Layout, Settings'); }, 'More'));
+    s.body.appendChild(el('div', 'phead', 'Museum samples \u00b7 offline reconstruction'));
+    var grid = el('div', 'pgrid');
+    [['#4285f4', '#34a853'], ['#ea4335', '#fbbc05'], ['#7b1fa2', '#26a69a'],
+     ['#0288d1', '#01579b'], ['#e64a19', '#f57c00'], ['#388e3c', '#7cb342'],
+     ['#5e35b1', '#3949ab'], ['#00897b', '#00acc1'], ['#6d4c41', '#8d6e63']].forEach(function (c, i) {
+      var t = el('div', 'pcell');
+      t.style.background = 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
+      t.title = 'Sample photo ' + (i + 1);
+      t.onclick = function () { if (window.snd) snd('tick'); toast('Sample photo \u00b7 offline museum'); };
+      grid.appendChild(t);
+    });
+    s.body.appendChild(grid);
+    s.body.appendChild(el('div', 'phead', 'Albums'));
+    [['Camera', '12 items', '#1a73e8'], ['Screenshots', '4 items', '#188038'], ['Downloads', '3 items', '#c5221f']].forEach(function (a) {
+      var r = el('div', 'mrow'), th = el('div', 'pthumb');
+      th.style.background = a[2];
+      r.append(th, el('div', 'mmid', '<div class="mnm">' + a[0] + '</div><div class="msn">' + a[1] + '</div>'));
+      r.onclick = function () { if (window.snd) snd('tick'); toast(a[0] + ' \u00b7 ' + a[1] + ' (sample)'); };
+      s.body.appendChild(r);
+    });
+    back = function () { show('home'); };
+  }
+
   B.phone = phone;
   B.phone2 = phone;
   B.chrome = chrome;
   B.chrome2 = chrome;
   B.docs = docs;
+  B.photos = photos;
 })();
