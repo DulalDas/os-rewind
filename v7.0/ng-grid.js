@@ -6,9 +6,13 @@
    poster's own centres and sizes (row 1 is drawn larger than rows 2-6 and stays
    larger), and the labels are drawn here.
 
-   Names: corrected where the icon identifies a real app (parent-approved). The one
-   cell whose icon could not be identified keeps the poster's own pill, drawn as a
-   pill, and still opens a screen. */
+   Names: corrected where the icon identifies a real app (parent-approved), and the
+   cell whose icon could not be identified is named Gallery and opens Gallery.
+
+   Bottom edge: the poster's drawer screenshot stops at row six's icons, with no room
+   under them for a label, so the last row's names would have fallen off the plate.
+   The plate is extended flat past the poster's cut and the drawer scrolls, so row six
+   can be reached and read. Nothing above row six moved. */
 (function () {
   var dr = document.getElementById('drawer');
   if (!dr) return;
@@ -17,7 +21,7 @@
   if (old) old.style.display = 'none';
   /* the page's own rule carries !important, so the clean plate goes in as a rule too */
   var st = document.createElement('style');
-  st.textContent = '#drawer{background:url("assets/ng/bg.jpg") 0 0/480px 880px no-repeat #f1f1f1!important}';
+  st.textContent = '#drawer{background:#f1f1f1!important;overflow-y:auto!important;overflow-x:hidden!important}';
   document.head.appendChild(st);
 
   /* poster metrics, in the drawer's own 480x880 space */
@@ -34,7 +38,15 @@
 
   var wrap = document.createElement('div');
   wrap.id = 'ngg';
-  wrap.style.cssText = 'position:absolute;left:0;top:0;width:480px;height:880px;z-index:1';
+  wrap.style.cssText = 'position:absolute;left:0;top:0;width:480px;height:904px;z-index:1';
+
+  /* the plate lives inside the scroller, so it travels with the tiles and covers
+     everything the scroll can reveal */
+  var plate = document.createElement('img');
+  plate.src = 'assets/ng/bg.jpg';
+  plate.alt = '';
+  plate.style.cssText = 'position:absolute;left:0;top:0;width:480px;height:904px;pointer-events:none';
+  wrap.appendChild(plate);
 
   N.forEach(function (n, i) {
     var r = Math.floor(i / 4), c = i % 4, row = R[r];
