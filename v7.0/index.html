@@ -477,7 +477,21 @@ const AU={tick:'assets/audio/Effect_Tick.ogg',sms:'assets/audio/F1_New_SMS.ogg',
 function snd(k){try{const a=new Audio(AU[k]);a.volume=.8;a.play().catch(()=>{});}catch(e){}}
 
 /* scale canvas */
-function fit(){const s=$('screen');$('cv').style.transform='scale('+(s.clientWidth/480)+')';}
+function fit(){const s=$('screen');
+  /* The canvas scales to the screen's width. On a short phone viewport that makes
+     the whole handset taller than the window, and because the page centres its
+     column the handset overflows at both ends, so the top of the frame starts off
+     screen. Cap the handset's scale by the room it actually has, and stop centring
+     the column once it has to shrink. A window tall enough for the handset is
+     untouched. */
+  const ph=document.querySelector('.phone');
+  if(ph){const h=ph.offsetHeight,cs=getComputedStyle(document.body),
+      pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),
+      room=innerHeight-pad-8,k=h>room?room/h:1;
+    if(k<1){ph.style.transformOrigin='top center';ph.style.transform='scale('+k+')';ph.style.marginBottom=(-(1-k)*h)+'px';
+      document.body.style.justifyContent='flex-start';}
+    else{ph.style.transform='';ph.style.marginBottom='';document.body.style.justifyContent='';}}
+  $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
 
 /* i18n */
