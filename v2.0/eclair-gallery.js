@@ -11,14 +11,14 @@ window.EclairGallery = function (host, o) {
 
   var CSS = ''
     + '.eg{position:absolute;inset:0;background:#0d0d0d;color:#fff;overflow:hidden;font-size:15px}'
-    + '.eg .ground{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#3a4550,#0b0d10 70%)}'
+    + '.eg .ground{position:absolute;inset:0;background:url(\'assets/wallpapers/eclair-streaks-p.jpg\') center/cover no-repeat;filter:blur(9px) brightness(.55) saturate(.8);transform:scale(1.08)}'
     + '.eg .title{position:absolute;left:8px;top:6px;display:flex;align-items:center;gap:6px;background:linear-gradient(#5c5c5c,#333);border:1px solid #6b6b6b;border-radius:0 12px 12px 0;padding:4px 12px 4px 7px;font-size:13px;color:#f0f0f0;z-index:4}'
     + '.eg .cam{position:absolute;right:10px;top:6px;width:34px;height:34px;border-radius:50%;background:linear-gradient(#6a6a6a,#3a3a3a);border:1px solid #777;display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer}'
     + '.eg .cam svg{width:18px;height:18px;fill:#eee}'
-    + '.eg .stack{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:150px;height:120px;cursor:pointer}'
+    + '.eg .stack{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:200px;height:160px;cursor:pointer}'
     + '.eg .stack .fr{position:absolute;background:#fff;padding:4px;box-shadow:0 2px 6px rgba(0,0,0,.5)}'
     + '.eg .stack .fr img{display:block;width:100%;height:100%;object-fit:cover}'
-    + '.eg .label{position:absolute;left:0;right:0;top:100%;margin-top:12px;text-align:center;font-size:14px;color:#e8e8e8}'
+    + '.eg .label{position:absolute;left:-40px;right:-40px;top:100%;margin-top:14px;text-align:center;font-size:15px;color:#f0f0f0}'
     + '.eg .bar{position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#4b4b4b,#2b2b2b);border-bottom:1px solid #111;display:flex;align-items:center;gap:8px;padding:0 10px;z-index:4}'
     + '.eg .pill{display:flex;align-items:center;gap:7px;background:linear-gradient(#8a8a8a,#5e5e5e);border:1px solid #9a9a9a;border-radius:14px;padding:4px 12px;font-size:13px;color:#fff}'
     + '.eg .pill svg{width:15px;height:15px;fill:#fff}'
@@ -31,7 +31,7 @@ window.EclairGallery = function (host, o) {
     + '.eg .sw.on{background:#4a7ec0}'
     + '.eg .sw.on i{left:21px}'
     + '.eg .wall{position:absolute;left:0;right:0;top:40px;bottom:56px;overflow:hidden}'
-    + '.eg .track{display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px 12px;padding:16px 14px;transition:transform .18s linear}'
+    + '.eg .track{display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:12px 10px;padding:14px 10px;transition:transform .18s linear}'
     + '.eg .cell{position:relative;background:#fff;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.6);cursor:pointer}'
     + '.eg .cell img{display:block;width:100%;height:100%;object-fit:cover}'
     + '.eg .cell .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff;display:flex;align-items:center;justify-content:center}'
@@ -59,7 +59,7 @@ window.EclairGallery = function (host, o) {
   host.innerHTML = ''; host.appendChild(root);
 
   var state = { view: 'albums', two: true, pan: 0, idx: 0, chrome: true };
-  var CELL = 150;
+  var CELL = 176;
 
   var ICON_IMG = '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zM6 9l3 3 3-4 4 5H6z"/></svg>';
   var ICON_CAM = '<svg viewBox="0 0 24 24"><path d="M9 4l-1.5 2H4v14h16V6h-3.5L15 4zm3 5a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4z"/></svg>';
@@ -68,7 +68,7 @@ window.EclairGallery = function (host, o) {
 
   function layout() {
     var wallW = 360, cols = state.two ? 2 : 1;
-    var cw = state.two ? 150 : 300;
+    var cw = state.two ? 150 : 340;
     root.querySelectorAll('.cell').forEach(function (c) { c.style.width = cw + 'px'; c.style.height = (cw * 0.68) + 'px'; });
   }
 
@@ -80,7 +80,7 @@ window.EclairGallery = function (host, o) {
     var stack = el('div', 'stack');
     P.slice(0, 3).forEach(function (p, i) {
       var fr = el('div', 'fr', '<img src="' + IMG + p + '" alt="">');
-      fr.style.cssText = 'width:104px;height:78px;left:' + (12 + i * 12) + 'px;top:' + (10 + i * 10) + 'px;transform:rotate(' + (i * 5 - 6) + 'deg)';
+      fr.style.cssText = 'width:150px;height:112px;left:' + (10 + i * 16) + 'px;top:' + (10 + i * 14) + 'px;transform:rotate(' + (i * 5 - 6) + 'deg)';
       stack.appendChild(fr);
     });
     var label = el('div', 'label', T('Camera', 'ক্যামেরা') + ' (' + P.length + ')');
@@ -107,8 +107,8 @@ window.EclairGallery = function (host, o) {
     var track = el('div', 'track');
     P.forEach(function (p, i) {
       var cell = el('div', 'cell', '<img src="' + IMG + p + '" alt="">');
-      cell.style.width = (state.two ? 150 : 300) + 'px';
-      cell.style.height = Math.round((state.two ? 150 : 300) * 0.68) + 'px';
+      cell.style.width = (state.two ? 150 : 340) + 'px';
+      cell.style.height = Math.round((state.two ? 150 : 340) * 0.68) + 'px';
       if (p === 'p5.jpg') cell.appendChild(el('div', 'play'));
       cell.onclick = function () { state.idx = i; state.view = 'photo'; state.chrome = true; photo(); };
       track.appendChild(cell);

@@ -42,7 +42,7 @@ window.EclairPhone = function (host, o) {
     + '.ec .pad button small{display:block;font-size:9px;color:#9a9a9a;letter-spacing:1px;margin-top:-2px}'
     + '.ec .pad button:active{background:#4a4a4a}'
     + '.ec .dial{background:#000;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}'
-    + '.ec .field{height:96px;background:linear-gradient(#2b2b2b,#1a1a1a 70%,#111);border-bottom:1px solid #000;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;letter-spacing:1px}'
+    + '.ec .field{height:96px;background:linear-gradient(#454545,#2e2e2e 45%,#1b1b1b 90%,#131313);border-bottom:1px solid #0a0a0a;box-shadow:inset 0 1px 0 #555;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;letter-spacing:1px}'
     + '.ec .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 20px;padding:14px 18px 10px;background:#000}'
     + '.ec .pad button{height:70px;background:linear-gradient(#383838,#262626 60%,#1f1f1f);border:1px solid #151515;border-radius:6px;color:#fff;font-family:inherit;font-size:26px;cursor:pointer;display:flex;align-items:baseline;justify-content:flex-start;padding-left:16px;gap:8px;box-shadow:inset 0 1px 0 #454545}'
     + '.ec .pad button small{font-size:10.5px;color:#bdbdbd;letter-spacing:1px}'
