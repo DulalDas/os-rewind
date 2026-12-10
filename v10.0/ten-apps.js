@@ -138,11 +138,15 @@
     d.onclick = function (e) { e.stopPropagation(); snd('tick'); open(c[1]); };
   });
 
+  /* Labels corrected where the poster's icon clearly names a real app (parent-approved list).
+     The icons themselves are untouched: they are the poster's own cut pixels.
+     Unresolved icons keep the poster's label: Springs (purple stack), Sounds (grey antenna),
+     Christibaer (pale crescent), St Neonts (hexagon stack). */
   var NAMES = [['Gmail', 'gmail'], ['Gmail', 'gmail'], ['Calendar', 'calendar'], ['Contacts', 'contacts'], ['Springs', 'springs'],
-               ['Sounds', 'sounds'], ['Messon', 'messon'], ['Banano', 'banano'], ['Chrome', 'chrome'], ['Calculator', 'calculator'],
-               ['Maps', 'maps'], ['Messenger', 'messenger'], ['News', 'news'], ['YouTube', 'youtube'], ['Clocks', 'clocks'],
-               ['Sone', 'sone'], ['Play Voider', 'voider'], ['Drive', 'drive'], ['Christibaer', 'christibaer'], ['All Sports', 'allsports'],
-               ['Photos', 'photos'], ['Play Slot', 'slot'], ['Google', 'gsearch'], ['Calendar', 'calendar'], ['St Neonts', 'stneonts']];
+               ['Sounds', 'sounds'], ['Messenger', 'messenger'], ['YouTube Music', 'ytmusic'], ['Chrome', 'chrome'], ['Play Music', 'music'],
+               ['Maps', 'maps'], ['Google Translate', 'translate'], ['Play Games', 'playgames'], ['YouTube', 'youtube'], ['Messages', 'messaging'],
+               ['Sheets', 'sheets'], ['Play Movies', 'movies'], ['Drive', 'drive'], ['Christibaer', 'christibaer'], ['Home', 'googlehome'],
+               ['Photos', 'photos'], ['Play Store', 'play'], ['Calendar', 'calendar'], ['Settings', 'settings'], ['St Neonts', 'stneonts']];
   for (var j = 0; j < 5; j++) {
     for (var i = 0; i < 5; i++) {
       var k = j * 5 + i, nmn = NAMES[k];
@@ -153,7 +157,7 @@
       im2.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
       var sp2 = document.createElement('span');
       sp2.textContent = nmn[0];
-      sp2.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px';
+      sp2.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
       cell.append(im2, sp2);
       cell.title = nmn[0];
       cell.onclick = (function (id) { return function (e) { e.stopPropagation(); snd('tick'); open(id); }; })(nmn[1]);
@@ -164,7 +168,10 @@
   var EXTRA = [['gsearch', 'Google'], ['springs', 'Springs'], ['sounds', 'Sounds'], ['messon', 'Messon'],
                ['banano', 'Banano'], ['news', 'News'], ['clocks', 'Clocks'], ['sone', 'Sone'],
                ['voider', 'Play Voider'], ['christibaer', 'Christibaer'], ['allsports', 'All Sports'],
-               ['slot', 'Play Slot'], ['stneonts', 'St Neonts'], ['asimaps', 'Asi Maps'], ['microsoft', 'Microsoft']];
+               ['slot', 'Play Slot'], ['stneonts', 'St Neonts'], ['asimaps', 'Asi Maps'], ['microsoft', 'Microsoft'],
+               /* corrected labels whose app has no builder yet: these four are waiting on the
+                  parameterised builders, and until then they show the notice */
+               ['ytmusic', 'YouTube Music'], ['playgames', 'Play Games'], ['sheets', 'Sheets'], ['googlehome', 'Home']];
   EXTRA.forEach(function (e) {
     if (!APPS.some(function (a) { return a[0] === e[0]; })) APPS.push([e[0], e[1], e[1]]);
   });
@@ -196,7 +203,7 @@
       im.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
       var sp = document.createElement('span');
       sp.textContent = nmn;
-      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px';
+      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
       cell.append(im, sp);
       cell.title = nmn;
       cell.onclick = function (e) { e.stopPropagation(); snd('tick'); open('settings'); };

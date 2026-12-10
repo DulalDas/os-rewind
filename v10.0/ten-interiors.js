@@ -246,7 +246,7 @@
 
     NOTIF.forEach(function (r) {
       (r.wrap || [r.t]).forEach(function (ln, i) {
-        w.appendChild(notifText(ln, 87, r.ty + i * 25 + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+        w.appendChild(notifText(ln, 87, r.ty + i * 25 + SHIFT - 0.13 * 19.7, 19.7, '#e8eaed'));
       });
       r.s.forEach(function (ln, i) {
         w.appendChild(notifText(ln, 87, r.sy + i * 23 + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
@@ -261,7 +261,7 @@
     });
 
     w.appendChild(navGlyph('chev.png', 35, 619 + SHIFT, 24.9, 24.9));
-    w.appendChild(notifText('Advanced', 87, 602 + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+    w.appendChild(notifText('Advanced', 87, 602 + SHIFT - 0.13 * 19.7, 19.7, '#e8eaed'));
     w.appendChild(notifText('Swipe actions, On lock screen, Allow notificatio..', 87, 628 + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
 
     w.appendChild(notifText('RECENTLY SENT', 87, 731 + SHIFT, 15, '#8ab4f8', 500, 1));
@@ -272,7 +272,7 @@
       ic.src = N + r[0] + '.png';
       ic.style.cssText = 'position:absolute;left:' + (42 * F) + 'px;top:' + (r[3] - 4 + SHIFT) + 'px;width:' + (90 * F) + 'px;height:' + (90 * F) + 'px';
       w.appendChild(ic);
-      w.appendChild(notifText(r[1], 87, r[3] + SHIFT - 0.13 * 18.7, 18.7, '#e8eaed'));
+      w.appendChild(notifText(r[1], 87, r[3] + SHIFT - 0.13 * 19.7, 19.7, '#e8eaed'));
       w.appendChild(notifText(r[2], 87, r[4] + SHIFT - 0.13 * 16.4, 16.4, '#9aa0a6'));
       var v = document.createElement('div');
       v.style.cssText = 'position:absolute;left:399px;top:' + (r[3] - 22 + SHIFT) + 'px;width:1px;height:' + (r[4] - r[3] + 46) + 'px;background:#2b2b2b';
