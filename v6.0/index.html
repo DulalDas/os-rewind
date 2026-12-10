@@ -442,6 +442,8 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #sb .t{color:#fff !important;font-size:15px !important;font-weight:400 !important;text-shadow:0 1px 2px rgba(0,0,0,.45) !important;margin:0 6px 0 0 !important}
 #sb img{width:19px !important;height:19px !important;filter:brightness(0) invert(1) drop-shadow(0 1px 1px rgba(0,0,0,.4)) !important;opacity:1 !important}
 #sb .r{gap:5px;padding-right:12px}
+#sb .r>img,#sba{display:none !important}
+#mmglyphs{display:flex;gap:5px;align-items:center}
 /* drawer: the poster's white sheet */
 #drawer{top:0 !important;bottom:0 !important;left:0 !important;right:0 !important;background:transparent !important;padding:0 !important;overflow:hidden !important;transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
 #drawer.open{transform:translateY(0) !important}
@@ -555,8 +557,8 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['googleapp','Google','গুগল'],['facebook','Facebook','ফেসবুক'],['whatsapp','WhatsApp','হোয়াটসঅ্যাপ'],['games','Play Games','প্লে গেমস'],['gmail2','Gmail','জিমেইল']];
-const DRAWER=['gmail','calendar','chrome','play','hangouts','calendar2','youtube','drive','spotify','googleapp','clockkk','calculator','translate','email','camera','music','photos','maps','gallery','keep','facebook','phone','games','settings'];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['playmusic','Play Music','প্লে মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['googleapp','Google','গুগল'],['facebook','Facebook','ফেসবুক'],['whatsapp','WhatsApp','হোয়াটসঅ্যাপ'],['games','Play Games','প্লে গেমস'],['gmail2','Gmail','জিমেইল']];
+const DRAWER=['gmail','calendar','chrome','play','hangouts','calendar2','youtube','drive','spotify','googleapp','clockkk','calculator','translate','email','camera','playmusic','photos','maps','gallery','keep','facebook','phone','games','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -1004,8 +1006,7 @@ init();
     var LT=$('lt'), LD=$('ld');
     function fix(){ if(LT.textContent!=='12:28')LT.textContent='12:28'; if(LD.textContent!=='Tuesday, March 08, 2015')LD.textContent='Tuesday, March 08, 2015'; }
     fix(); setInterval(fix,500);
-    function tk(){ var T=document.getElementById('mmlkt'), ST=$('st'); if(T&&ST&&T.textContent!==ST.textContent)T.textContent=ST.textContent; }
-    tk(); setInterval(tk,400);
+    (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='8:00 PM')T.textContent='8:00 PM'; } tk(); setInterval(tk,200); })();
     new MutationObserver(fix).observe(LT,{childList:true,characterData:true,subtree:true});
     new MutationObserver(fix).observe(LD,{childList:true,characterData:true,subtree:true});
   })();
@@ -1017,6 +1018,19 @@ init();
   var BATT='<svg viewBox="0 0 26 24"><rect x="1" y="6" width="20" height="12" rx="2" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="8" width="14" height="8" rx="1"/><rect x="22" y="10" width="2.6" height="4" rx="1"/></svg>';
 
   /* ---------- lock ---------- */
+  /* status glyphs exactly as the poster draws them: signal, wifi, battery */
+  (function(){
+    var sb=$('sb'), r=sb&&sb.querySelector('.r');
+    if(!r)return;
+    var g=document.createElement('div'); g.id='mmglyphs';
+    g.innerHTML='<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
+                '<span style="display:block;width:15px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+WIFI+'</span>'+
+                '<span style="display:block;width:19px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+BATT+'</span>';
+    r.insertBefore(g,r.firstChild);
+    function set12(){ var t=$('st'); if(t&&t.textContent!=='12:00')t.textContent='12:00'; }
+    set12(); setInterval(set12,200);
+    var t0=$('st'); if(t0)new MutationObserver(set12).observe(t0,{childList:true,characterData:true,subtree:true});
+  })();
   var st=document.createElement('div');
   st.style.cssText='position:absolute;left:0;right:0;top:0;height:36px;z-index:60;pointer-events:none';
   st.innerHTML='<div id="mmlkt" style="position:absolute;left:22px;top:10px;font:400 15px Roboto,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)"></div>'+
@@ -1027,6 +1041,7 @@ init();
     '</div>'+
     '<div style="position:absolute;right:20px;top:9px;width:19px;height:19px;border-radius:50%;background:#12b5a5"></div>';
   lk.appendChild(st);
+  (function(){ function tk(){ var T=document.getElementById('mmlkt'); if(T&&T.textContent!=='8:00 PM')T.textContent='8:00 PM'; } tk(); setInterval(tk,200); })();
 
   function card(top,h){
     var c=document.createElement('div');
