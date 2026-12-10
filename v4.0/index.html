@@ -361,8 +361,8 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','People','পিপল'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস']];
-const DRAWER=['phone','contacts','messaging','browser','calculator','camera','alarmclock','gallery','gmail','settings'];
+const APPS=[['phone','Phone','ফোন'],['contacts','People','পিপল'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস']];
+const DRAWER=['phone','contacts','messaging','browser','calendar','play','email','maps','downloads','calculator','camera','alarmclock','gallery','music','gmail','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
@@ -554,6 +554,12 @@ B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="asset
       rows.forEach(([a,v],i)=>{const r=el('div','row','<div>'+a+'<small>'+v+'</small></div>');if(i===1)r.onclick=()=>{taps++;if(taps>=5){taps=0;show('egg');}else if(taps>=2)toast(t('tapsleft').replace('{n}',5-taps));};b.appendChild(r);});const br=el('div','row',(bn?'ব্যাটারি ব্যবহার':'Battery use'));br.onclick=()=>{snd('tick');sub('batt');};b.appendChild(br);}}};
 
 /* init */
+/* holo app wiring (ICS.more) */
+['calendar','play','email','maps','downloads','music','calculator','camera','alarmclock','settings'].forEach(function(id){
+  B[id]=function(b){$('at').style.display='none';$('ab').style.top='34px';
+    var fn={calendar:'calendar',play:'play',email:'email',maps:'maps',downloads:'downloads',music:'music',calculator:'calculator',camera:'camera',alarmclock:'clock',settings:'settings'}[id];
+    var a=ICS.more[fn](b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});
+    back=function(){return a.back();};};});
 function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   const h=location.hash.slice(1);
   if(h==='lock'){show('lock');}else if(h==='home'){show('home');}else if(h==='drawer'){show('home');$('drawer').classList.add('open');}else if(h==='egg'){show('egg');}
