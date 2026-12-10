@@ -77,10 +77,10 @@
     var r=el('div',null,
       '<div style="width:24px;flex:0 0 auto;margin:0 14px 0 10px">'+icon(path,24,GREY)+'</div>'+
       '<div style="flex:1;min-width:0;padding:7px 0">'+
-        '<div style="font:400 15px '+MONO+';color:'+INK+';line-height:1.25">'+title+'</div>'+
-        (sub?'<div style="font:400 12px '+MONO+';color:'+SUB+';line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+sub+'</div>':'')+
+        '<div style="font:400 16px '+MONO+';color:'+INK+';line-height:1.25">'+title+'</div>'+
+        (sub?'<div style="font:400 13px '+MONO+';color:'+SUB+';line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+sub+'</div>':'')+
       '</div>');
-    r.style.cssText='display:flex;align-items:center;min-height:52px;background:'+WHITE+';cursor:pointer';
+    r.style.cssText='display:flex;align-items:center;min-height:56px;background:'+WHITE+';cursor:pointer';
     if(onclick)r.onclick=function(){snd('tick');onclick();};
     return r;
   }
@@ -119,7 +119,7 @@
     band.style.cssText='background:'+BAND+';padding:2px 0 4px';
     var head=el('div',null,
       '<div style="width:24px;display:flex;justify-content:center">'+icon('M12 8l-6 6h12z',20,INK)+'</div>'+
-      '<div style="flex:1;font:400 14px '+MONO+';color:'+BLUE+'">Suggestions</div>');
+      '<div style="flex:1;font:400 15px '+MONO+';color:'+BLUE+'">Suggestions</div>');
     head.style.cssText='display:flex;align-items:center;height:36px;padding:0 16px 0 10px';
     band.appendChild(head);
     var sug=srow('M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7',
