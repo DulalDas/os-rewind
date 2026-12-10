@@ -1,6 +1,7 @@
-/* Android 2.0/2.1 Froyo Phone app. Built to GSMArena's Nexus One (2.1) screenshots e009-e011:
-   four icon+label tab cells with the active one inverted, A-Z banded contact list, floating
-   quick-contact panel with its pointer arrow, light contact page with the white 2x2 grid. */
+/* Android 2.2 Froyo Phone app. The dialer screen follows the owner's corrected Froyo reference
+   (four icon+label tabs with Phone lit green, dark rounded keys with the letters under the digits,
+   a single green Call button below the keypad). The tab strip, contact list and contact page were
+   checked against the real Android 2.2 screenshots in GSMArena's LG Optimus One P500 review. */
 window.FroyoPhone = function (host, o) {
   o = o || {};
   var L = o.lang === 'bn';
@@ -10,8 +11,8 @@ window.FroyoPhone = function (host, o) {
 
   var IC = {
     phone: '<svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4-2 1.6a13 13 0 006.2 6.2l1.6-2 4 1.6v3c0 1.1-.9 2-2 2C10.6 19.4 4.6 13.4 4.6 5c0-1.1.9-2 2-2z"/></svg>',
-    log: '<svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>',
-    contacts: '<svg viewBox="0 0 24 24"><path d="M3 5h4v14H3zm5 0h13v14H8zm2 2v10h9V7z"/></svg>',
+    log: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 2a7 7 0 110 14 7 7 0 010-14zm-1 3v5l4 2.4.9-1.5-3.4-2V8z"/></svg>',
+    contacts: '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zm2.5 2.2a2 2 0 100 4 2 2 0 000-4zM6.4 15.4c.4-1.4 1.6-2.2 3.1-2.2s2.7.8 3.1 2.2zm7.6-5.6h4v1.6h-4zm0 3.2h4v1.6h-4z"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.5l6.4-.6z"/></svg>',
     handsetBlue: '<svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4-2 1.6a13 13 0 006.2 6.2l1.6-2 4 1.6v3c0 1.1-.9 2-2 2C10.6 19.4 4.6 13.4 4.6 5c0-1.1.9-2 2-2z"/></svg>',
     doc: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zm2 2v14h9V8h-3V5zm2 6h5v2h-5zm0 4h5v2h-5z"/></svg>',
@@ -23,12 +24,12 @@ window.FroyoPhone = function (host, o) {
 
   var CSS = ''
     + '.ec{position:absolute;inset:0;background:#000;color:#fff;font-family:"DroidSans","Noto Sans Bengali",Arial,sans-serif;font-size:15px;display:flex;flex-direction:column}'
-    + '.ec .tabs{display:flex;background:#2f2f2f}'
-    + '.ec .tabs div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 0 14px;font-size:12.5px;color:#cfcfcf;border-right:1px solid #171717;cursor:pointer}'
+    + '.ec .tabs{flex:0 0 90px;display:flex;background:#222}'
+    + '.ec .tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:22px;color:#c9c9c9;border-right:1px solid #141414;cursor:pointer;background:linear-gradient(#3a3a3a,#2a2a2a)}'
     + '.ec .tabs div:last-child{border-right:0}'
-    + '.ec .tabs div svg{width:22px;height:22px;fill:#d2d2d2}'
-    + '.ec .tabs div.on{background:#c9c9c9;color:#1b1b1b}'
-    + '.ec .tabs div.on svg{fill:#1b1b1b}'
+    + '.ec .tabs div svg{width:40px;height:40px;fill:#a8a8a8}'
+    + '.ec .tabs div.on{background:linear-gradient(#d2d2d2,#a8a8a8);color:#fbfbfb;text-shadow:0 1px 1px rgba(0,0,0,.35)}'
+    + '.ec .tabs div.on svg{fill:#8dc63f}'
     + '.ec .body{flex:1;overflow-y:auto;position:relative}'
     + '.ec .sect{background:#3d3d3d;color:#d9d9d9;font-size:12px;padding:2px 9px;letter-spacing:1px;border-bottom:1px solid #191919}'
     + '.ec .row{display:flex;align-items:center;gap:12px;padding:9px 9px;border-bottom:1px solid #1e1e1e;cursor:pointer}'
@@ -37,21 +38,20 @@ window.FroyoPhone = function (host, o) {
     + '.ec .nm{flex:1;color:#fff}'
     + '.ec .sub{color:#9a9a9a;font-size:12.5px;margin-top:2px}'
     + '.ec .handset{color:#7ac943;font-size:18px;padding:0 6px;cursor:pointer}'
-    + '.ec .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:6px;background:#111}'
-    + '.ec .pad button{height:52px;background:linear-gradient(#3a3a3a,#242424);border:1px solid #111;color:#fff;font-size:21px;font-family:inherit;cursor:pointer}'
-    + '.ec .pad button small{display:block;font-size:9px;color:#9a9a9a;letter-spacing:1px;margin-top:-2px}'
-    + '.ec .pad button:active{background:#4a4a4a}'
-    + '.ec .dial{background:#000;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}'
-    + '.ec .field{height:96px;background:linear-gradient(#454545,#2e2e2e 45%,#1b1b1b 90%,#131313);border-bottom:1px solid #0a0a0a;box-shadow:inset 0 1px 0 #555;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff;letter-spacing:1px}'
-    + '.ec .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 20px;padding:14px 18px 10px;background:#000}'
-    + '.ec .pad button{height:70px;background:linear-gradient(#383838,#262626 60%,#1f1f1f);border:1px solid #151515;border-radius:6px;color:#fff;font-family:inherit;font-size:26px;cursor:pointer;display:flex;align-items:baseline;justify-content:flex-start;padding-left:16px;gap:8px;box-shadow:inset 0 1px 0 #454545}'
-    + '.ec .pad button small{font-size:10.5px;color:#bdbdbd;letter-spacing:1px}'
-    + '.ec .pad button:active{background:linear-gradient(#5c5c5c,#333)}'
-    + '.ec .capsule{margin:6px 10px 12px;margin-top:auto;display:flex;align-items:stretch;background:linear-gradient(#4a4a4a,#242424);border:1px solid #111;border-radius:26px;height:52px;box-shadow:inset 0 1px 0 #5e5e5e}'
-    + '.ec .capsule div{flex:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#e6e6e6}'
-    + '.ec .capsule div+div{border-left:1px solid #1c1c1c}'
-    + '.ec .capsule svg{width:24px;height:24px;fill:currentColor}'
-    + '.ec .capsule .go svg{fill:#8cc63f;width:28px;height:28px}'
+    + '.ec .dial{background:#000;display:flex;flex-direction:column;height:100%;box-sizing:border-box}'
+    + '.ec .field{flex:0 0 92px;background:#000;display:flex;align-items:center;padding:0 14px 0 20px;gap:10px;border-bottom:1px solid #141414}'
+    + '.ec .field .num{flex:1;font-size:54px;color:#fff;letter-spacing:1px;line-height:1;white-space:nowrap;overflow:hidden;text-align:left}'
+    + '.ec .del{flex:0 0 84px;height:52px;background:linear-gradient(#4a4a4a,#333);border:1px solid #1d1d1d;display:flex;align-items:center;justify-content:center;cursor:pointer;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}'
+    + '.ec .del svg{width:30px;height:30px;fill:#f2f2f2}'
+    + '.ec .del:active{background:#5a5a5a}'
+    + '.ec .pad{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:12px 14px;padding:14px 16px 6px;background:#000}'
+    + '.ec .pad button{background:linear-gradient(#3e3e3e,#2b2b2b);border:1px solid #1a1a1a;border-radius:8px;color:#fff;font-family:inherit;font-size:44px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 1px 0 #4c4c4c}'
+    + '.ec .pad button small{font-size:17px;color:#bdbdbd;letter-spacing:.5px;line-height:1}'
+    + '.ec .pad button small svg{width:20px;height:20px;fill:#bdbdbd;display:block}'
+    + '.ec .pad button:active{background:linear-gradient(#585858,#3a3a3a)}'
+    + '.ec .callrow{margin:8px 16px 16px;height:64px;border-radius:8px;background:linear-gradient(#43a047,#2e7d32);border:1px solid #1d5b22;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:26px;cursor:pointer;box-shadow:inset 0 1px 0 #6fcf74}'
+    + '.ec .callrow svg{width:32px;height:32px;fill:#fff}'
+    + '.ec .callrow:active{background:linear-gradient(#2e7d32,#1f5c24)}'
     + '.ec .qc{position:absolute;background:#f7f7f7;border:1px solid #9a9a9a;border-radius:6px;z-index:6;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
     + '.ec .qc .arrow{position:absolute;top:-8px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:8px solid #f7f7f7;filter:drop-shadow(0 -1px 0 #9a9a9a)}'
     + '.ec .qc .btns{display:flex}'
@@ -178,24 +178,23 @@ window.FroyoPhone = function (host, o) {
     if (state.tab === 'phone') {
       body.innerHTML = '';
       var wrap = el('div', 'dial');
-      var num = el('div', 'field', state.num || '&nbsp;');
-      wrap.appendChild(num);
+      var field = el('div', 'field');
+      var num = el('div', 'num', state.num || '');
+      var cDel = el('div', 'del', '<svg viewBox="0 0 24 24"><path d="M8 4h13v16H8L2 12zm3.6 3.4L9.4 9.6 11.8 12l-2.4 2.4 2.2 2.2L14 14.2l2.4 2.4 2.2-2.2L16.2 12l2.4-2.4-2.2-2.2L14 9.8z"/></svg>');
+      field.append(num, cDel);
+      wrap.appendChild(field);
       var pad = el('div', 'pad');
-      [['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'], ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'], ['*', ''], ['0', '+'], ['#', '']].forEach(function (k) {
-        var b = el('button', '', k[0] + (k[1] ? '<small>' + k[1] + '</small>' : ''));
-        b.onclick = function () { state.num += k[0]; num.innerHTML = state.num; if (o.tick) o.tick(); };
+      var VM = '<small><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="3.4"/><circle cx="16.5" cy="12" r="3.4"/></svg></small>';
+      [['1', VM], ['2', '<small>ABC</small>'], ['3', '<small>DEF</small>'], ['4', '<small>GHI</small>'], ['5', '<small>JKL</small>'], ['6', '<small>MNO</small>'], ['7', '<small>PQRS</small>'], ['8', '<small>TUV</small>'], ['9', '<small>WXYZ</small>'], ['*', ''], ['0', '<small>+</small>'], ['#', '']].forEach(function (k) {
+        var b = el('button', '', k[0] + k[1]);
+        b.onclick = function () { state.num += k[0]; num.textContent = state.num; if (o.tick) o.tick(); };
         pad.appendChild(b);
       });
       wrap.appendChild(pad);
-      var cap = el('div', 'capsule');
-      var cPause = el('div', '', '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><circle cx="16" cy="12" r="3.2"/></svg>');
-      var cGo = el('div', 'go', '<svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.6 4-2 1.6a13 13 0 006.2 6.2l1.6-2 4 1.6v3c0 1.1-.9 2-2 2C10.6 19.4 4.6 13.4 4.6 5c0-1.1.9-2 2-2z"/></svg>');
-      var cDel = el('div', '', '<svg viewBox="0 0 24 24"><path d="M8 5h13v14H8l-6-7zm3 3.4L8.6 12 11 15.6h7.6V8.4z"/></svg>');
-      cPause.onclick = function () { state.num += '00'; num.innerHTML = state.num; if (o.tick) o.tick(); };
-      cDel.onclick = function () { state.num = state.num.slice(0, -1); num.innerHTML = state.num || '&nbsp;'; };
-      cGo.onclick = function () { if (!state.num) return; call({ name: state.num, number: state.num }); };
-      cap.append(cPause, cGo, cDel);
-      wrap.appendChild(cap);
+      var callRow = el('div', 'callrow', IC.phone + '<span>' + T('Call', 'কল') + '</span>');
+      cDel.onclick = function () { state.num = state.num.slice(0, -1); num.textContent = state.num; };
+      callRow.onclick = function () { if (!state.num) return; call({ name: state.num, number: state.num }); };
+      wrap.appendChild(callRow);
       body.appendChild(wrap);
       return;
     }
