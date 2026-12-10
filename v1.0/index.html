@@ -60,25 +60,28 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 
 /* home */
 #home .hint{position:absolute;bottom:56px;width:100%;text-align:center;font-size:20px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000}
-.sc{position:absolute;width:120px;text-align:center;cursor:pointer;text-shadow:0 1px 3px #000;font-size:20px}
-.sc img{width:72px;height:72px;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
+.sc{position:absolute;width:25%;text-align:center;cursor:pointer;font-size:20px;transform:translateX(-50%)}
+.sc .lbl{display:inline-block;font-size:19px;background:rgba(22,26,34,.78);border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:1px 9px;color:#fff;text-shadow:0 1px 2px #000;line-height:1.35}
+.sc img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 2px;transition:transform .12s}.sc:active img{transform:scale(.9)}
 /* google search widget (era look, text only) */
-#wsearch{position:absolute;left:24px;right:24px;top:232px;height:62px;border-radius:8px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-#wsearch .gb{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:#3a6fd8;color:#fff;font-weight:700;font-size:28px;line-height:40px;text-align:center;font-style:italic}
-#wsearch .gt{color:#5f5f5f;font-size:24px;letter-spacing:.2px}
+#wsearch{position:absolute;left:1.7%;right:2.1%;top:45.2%;height:9.5%;border-radius:10px;background:linear-gradient(#fdfdfd,#d9d9d9);border:2px solid #9a9a9a;display:flex;align-items:center;padding:0 14px;gap:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#wsearch .gb{width:46px;height:46px;flex:0 0 46px;border-radius:9px;background:#3a6fd8;color:#fff;font-weight:700;font-size:30px;line-height:46px;text-align:center;font-style:italic;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+#wsearch .gt{color:#5f5f5f;font-size:21px;letter-spacing:.2px}
 #wsearch .ph{color:#a0a0a0;font-size:22px;flex:1;margin-left:6px}
-#wsearch .mic{width:26px;height:26px;flex:0 0 26px}
+#wsearch .micwrap{width:58px;height:52px;flex:0 0 58px;margin-left:auto;border-left:2px solid #c9c9c9;display:flex;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(#f6f6f6,#e2e2e2)}
+#wsearch .mic{width:28px;height:28px}
 /* analog clock widget (real AOSP art) */
 .aclock{position:absolute;width:190px;height:190px;cursor:pointer}
 .aclock img{position:absolute;top:0;width:100%;height:100%}
 .aclock .hH,.aclock .hM{left:0;right:0;margin:0 auto;width:auto;transform-origin:50% 50%}
-#tab{position:absolute;left:50%;bottom:0;margin-left:-48px;width:96px;height:46px;border-radius:14px 14px 0 0;background:linear-gradient(#5a5a5a,#222);border:1px solid #000;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
+#tab{position:absolute;left:50%;bottom:0;margin-left:-74px;width:148px;height:38px;border-radius:12px 12px 0 0;background:linear-gradient(#d8d8d8,#a8a8a8);border:1px solid #6d6d6d;border-bottom:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 -1px 3px rgba(0,0,0,.35)}
+#tab .circ{width:28px;height:28px;border-radius:50%;background:#7ab648;border:2px solid #4f8a2c;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;line-height:1;font-weight:700}
 #tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
-#drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:#242424;z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
+#drawer:not(.open){display:none}#drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:#242424;z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
 #drawer.open{transform:translateY(0)}
 #drawer .g{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 0;padding:74px 0 10px}
 .ai{text-align:center;cursor:pointer;font-size:20px;text-shadow:0 1px 2px #000}.ai img{width:84px;height:84px;display:block;margin:0 auto 2px;transition:transform .12s}.ai:active img{transform:scale(.88)}
-#dtab{position:absolute;left:0;right:0;top:0;height:52px;background:linear-gradient(#e4e4e4,#b4b4b4);border-bottom:1px solid #6f6f6f;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#dtab{display:none;position:absolute;left:0;right:0;top:0;height:52px;background:linear-gradient(#e4e4e4,#b4b4b4);border-bottom:1px solid #6f6f6f;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #dtab b{display:flex;align-items:center;justify-content:center;width:76px;height:34px;border-radius:8px;background:linear-gradient(#cfcfcf,#9a9a9a);border:1px solid #7d7d7d}#dtab i{background:#5a5a5a}
 #dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
 /* home menus (long-press / MENU key) */
@@ -91,7 +94,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 .hmenu .mi2 img{width:40px;height:40px}
 
 /* shade */
-#shade{position:absolute;left:0;right:0;top:38px;background:#111;border-bottom:3px solid #888;z-index:60;transform:translateY(-130%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:480px;overflow:auto}
+#shade{position:absolute;left:0;right:0;top:38px;background:#111;border-bottom:3px solid #888;z-index:60;transform:translateY(calc(-100% - 40px));transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:480px;overflow:auto}
 #shade.open{transform:translateY(0)}
 #shade .h{background:linear-gradient(#777,#444);padding:10px 14px;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 #shade .h small{font-weight:400;font-size:18px;color:#ddd}
@@ -213,11 +216,11 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div>
-        <div class="aclock" id="wclock" style="left:150px;top:34px;width:180px;height:180px;z-index:6"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
-        <div id="wsearch"><span class="gb">g</span><span class="gt">Google</span><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></div>
+        <div class="aclock" id="wclock" style="left:22.5%;top:8.4%;width:55%;height:auto;padding-top:55%;z-index:6"><img src="assets/clock/appwidget_clock_dial.png" alt=""><img class="hH" src="assets/clock/appwidget_clock_hour.png" alt=""><img class="hM" src="assets/clock/appwidget_clock_minute.png" alt=""></div>
+        <div id="wsearch"><span class="gb">g</span><span class="gt">Google</span><span class="micwrap"><svg class="mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3" fill="#7d7d7d"/><path d="M5 11a7 7 0 0 0 14 0" fill="none" stroke="#7d7d7d" stroke-width="2"/><rect x="11" y="18" width="2" height="4" fill="#7d7d7d"/></svg></span></div>
         <div id="shortcuts"></div>
         <div class="hint" style="display:none"></div>
-        <div id="tab"><i></i><i></i><i></i></div>
+        <div id="tab"><span class="circ">&#8593;</span></div>
         <div id="drawer"><div id="dtab"><b><i></i><i></i><i></i></b></div><div class="g" id="dg"></div></div>
         <div class="hmenu" id="hmenu"></div>
       </div>
@@ -348,12 +351,12 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 $('wsearch').onclick=()=>{snd('tick');openApp('browser');};
 
 /* home + drawer */
-const HOME=[['phone',20,330],['browser',180,330],['camera',340,330],['contacts',20,452],['maps',180,452],['messaging',340,452]];
+const HOME=[['phone','17.4%','62%'],['browser','50.5%','62%'],['camera','83.7%','62%'],['contacts','17.4%','79.5%'],['maps','50.5%','79.5%'],['messaging','83.7%','79.5%']];
 const DRAWER=['browser','calculator','camera','contacts','phone','maps','messaging','gallery','settings'];
 function build(){const s=$('shortcuts');s.innerHTML='';
   const HLAB={phone:['Phone','ফোন']};
-  HOME.forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
-    d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a));d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
+  HOME.forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+';top:'+y+';';
+    d.innerHTML='<img src="assets/icons/'+id+'.png" alt=""><span class="lbl">'+(HLAB[id]?(S.lang==='bn'?HLAB[id][1]:HLAB[id][0]):nm(a))+'</span>';d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
   const g=$('dg');g.innerHTML='';DRAWER.forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(id);};g.appendChild(d);});}
 $('tab').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
 function wall(){const u='url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=u;}
