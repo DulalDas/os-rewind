@@ -28,7 +28,7 @@
 (function(){
   var el=function(t,c,h){var d=document.createElement(t);if(c)d.className=c;if(h!=null)d.innerHTML=h;return d;};
   var MONO='Roboto, Arial, Helvetica, sans-serif';
-  var INK='#202124', SUB='#5f6368', BLUE='#1a73e8', HAIR='#e8e8e8', BARBG='#f8f9fb', WHITE='#fff';
+  var INK='#202124', SUB='#5f6368', BLUE='#1a73e8', HAIR='#e0e0e0', BARBG='#f8f9fb', WHITE='#fff';
   var LEFT=84;          /* content left edge, 190px in the capture */
   var ICONX=21, ICONSZ=42, ROWPITCH=84, ROW1CY=168;   /* Settings rows */
 
@@ -205,7 +205,7 @@
   function blueBtn(label,onclick,mt){
     var d=el('div',null,label);
     d.style.cssText='display:inline-flex;align-items:center;justify-content:center;height:40px;'+
-      'padding:0 12px;margin:'+(mt==null?38:mt)+'px 0 0 '+LEFT+'px;border-radius:4px;background:'+BLUE+';'+
+      'padding:0 10px;margin:'+(mt==null?38:mt)+'px 0 0 '+LEFT+'px;border-radius:4px;background:'+BLUE+';'+
       'color:#fff;font:500 17px '+MONO+';cursor:pointer;align-self:flex-start';
     d.onclick=function(e){e.stopPropagation();snd('tick');onclick();};
     return d;
@@ -239,37 +239,47 @@
   function batterySaver(b){
     var body=frame(b,'Battery Saver',{time:'3:29',barBg:BARBG,onBack:function(){openApp('settings');}});
     /* switch row: the capture puts the 81px switch at x 950, y 262 */
-    var r=el('div',null,
-      '<div style="flex:1;font:400 20px '+MONO+';color:'+INK+'">Turn on automatically</div>'+
-      '<div class="tg" style="width:38px;height:26px;border-radius:13px;background:'+BLUE+';position:relative;flex:0 0 auto">'+
-        '<div class="kn" style="position:absolute;top:3px;left:16px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s"></div></div>');
-    r.style.cssText='display:flex;align-items:center;padding:14px 23px 14px '+LEFT+'px;background:'+WHITE+';cursor:pointer';
-    r.onclick=function(){
-      snd('tick');
-      var t=r.querySelector('.tg'),k=r.querySelector('.kn');
-      var was=t.style.background===BLUE||t.style.background==='rgb(26, 115, 232)';
-      t.style.background=was?'#dadce0':BLUE;k.style.left=was?'3px':'16px';
-      toast(was?'Turn on automatically off':'Turn on automatically on');
+    var sw=el('div',null,'');
+    sw.style.cssText='position:relative;width:39px;height:24px;flex:0 0 auto;cursor:pointer';
+    var strack=el('div',null,'');
+    strack.style.cssText='position:absolute;left:0;top:2px;width:39px;height:20px;border-radius:10px;'+
+      'background:#c6dbfa;transition:background .15s';
+    var sthumb=el('div',null,'');
+    sthumb.style.cssText='position:absolute;top:0;left:14px;width:23px;height:23px;border-radius:50%;'+
+      'background:#1d70e1;box-shadow:0 1px 2px rgba(0,0,0,.28);transition:left .15s,background .15s';
+    sw.appendChild(strack);sw.appendChild(sthumb);
+    var swOn=true;
+    sw.onclick=function(e){
+      e.stopPropagation();snd('tick');
+      swOn=!swOn;
+      strack.style.background=swOn?'#c6dbfa':'#e0e0e0';
+      sthumb.style.background=swOn?'#1d70e1':'#8f8f8f';
+      sthumb.style.left=swOn?'14px':'2px';
+      toast(swOn?'Turn on automatically on':'Turn on automatically off');
     };
+    var r=el('div',null,'<div style="flex:1;font:400 20px '+MONO+';color:'+INK+'">Turn on automatically</div>');
+    r.appendChild(sw);
+    r.style.cssText='display:flex;align-items:center;padding:14px 23px 14px '+LEFT+'px;background:'+WHITE+';cursor:pointer';
+    r.onclick=function(){sw.click();};
     body.appendChild(r);
 
     /* At N% with its slider */
     var wrap=el('div',null,'');
-    wrap.style.cssText='padding:17px 32px 0 '+LEFT+'px;background:'+WHITE;
+    wrap.style.cssText='padding:17px 37px 0 '+LEFT+'px;background:'+WHITE;
     var lab=el('div',null,'At 15%');
     lab.style.cssText='font:400 20px/20px '+MONO+';color:'+INK;
     wrap.appendChild(lab);
     var track=el('div',null,'');
-    track.style.cssText='position:relative;height:4px;border-radius:2px;background:#d2e3fc;margin:30px 0 0;cursor:pointer';
+    track.style.cssText='position:relative;height:2px;border-radius:1px;background:#c6dbfa;margin:31px 0 0;cursor:pointer';
     var fill=el('div',null,'');
-    fill.style.cssText='position:absolute;left:0;top:0;height:4px;border-radius:2px;background:'+BLUE+';width:15%';
+    fill.style.cssText='position:absolute;left:0;top:0;height:2px;border-radius:1px;background:#1d70e1;width:15%';
     var knob=el('div',null,'');
-    knob.style.cssText='position:absolute;top:-7px;width:18px;height:18px;border-radius:50%;background:'+BLUE+';left:calc(15% - 11px)';
+    knob.style.cssText='position:absolute;top:-6.5px;width:15px;height:15px;border-radius:50%;background:#1d70e1;left:calc(15% - 7.5px)';
     track.appendChild(fill);track.appendChild(knob);
     var pct=15;
     function setPct(p){
       pct=Math.max(5,Math.min(75,p));
-      fill.style.width=pct+'%';knob.style.left='calc('+pct+'% - 11px)';
+      fill.style.width=pct+'%';knob.style.left='calc('+pct+'% - 7.5px)';
       lab.textContent='At '+pct+'%';
     }
     track.onclick=function(e){
@@ -290,8 +300,7 @@
 
     body.appendChild(hairline(16));
     var note=el('div',null,
-      '<div style="width:23px;flex:0 0 auto;padding-top:2px;margin-right:40px">'+
-        svg('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',24,'#5f6368')+'</div>'+
+      '<img src="assets/pie-settings/info.png" alt="" style="width:23px;height:23px;flex:0 0 auto;margin:2px 40px 0 0">'+
       '<div style="flex:1;font:400 17px/20px '+MONO+';color:'+SUB+'">'+
         'To extend your battery life, Battery Saver turns off some device features and restricts apps.</div>');
     note.style.cssText='display:flex;padding:33px 12px 0 21px;background:'+WHITE;
