@@ -87,7 +87,8 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 #tab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
 #drawer{position:absolute;left:0;right:0;top:38px;bottom:0;background:rgba(0,0,0,.97);z-index:30;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding-top:16px;overflow-y:auto}
 #drawer.open{transform:translateY(0)}
-#drawer .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0}
+#home.dopen #wsearch,#home.dopen #shortcuts,#home.dopen .aclock,#home.dopen #wpow{visibility:hidden}
+#drawer .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 0}
 .ai{text-align:center;cursor:pointer;font-size:20px;text-shadow:0 1px 2px #000}.ai img{width:84px;height:84px;display:block;margin:0 auto 2px;transition:transform .12s}.ai:active img{transform:scale(.88)}
 #dtab{position:absolute;left:50%;top:0;margin-left:-48px;width:96px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 #dtab i{display:block;width:8px;height:8px;border-radius:50%;background:#bbb;margin:0 5px}
@@ -256,6 +257,7 @@ body{font-family:'DroidSans','Noto Sans Bengali',Arial,sans-serif;background:rad
 <script src="gingerbread-phone.js"></script>
 <script src="gingerbread-browser.js"></script>
 <script src="gingerbread-gallery.js"></script>
+<script src="gingerbread-google.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const LS='osrw_v23a';
@@ -289,13 +291,15 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['alarmclock','Alarm Clock','অ্যালার্ম'],['camera','Camera','ক্যামেরা'],['gallery','Gallery','গ্যালারি'],['settings','Settings','সেটিংস']];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্টাক্ট'],['messaging','Messaging','মেসেজ'],['market','Android Market','মার্কেট'],['browser','Browser','ব্রাউজার'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['email','Email','ইমেইল'],['gallery','Gallery','গ্যালারি'],['gmail','Gmail','জিমেইল'],['maps','Maps','ম্যাপস'],['settings','Settings','সেটিংস']];
+const DRAWER=['market','browser','calculator','camera','alarmclock','email','gallery','gmail','maps','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
 
 /* layers */
 const L={boot:$('boot'),lock:$('lock'),home:$('home'),app:$('app'),egg:$('egg')};let cur='boot';
-function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')$('drawer').classList.remove('open');$('shade').classList.remove('open');hmenu(false);}
+function show(n){Object.entries(L).forEach(([k,e])=>e.classList.toggle('on',k===n));cur=n;if(n!=='home')dclose();$('shade').classList.remove('open');hmenu(false);}
+function dclose(){$('drawer').classList.remove('open');$('home').classList.remove('dopen');}
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
@@ -354,9 +358,9 @@ let lpT=null;
 $('home').addEventListener('pointerdown',e=>{if(e.target.closest('.sc,#tab,#botbar,#wpow,#drawer,#wsearch,.aclock,.hmenu'))return;
   lpT=setTimeout(()=>{addHomeMenu();snd('tick');},600);});
 ['pointerup','pointermove','pointercancel'].forEach(ev=>$('home').addEventListener(ev,()=>clearTimeout(lpT)));
-$('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='home'){$('drawer').classList.remove('open');hmenu(false);}};
+$('kHome').onclick=()=>{if(cur==='app'||cur==='egg')show('home');else if(cur==='home'){dclose();hmenu(false);}};
 $('kBack').onclick=()=>{if($('hmenu').classList.contains('open')){hmenu(false);return;}
-  if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))$('drawer').classList.remove('open');};
+  if(cur==='egg'||cur==='app'){if(cur==='app'&&back){back();return;}show('home');}else if($('drawer').classList.contains('open'))dclose();};
 $('kEnd').onclick=()=>{save();show('lock');};
 $('kCall').onclick=()=>{if(cur==='lock')unlock();openApp('phone');};
 $('egg').onclick=()=>show('home');
@@ -370,8 +374,8 @@ $('wclock').onclick=()=>{snd('tick');openApp('alarmclock');};
 function build(){const s=$('shortcuts');s.innerHTML='';
   [['messaging',30,120],['contacts',170,120]].forEach(([id,x,y])=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='sc';d.style.cssText='left:'+x+'px;top:'+y+'px';
     d.innerHTML='<img src="assets/icons/'+id+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');openApp(id);};s.appendChild(d);});
-  const g=$('dg');g.innerHTML='';APPS.forEach(a=>{const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');$('drawer').classList.remove('open');openApp(a[0]);};g.appendChild(d);});}
-$('bbGrid').onclick=()=>{$('drawer').classList.add('open');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>$('drawer').classList.remove('open');
+  const g=$('dg');g.innerHTML='';DRAWER.forEach(id=>{const a=APPS.find(z=>z[0]===id);const d=document.createElement('div');d.className='ai';d.innerHTML='<img src="assets/icons/'+a[0]+'.png" alt="">'+nm(a);d.onclick=()=>{snd('tick');dclose();openApp(a[0]);};g.appendChild(d);});}
+$('bbGrid').onclick=()=>{$('drawer').classList.add('open');$('home').classList.add('dopen');snd('tick');};$('bbPhone').onclick=()=>{snd('tick');openApp('phone');};$('bbBrowser').onclick=()=>{snd('tick');openApp('browser');};$('dtab').onclick=()=>dclose();
 function wall(){const lv=S.wall==='live';const lb=$('livebg');if(lb){lb.classList.toggle('on',lv);if(!lb.childElementCount)for(let i=0;i<4;i++){const bm=document.createElement('div');bm.className='beam';bm.style.left=(i*120)+'px';bm.style.animationDelay=(i*-1.7)+'s';lb.appendChild(bm);}}const u=lv?'none':'url("'+wpu(S.wall)+'")';$('hbg').style.backgroundImage=u;$('lockbg').style.backgroundImage=lv?'url("'+wpu(0)+'")':u;}
 
 /* app framework */
@@ -405,6 +409,10 @@ B.messaging=b=>{if(!S.msgs)S.msgs=[{m:0,x:t('hi'),w:'Rafi'}];const th=el('div','
   s.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};bar.append(i,s);b.append(th,bar);b.style.bottom='360px';$('app').appendChild(osk(i));};
 
 B.browser=b=>{$('at').style.display='none';$('ab').style.top='38px';const gb=GingerbreadBrowser(b,{lang:S.lang,toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';window.appMenu=null;show('home');}});window.appMenu=gb.menu;back=()=>gb.back();}
+B.market=b=>{$('at').style.display='none';$('ab').style.top='38px';const gm=GingerbreadGoogle.market(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';show('home');}});back=()=>gm.back();}
+B.gmail=b=>{$('at').style.display='none';$('ab').style.top='38px';const gg2=GingerbreadGoogle.gmail(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';show('home');}});back=()=>gg2.back();}
+B.maps=b=>{$('at').style.display='none';$('ab').style.top='38px';const gmp=GingerbreadGoogle.maps(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';show('home');}});back=()=>gmp.back();}
+B.email=b=>{$('at').style.display='none';$('ab').style.top='38px';const gme=GingerbreadGoogle.email(b,{lang:S.lang,tick:()=>snd('tick'),toast:toast,onExit:()=>{$('at').style.display='';$('ab').style.top='84px';show('home');}});back=()=>gme.back();}
 B.calculator=b=>{let x='';const d=el('div','cd','0');const g=el('div','cg');
   ['C','(',')','/','7','8','9','*','4','5','6','-','1','2','3','+','0','.','&#9003;','='].forEach(k=>{const e=el('button','',k);if('/*-+'.includes(k))e.className='o';if(k==='=')e.className='e';
     e.onclick=()=>{snd('tick');if(k==='C')x='';else if(k==='&#9003;')x=x.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/().\s]+$/.test(x))throw 0;x=String(Math.round(Function('"use strict";return ('+x+')')()*1e10)/1e10);}catch(_){x='';d.textContent='Error';return;}}else x+=k;d.textContent=x||'0';};g.appendChild(e);});
