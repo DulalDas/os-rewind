@@ -349,14 +349,47 @@ function fit(){const s=$('screen');
     /* a handset fixed to the viewport keeps its own horizontal centring */
     const fixed=getComputedStyle(ph).position==='fixed';
     if(k<1){ph.style.transformOrigin='center center';
-      ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
-      ph.style.marginBottom=fixed?'':(-(1-k)*h)+'px';
-      if(fixed)ph.style.top=(pad/2)+'px';}
+      /* scale until the whole column fits, and keep a real gap between the
+         scaled handset and the caption below it (the old -(1-k)*h pulled the
+         caption up inside the handset and left the footer 27px past the
+         viewport) */
+      for(let n=0;n<10;n++){
+        ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
+        ph.style.marginBottom=fixed?'':(-(1-k)*h+12)+'px';
+        if(fixed)ph.style.top=(pad/2)+'px';
+        if(document.documentElement.scrollHeight<=innerHeight+1) break;
+        k*=0.98;
+      }}
     else{ph.style.transform='';ph.style.marginBottom='';if(fixed)ph.style.top='';}
     document.body.style.justifyContent=(!portrait||chrome+k*h+gap>innerHeight)?'flex-start':'';
   }
   $('cv').style.transform='scale('+(s.clientWidth/480)+')';}
 addEventListener('resize',fit);
+/* late pass: fit() measures before the footer and caption have their final
+   height, so the column could still run past the viewport (27px at 360x640,
+   28px at 412x700) and the negative margin pulled the caption up inside the
+   handset. Shrink only, against the real laid-out page. */
+function fitLate(){
+  const ph=document.querySelector('.phone');if(!ph)return;
+  const fixed=getComputedStyle(ph).position==='fixed';
+  let m=(getComputedStyle(ph).transform||'').match(/matrix\(([^)]+)\)/);
+  let k=m?parseFloat(m[1].split(',')[0])||1:1, guard=0;
+  const dn=document.querySelector('.devname');
+  const apply=()=>{ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
+    ph.style.marginBottom=fixed?'':(ph.offsetHeight*(k-1)+12)+'px';};
+  const gap=()=>{if(!dn||fixed)return;
+    dn.style.transform='none';
+    const pb=ph.getBoundingClientRect().bottom,dt=dn.getBoundingClientRect().top;
+    const dy=(pb+20)-dt;
+    if(Math.abs(dy)>1)dn.style.transform='translateY('+dy+'px)';};
+  for(let outer=0;outer<4;outer++){
+    apply();gap();
+    if(document.documentElement.scrollHeight<=innerHeight+1)break;
+    while(document.documentElement.scrollHeight>innerHeight+1&&guard++<30){k*=0.97;apply();gap();}
+  }
+}
+setTimeout(fitLate,500);setTimeout(fitLate,1400);setTimeout(fitLate,2600);
+addEventListener('resize',()=>setTimeout(fitLate,350));
 
 /* i18n */
 const T={en:{car:'OS Rewind Wireless',slide:'Slide to unlock',emg:'Emergency call',hint:'Tap the tab below for all applications',notifs:'Notifications',clear:'Clear notifications',
