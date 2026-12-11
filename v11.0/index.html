@@ -626,7 +626,7 @@ document.addEventListener('click',e=>{
   const p=e.changedTouches?e.changedTouches[0]:e;
   const k=scale(), dx=(p.clientX-x0)/k, dy=(p.clientY-y0)/k, dt=Date.now()-t0;
   if(dt>900||(Math.abs(dx)<28&&Math.abs(dy)<28))return;
-  if(Math.abs(dx)>Math.abs(dy)){ if(dx>60&&x0/ (scr.clientWidth/360) <30) back(); return; }
+  if(Math.abs(dx)>Math.abs(dy)){ if(dx>60&&(x0-scr.getBoundingClientRect().left)/(scr.clientWidth/360) <30) back(); return; }
   if(dy<-40){ // swipe up
     if(L==='lock')show('home');
     else if(L==='home')show('drawer');

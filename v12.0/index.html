@@ -404,6 +404,19 @@ body>*{flex:0 0 auto}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
+
+<style id="osrn-p17">
+#wall{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
+#lock{background:url(assets/p17/lock.jpg) 0 0/100% 100% no-repeat!important}
+#home{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
+#drawer{background:url(assets/p17/drawer.jpg) 0 0/100% 100% no-repeat!important}
+#lock>*,#home>*,#drawer>*{display:none!important}
+#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{display:block!important}
+#sb,#st,#abar,#abody,#ah,#am,#as{display:none!important}
+#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
+.p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -626,7 +639,7 @@ document.addEventListener('click',e=>{
   const p=e.changedTouches?e.changedTouches[0]:e;
   const k=scale(), dx=(p.clientX-x0)/k, dy=(p.clientY-y0)/k, dt=Date.now()-t0;
   if(dt>900||(Math.abs(dx)<28&&Math.abs(dy)<28))return;
-  if(Math.abs(dx)>Math.abs(dy)){ if(dx>60&&x0/ (scr.clientWidth/360) <30) back(); return; }
+  if(Math.abs(dx)>Math.abs(dy)){ if(dx>60&&(x0-scr.getBoundingClientRect().left)/(scr.clientWidth/360) <30) back(); return; }
   if(dy<-40){ // swipe up
     if(L==='lock')show('home');
     else if(L==='home')show('drawer');
@@ -756,6 +769,19 @@ body.osrn-fs .phone>div{border-radius:0!important}
       },true);
     });
   }
+  /* poster-17 pill-only nav: swipe up from the gesture pill opens Recents while an app is open */
+  if(!hitBtns.length && navEl){
+    var gy=null,gx=null,gt=0;
+    doc.addEventListener('touchstart',function(e){ var p=e.touches&&e.touches[0]; if(!p)return;
+      var r=rectOf(screenEl()); if(!r.h)return;
+      if(p.clientY < r.t+r.h*0.86) return;
+      gy=p.clientY; gx=p.clientX; gt=Date.now(); },{capture:true,passive:true});
+    doc.addEventListener('touchend',function(e){ if(gy===null)return;
+      var p=e.changedTouches&&e.changedTouches[0]; var y0=gy; gy=null; if(!p)return;
+      var dy=p.clientY-y0, dx=Math.abs(p.clientX-gx), dt=Date.now()-gt;
+      if(dt>900||dy>-40||dx>70)return;
+      if(cur==='appv'){ goRec(); } },{capture:true,passive:true});
+  }
   place(); setInterval(place,400); addEventListener('resize',place); addEventListener('scroll',place,true);
   function setPar(){ var ph=doc.querySelector('.phone'); if(!ph)return;
     if(doc.body.classList.contains('osrn-fs'))return;
@@ -812,5 +838,44 @@ body.osrn-fs .phone>div{border-radius:0!important}
 </script>
 
 
+
+<script id="osrn-p17-hits">
+(function(){
+  var doc=document;
+  function place(layer,items){
+    var L=doc.getElementById(layer); if(!L)return;
+    var wrap=doc.createElement('div');
+    wrap.className='p17wrap'; wrap.style.cssText='position:absolute;inset:0;z-index:70';
+    items.forEach(function(it){
+      var b=doc.createElement('button'); b.className='p17h';
+      b.setAttribute('aria-label',it[4]);
+      b.style.left=(it[0]*100)+'%'; b.style.top=(it[1]*100)+'%';
+      b.style.width=(it[2]*100)+'%'; b.style.height=(it[3]*100)+'%';
+      b.style.transform='translate(-50%,-50%)';
+      b.onclick=function(e){e.stopPropagation(); e.preventDefault(); openApp({id:it[5],n:it[4]});};
+      wrap.appendChild(b);
+    });
+    L.appendChild(wrap);
+  }
+  var X=[0.1535,0.378,0.604,0.8326];
+  var home=[[X[0],0.6787,0.17,0.085,'Gmail','gmail'],[X[1],0.6787,0.17,0.085,'Games','play'],[X[2],0.6787,0.17,0.085,'Wallpaper','wallpaper'],[X[3],0.6787,0.17,0.085,'Palette','palette'],
+            [X[0],0.8283,0.17,0.085,'Phone','phone'],[X[1],0.8283,0.17,0.085,'Messages','messaging'],[X[2],0.8283,0.17,0.085,'Chrome','chrome'],[X[3],0.8283,0.17,0.085,'Camera','camera'],
+            [0.5,0.895,0.88,0.062,'Search','search']];
+  var DX=[0.1516,0.3839,0.6161,0.8484], DY=[0.1884,0.3310,0.4542,0.5783,0.7016,0.8257,0.9481];
+  var LBL=[['Calendar','calendar'],['Gmail','gmail'],['Play Store','play'],['Wallpaper & style','wallpaper'],
+           ['Clock','clock'],['Messages','messaging'],['Chrome','chrome'],['Contacts','contacts'],
+           ['YT Music','music'],['YouTube','youtube'],['Maps','maps'],['Work','work'],
+           ['Spotify','spotify'],['WhatsApp','whatsapp'],['Camera','camera'],['Contacts','contacts'],
+           ['Phone','phone'],['Messenger','messenger'],['PayPal','paypal'],['Reddit','reddit'],
+           ['Messages','messaging'],['Play Store','play'],['Sleep','sleep'],['Sound','music'],
+           ['Wallpaper & style','wallpaper'],['WhatsApp','whatsapp'],['Calendar','calendar'],['Settings','settings']];
+  var drawer=[];
+  for(var r=0;r<7;r++) for(var c=0;c<4;c++){ var i=r*4+c; var l=LBL[i]||['App','files'];
+    drawer.push([DX[c],DY[r],0.21,0.115,l[0],l[1]]); }
+  place('home',home); place('drawer',drawer);
+  var lk=doc.getElementById('lock');
+  if(lk){ lk.addEventListener('click',function(){ try{ if(window.unlock)unlock(); else show('home'); }catch(e){} },true); }
+})();
+</script>
 </body>
 </html>
