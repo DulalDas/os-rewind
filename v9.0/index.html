@@ -583,7 +583,7 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['battery','Battery','ব্যাটারি'],['notifch','Apps & notifications','অ্যাপস ও নোটিফিকেশন'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর']];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['battery','Battery','ব্যাটারি'],['notifch','Apps & notifications','অ্যাপস ও নোটিফিকেশন'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['twitter','Twitter','টুইটার'],['linkedin','LinkedIn','লিংকডইন']];
 const DRAWER=['gmail','calendar','chrome','phone','maps','youtube','drive','calculator','photos','contacts','messaging','music','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
@@ -1084,8 +1084,8 @@ init();
      so no cell is a dead click while the three signature apps are being built */
   var TG=[['contacts','gmail','camera','play','appsfolder'],
     ['phone','messaging','settings','drive','newsstand'],
-    ['browser','calendar','calendar','browser','movies'],
-    ['drive','maps','keep','photos','browser'],
+    ['twitter','calendar','calendar','browser','movies'],
+    ['drive','maps','keep','photos','linkedin'],
     ['drive','gmail','youtube','maps','music'],
     ['chrome','messaging','messaging','newsstand','contacts']];
 
@@ -1167,6 +1167,35 @@ B.keep=b=>{$('at').style.display='';$('ab').style.top='84px';
  [['Poster colours','Warm greys, teal accent'],['Nav bar rows','Four rows on this page'],['Caption copy','Android 9 Pie']].forEach(function(d){
   var n=el('div','');n.style.cssText='margin:10px 14px;padding:12px;border-radius:8px;background:#1d2126;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
   n.innerHTML='<div style="font-weight:500;margin-bottom:4px">'+d[0]+'</div><div style="color:#9aa0a6">'+d[1]+'</div>';b.appendChild(n);});};
+
+</script>
+<script>
+
+B.photos=b=>{$('at').style.display='none';$('ab').style.top='34px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Photos';b.appendChild(bar);
+ var art=['assets/photos/bentgrass-p.jpg','assets/photos/canyon-p.jpg','assets/photos/goldengate-p.jpg','assets/photos/jellyfish-p.jpg','assets/photos/leaves-p.jpg','assets/photos/monumentvalley-p.jpg'];
+ var g=el('div','');g.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px';
+ for(var i=0;i<60;i++){var c=el('div','');
+  c.style.cssText='height:54px;background:url('+art[i%art.length]+') '+(3+(i*13)%94)+'% '+(3+(i*41)%94)+'%/ '+(150+(i*9)%100)+'% '+(150+(i*17)%100)+'% no-repeat';
+  g.appendChild(c);}
+ b.appendChild(g);};
+
+B.twitter=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Twitter';b.appendChild(bar);
+ [['OS Rewind','@osrewind','Posters rebuilt pixel by pixel. Android 9 Pie is the newest room.','12','48'],
+  ['Dulal Das','@dulal','Testing the museum on a 412px screen.','5','19'],
+  ['Android Museum','@androidmuseum','Honeycomb tablets are back on display.','31','104']].forEach(function(t){
+  var n=el('div','');n.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
+  n.innerHTML='<div style="font-weight:500">'+t[0]+' <span style="color:#8899a6;font-weight:400">'+t[1]+'</span></div><div style="margin:4px 0 6px;line-height:1.45">'+t[2]+'</div><div style="color:#8899a6;font-size:12px">'+t[3]+' retweets · '+t[4]+' likes</div>';
+  n.onclick=function(){snd('tick');toast('Opening post');};b.appendChild(n);});};
+
+B.linkedin=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='LinkedIn';b.appendChild(bar);
+ [['Rafi Ahmed','Curator, OS Rewind','Rebuilt the Pie room this week. Twelve posters, one per era.'],
+  ['Nadia Khan','Product designer','The tablet rooms are the ones people linger in.']].forEach(function(p){
+  var n=el('div','');n.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
+  n.innerHTML='<div style="font-weight:500">'+p[0]+'</div><div style="color:#9aa0a6;font-size:12px;margin:1px 0 6px">'+p[1]+'</div><div style="line-height:1.45">'+p[2]+'</div>';
+  b.appendChild(n);});};
 
 </script>
 <script>/* a builder that throws must not leave a blank screen: say so instead */
