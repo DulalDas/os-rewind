@@ -404,6 +404,12 @@ body>*{flex:0 0 auto}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
+<style id="osrn-pill">
+/* Android 10+ draws the gesture pill on every screen, apps included, in a colour that contrasts
+   with what is behind it; the app body has to end above it. */
+body:has(#appv.on) #nav .gpill{background:rgba(0,0,0,.55);opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.38)}
+body:has(#appv.on) #abody{bottom:var(--navh)!important}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>

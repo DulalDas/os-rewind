@@ -418,6 +418,12 @@ body:has(#appv.on) #sb,body:has(#appv.on) #st{display:block!important}
 .p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
 </style>
+<style id="osrn-pill">
+/* Android 10+ draws the gesture pill on every screen, apps included, in a colour that contrasts
+   with what is behind it; the app body has to end above it. */
+body:has(#appv.on) #nav .gpill{background:rgba(0,0,0,.55);opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.38)}
+body:has(#appv.on) #abody{bottom:var(--navh)!important}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
