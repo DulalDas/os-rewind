@@ -422,18 +422,9 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 /* ===== Android 9 Pie: poster 14 shell ===== */
 #cv{width:480px!important;height:968px!important}
 .screen{aspect-ratio:480/968!important}
-.phone{width:480px;height:968px;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--piefit,1));transform-origin:center center}
-/* the fit script rewrites transform to scale(k) alone, which drops the translate(-50%) and leaves the 480px box hanging off the right edge; centre with a margin instead so any scale stays centred */
-.phone{left:50%!important;margin-left:-240px!important;transform-origin:center top!important}
-html,body{overflow:hidden!important;height:100%}
 
 /* the full-bleed phone hides the page chrome, but the way back to the index has to stay
    reachable: a small floating link above the handset, outside the poster layout */
-a.crumb{display:block!important;position:fixed;left:8px;top:8px;width:30px;height:30px;z-index:200;background:rgba(8,10,14,.66);border-radius:50%;font-size:0;line-height:30px;text-align:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.4);overflow:hidden}
-a.crumb::after{content:"\2190";font-size:15px;line-height:30px;color:#c8d3de}
-a.crumb:hover{background:rgba(8,10,14,.9)}
-.foot,.devname,.keys,.brand,.crumb,.how,#boothint,#shade,.hw,.speaker,.chin{display:none!important}
-.screen{width:480px;height:968px;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 #sb,#navb,#livebg,#wsearch,#wclock,#jclock,#dots,#hgoogle,#hplay,#shortcuts,#botbar,#dtabs,#wgt,#shade,#homeclock,#wpow,#hmenu,#egg{display:none!important}
 .dim{display:none!important}
 #lkm,#lt,#ld,.car,#ring,#lockchev,#camlock,#lockhint,#lockmore,.slider{display:none!important}
@@ -457,8 +448,7 @@ a.crumb:hover{background:rgba(8,10,14,.9)}
 #piegrid .pc img{width:60px;height:60px;display:block;margin:0 auto}
 #piegrid .pc span{display:block;margin-top:0;font:400 13px Roboto,Arial,sans-serif;color:#1a1a1a;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#boot,.foot,.devname,.keys,.brand,.crumb,.how,#shade,.hw,.speaker,.chin{display:none!important}
-</style>
+#boot,</style>
 <style id="osrn-premium">
 :root{--era:#0c67e0}
 body{background:
@@ -524,7 +514,7 @@ body>*{flex:0 0 auto}
     </div>
     <div class="glare"></div>
   </div>
-  <div class="devname">OS Rewind Nexus 5X &middot; Android 7.0</div>
+  <div class="devname">OS Rewind Pixel 3 &middot; Android 9.0</div>
   <div class="keys">
     <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
   </div>
