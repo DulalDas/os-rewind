@@ -25,7 +25,6 @@
       +'<div style="position:absolute;left:8%;bottom:10%;width:18px;height:18px;border-left:2px solid rgba(255,255,255,.9);border-bottom:2px solid rgba(255,255,255,.9)"></div>'
       +'<div style="position:absolute;right:8%;bottom:10%;width:18px;height:18px;border-right:2px solid rgba(255,255,255,.9);border-bottom:2px solid rgba(255,255,255,.9)"></div>'
       +'<div style="position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(255,255,255,.55);border-radius:50%"></div>'
-      +'<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font:500 10px/1.3 system-ui,sans-serif;color:rgba(255,255,255,.75)">Reconstruction - no camera sensor</div>'
       +'</div></div>'
       +'<div style="height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b0b0d">'
       +'<button id="osrn-flash" aria-label="Flash" style="all:unset;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1c1c20;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(255,255,255,.75)"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></button>'
@@ -56,7 +55,7 @@
     }).join('');
     return '<div class="osrn-gal" style="position:absolute;inset:0;overflow:auto;background:var(--sheet,#fffbfe);color:var(--ink,#1c1b1f)">'
       +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px">'+cells+'</div>'
-      +'<div style="padding:12px 14px;font:400 11px/1.4 system-ui,sans-serif;color:var(--subtle,#49454f)">Photos from the artwork of this era. Camera shots appear here for this session only.</div></div>';
+      +'</div>';
   };
   function wireGal(){
     var body=document.getElementById('abody'); if(body){body.style.background='';}

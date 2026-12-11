@@ -141,15 +141,15 @@
     s.bar.append(el('div', 'ti', 'Photos'),
       act(s.bar, ICON.search, function () { toast('Search photos'); }, 'Search'),
       act(s.bar, ICON.dots, function () { toast('Select, Layout, Settings'); }, 'More'));
-    s.body.appendChild(el('div', 'phead', 'Museum samples \u00b7 offline reconstruction'));
+    s.body.appendChild(el('div', 'phead', 'Photos on device'));
     var grid = el('div', 'pgrid');
     [['#4285f4', '#34a853'], ['#ea4335', '#fbbc05'], ['#7b1fa2', '#26a69a'],
      ['#0288d1', '#01579b'], ['#e64a19', '#f57c00'], ['#388e3c', '#7cb342'],
      ['#5e35b1', '#3949ab'], ['#00897b', '#00acc1'], ['#6d4c41', '#8d6e63']].forEach(function (c, i) {
       var t = el('div', 'pcell');
       t.style.background = 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
-      t.title = 'Sample photo ' + (i + 1);
-      t.onclick = function () { if (window.snd) snd('tick'); toast('Sample photo \u00b7 offline museum'); };
+      t.title = 'Photo ' + (i + 1);
+      t.onclick = function () { if (window.snd) snd('tick'); toast('Photo ' + (i + 1)); };
       grid.appendChild(t);
     });
     s.body.appendChild(grid);

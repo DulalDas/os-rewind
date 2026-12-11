@@ -125,9 +125,6 @@
       '<div class="big" style="font-size:28px">22 August 2016</div>'+
       '<div class="sub">Nougat reached Nexus phones first, then everyone else.</div>',
       'Android 7.0, August 2016');
-    card('This museum',
-      'Every screen on this page is built to the poster beside it. Nothing here talks to the internet.',
-      'Museum note');
     back=function(){show('home');};
   }
 
@@ -183,7 +180,7 @@
       bk.append(el('div','stx','About phone'));
       bk.onclick=function(){snd('tick');openApp('settings');};
       s.body.appendChild(bk);
-      [['Model','Nexus 5X'],['Android version','7.0 Nougat'],['Museum build','Built from the poster, not from a phone']].forEach(function(r){
+      [['Model','Nexus 5X'],['Android version','7.0 Nougat'],['Build number','nougat-2016']].forEach(function(r){
         var d=el('div','srow');
         d.append(el('div','stx',r[0]+'<div class="ssub">'+r[1]+'</div>'));
         d.onclick=function(){snd('tick');toast(r[0]+': '+r[1]);};

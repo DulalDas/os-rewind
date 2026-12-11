@@ -524,7 +524,7 @@ $('egg').onclick=()=>show('home');
 $('lock').onclick=()=>show('home');
 if($('chev'))$('chev').onclick=()=>show('drawer');
 $('pillwrap').onclick=()=>show('drawer');
-$('dsearch').onclick=()=>toast('Search');
+/* the pill is painted into the poster on this page: no handler, so it reads as artwork */
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
 const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
@@ -599,7 +599,7 @@ function renderApp(){
  if(APP.id==='messaging'&&STACK[0]==='thread') html=msgsThread(STACK[1]);
  else if(APP.id==='settings'&&STACK[0]==='detail') html=settingsDetail(STACK[1],STACK[2]);
  else if(APP.id==='gallery'&&STACK[0]==='photo') html=photoView(STACK[1]);
- else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div><div class="srow">This app screen is part of the simulation.</div></div>'))();
+ else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div><div class="srow">App is not installed</div></div>'))();
  $('abody').innerHTML=html;
  if(APP.id==='calculator')wireCalc();
  if(APP.id==='clock'){tick();buildTicks();tickHands();}
