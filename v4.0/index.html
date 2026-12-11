@@ -107,6 +107,33 @@ body>*{flex:0 0 auto}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
 <style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
+<style id="hb-css">
+.hbwrap{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b0f14;color:#dfe6ee;font:400 14px Roboto,Arial,sans-serif}
+.hbtabs{display:flex;gap:2px;background:#141a21;padding:6px 6px 0}
+.hbtab{padding:6px 14px;background:#1d242c;border-radius:6px 6px 0 0;font-size:12px;color:#9fb0c0;cursor:pointer;max-width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hbtab.on{background:#0b0f14;color:#fff}
+.hbbar{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid #1c232b}
+.hbic{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:#1a222b;cursor:pointer;font-size:14px;color:#cfe0f0;flex:0 0 auto}
+.hburl{flex:1;padding:7px 12px;border-radius:15px;background:#1a222b;color:#cfe0f0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbpage{flex:1;overflow:auto;padding:16px 18px}
+.hbpage h1{font:500 22px Roboto,Arial,sans-serif;margin:0 0 10px;color:#fff}
+.hbpage p{font:400 14px/1.6 Roboto,Arial,sans-serif;color:#b9c6d3;margin:0 0 12px}
+.hbpage .rowh{padding:10px 0;border-bottom:1px solid #1c232b;color:#dfe6ee;cursor:pointer}
+.hbmenu{position:absolute;right:10px;top:82px;background:#1d242c;border:1px solid #2a323b;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.55);z-index:9}
+.hbmenu div{padding:10px 18px;font-size:13px;color:#dfe6ee;cursor:pointer;white-space:nowrap}
+.ggwrap{position:absolute;inset:0;display:flex;flex-direction:column;background:#0b0f14;color:#dfe6ee;font:400 14px Roboto,Arial,sans-serif}
+.ggtop{padding:18px 18px 10px;background:#141a21}
+.gglogo{font:700 30px Roboto,Arial,sans-serif;letter-spacing:1px}
+.gglogo b:nth-child(1){color:#4285f4}.gglogo b:nth-child(2){color:#ea4335}.gglogo b:nth-child(3){color:#fbbc05}.gglogo b:nth-child(4){color:#4285f4}.gglogo b:nth-child(5){color:#34a853}.gglogo b:nth-child(6){color:#ea4335}
+.ggbox{display:flex;gap:8px;padding:12px 18px}
+.ggbox input{flex:1;padding:10px 14px;border-radius:18px;border:1px solid #2a323b;background:#111820;color:#e8eef4;font:400 14px Roboto,Arial,sans-serif;outline:none}
+.ggbtn{padding:10px 16px;border-radius:18px;background:#4285f4;color:#fff;font:500 14px Roboto,Arial,sans-serif;cursor:pointer}
+.ggres{padding:6px 18px 18px}
+.ggres .r{padding:12px 0;border-bottom:1px solid #1c232b;cursor:pointer}
+.ggres .r .t{color:#8ab4f8;font:500 15px Roboto,Arial,sans-serif}
+.ggres .r .u{color:#5f6b76;font:400 12px Roboto,Arial,sans-serif;margin:2px 0 4px}
+.ggres .r .d{color:#b9c6d3;font:400 13px/1.5 Roboto,Arial,sans-serif}
+</style>
 </head>
 <body data-osrn="tiles">
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -151,6 +178,35 @@ mk('lock',TILES.lock); mk('home',TILES.home); mk('drawer',TILES.drawer);
 const APPS=ERA.apps;
 function app(id){return APPS.find(a=>a.id===id)}
 function rows(items){return items.map(r=>'<div class="row'+(r[3]?' tap':'')+'"><span class="ic">'+r[0]+'</span><div>'+r[1]+(r[2]?'<div class="sub">'+r[2]+'</div>':'')+'</div></div>').join('')}
+
+var HB={hist:['android.com/icecream'],i:0,menu:false,tab:0,gg:''};
+var HBP={
+ 'android.com/icecream':{t:'Android 4.0 Ice Cream Sandwich',h:'<h1>Android 4.0 Ice Cream Sandwich</h1><p>Ice Cream Sandwich on the tablet. A holographic interface, a system bar along the bottom, and apps that use the whole screen.</p><div class="rowh" data-act="hb-go" data-url="android.com/features">Features &rsaquo;</div><div class="rowh" data-act="hb-go" data-url="android.com/about">About this build &rsaquo;</div><div class="rowh" data-act="hb-go" data-url="android.com/apps">Apps &rsaquo;</div>'},
+ 'android.com/features':{t:'Features',h:'<h1>Features</h1><p>Fragments and the action bar carried over, a redesigned keyboard, and a browser with tabs and a quick menu.</p><div class="rowh" data-act="hb-go" data-url="android.com/icecream">&lsaquo; Back to the front page</div>'},
+ 'android.com/about':{t:'About this build',h:'<h1>About this build</h1><p>Android 3.0, tablet build. This page lives on the device, so it works with no network.</p><div class="rowh" data-act="hb-go" data-url="android.com/icecream">&lsaquo; Back to the front page</div>'},
+ 'android.com/apps':{t:'Apps',h:'<h1>Apps</h1><p>Browser, Camera, Gallery, Clock, Calculator, Contacts, Email, Settings and Files.</p><div class="rowh" data-act="hb-go" data-url="android.com/icecream">&lsaquo; Back to the front page</div>'}
+};
+function hbUrl(){return HB.hist[HB.i]}
+function hbBrowser(){
+ var u=hbUrl(),p=HBP[u]||HBP['android.com/icecream'];
+ var tabs=HB.hist.slice(0,2).map(function(x,i){return '<div class="hbtab'+(i===HB.i?' on':'')+'" data-act="hb-tab" data-i="'+i+'">'+((HBP[x]||{}).t||x)+'</div>';}).join('');
+ var menu=HB.menu?'<div class="hbmenu"><div data-act="hb-menu-close">New tab</div><div data-act="hb-menu-close">Bookmarks</div><div data-act="hb-menu-close">Find on page</div><div data-act="hb-menu-close">Settings</div></div>':'';
+ return '<div class="hbwrap"><div class="hbtabs">'+tabs+'</div>'+
+  '<div class="hbbar"><div class="hbic" data-act="hb-back">&lsaquo;</div><div class="hburl">http://'+u+'</div><div class="hbic" data-act="hb-reload">&#8635;</div><div class="hbic" data-act="hb-menu">&#8942;</div></div>'+
+  menu+'<div class="hbpage">'+p.h+'</div></div>';
+}
+function hbGoogle(){
+ var res='';
+ if(!HB.gg){res='<div class="ggres">'+[['Android 4.0 Ice Cream Sandwich','android.com/icecream','The tablet release.'],['Ice Cream Sandwich tablets','android.com/features','What the tablet build adds.'],['Browser tips','android.com/apps','Tabs and the quick menu.']].map(function(r){
+   return '<div class="r" data-act="hb-go" data-url="'+r[1]+'"><div class="t">'+r[0]+'</div><div class="u">http://'+r[1]+'</div><div class="d">'+r[2]+'</div></div>';}).join('')+'</div>';}
+ if(HB.gg){res='<div class="ggres">'+[['Android 4.0 Ice Cream Sandwich','android.com/icecream','The tablet release. Holographic interface, fragments, action bar.'],['Ice Cream Sandwich features','android.com/features','Fragments, the action bar and a redesigned keyboard.'],['Android on the web','android.com/about','About this build of the museum.']].map(function(r){
+   return '<div class="r" data-act="hb-go" data-url="'+r[1]+'"><div class="t">'+r[0]+'</div><div class="u">http://'+r[1]+'</div><div class="d">'+r[2]+'</div></div>';}).join('')+'</div>';}
+ return '<div class="ggwrap"><div class="ggtop"><div class="gglogo"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></div></div>'+
+  '<div class="ggbox"><input id="ggin" value="'+String(HB.gg).replace(/"/g,'&quot;')+'" placeholder="Search"><div class="ggbtn" data-act="gg-go">Search</div></div>'+res+'</div>';
+}
+function hbRender(){if(typeof APP!=='undefined'&&APP&&APP.t==='browser'){$('abody').innerHTML=view(APP);}}
+function hbNav(u){HB.hist=HB.hist.slice(0,HB.i+1);HB.hist.push(u);HB.i=HB.hist.length-1;HB.menu=false;}
+
 function view(a){
  if(a.t==='dialer')return '<div class="dial"><div class="num" id="dnum"></div><div class="pad">'+
   [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']]
@@ -165,7 +221,7 @@ function view(a){
    ['S','M','T','W','T','F','S'].map(x=>'<i style="color:'+ERA.subtle+'">'+x+'</i>').join('')+c+'</div></div>';}
  if(a.t==='camera')return '<div class="cam"><div class="vf"></div><div class="sh" data-act="shot"></div></div>';
  if(a.t==='gallery')return '<div class="grid">'+[0,1,2,3,4,5,6,7,8].map(i=>'<i style="background-image:url(assets/p7/home.jpg);filter:hue-rotate('+(i*38)+'deg) saturate(1.2)"></i>').join('')+'</div>';
- if(a.t==='browser')return '<div class="brow"><div class="u">http://www.google.com</div><div class="p">'+a.n+' on '+ERA.name+'. This browser screen is part of the simulation.</div></div>';
+ if(a.t==='browser')return (a.id==='google')?hbGoogle():hbBrowser();
  if(a.t==='map')return '<div class="mapv"><div class="pin">&#128205;</div><div class="lbl">'+a.n+' &middot; OS Rewind map, no tiles</div></div>';
  if(a.t==='list')return '<div>'+rows(a.items||[])+'</div>';
  return '<div>'+rows(a.items||[['A',a.n,'Part of the simulation']])+'</div>';
@@ -183,7 +239,14 @@ function wireCalc(){const d=$('cd');if(!d)return;let x='';
 $('abk').onclick=()=>show(prevLayer());
 function prevLayer(){return L==='appv'?'home':L==='drawer'?'home':L==='shade'?'home':L==='egg'?'home':'home'}
 $('abody').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
- const a=el.dataset.act; if(a==='call')toast('No carrier in the museum'); if(a==='shot')toast('Saved to the museum archive');});
+ const a=el.dataset.act; if(a==='call')toast('No carrier in the museum'); if(a==='shot')toast('Saved to the museum archive'); if(a==='hb-back'){if(HB.i>0){HB.i--;HB.menu=false;hbRender();}else{toast('No page behind this one');}}
+ if(a==='hb-reload'){HB.menu=false;hbRender();toast('Reloaded');}
+ if(a==='hb-menu'){HB.menu=!HB.menu;hbRender();}
+ if(a==='hb-menu-close'){HB.menu=false;hbRender();toast('Not in this build');}
+ if(a==='hb-tab'){var i2=+el.dataset.i;if(i2<=HB.hist.length-1){HB.i=i2;HB.menu=false;hbRender();}}
+ if(a==='hb-go'){hbNav(el.dataset.url);hbRender();}
+ if(a==='gg-go'){var inp=document.getElementById('ggin');HB.gg=inp?inp.value:'Honeycomb';hbRender();}
+});
 /* ---- shade ---- */
 function shade(){const q=ERA.quick.map((n,i)=>'<b class="'+(i<2?'on':'')+'"><i></i>'+n+'</b>').join('');
  const nr=ERA.notifs.map((n,i)=>'<div class="nr"><span class="ic">'+n[0]+'</span><div>'+n[1]+'<div class="d">'+n[2]+'</div></div>'+
