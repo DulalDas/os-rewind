@@ -1065,7 +1065,7 @@ init();
                 '<span style="display:block;width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+SIG+'</span>'+
                 '<span style="display:block;width:19px;height:15px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))">'+BATT+'</span>';
     r.insertBefore(g,r.firstChild);
-    function set12(){ var t=$('st'); if(t&&t.textContent!=='12:00')t.textContent='12:00'; }
+    function set12(){ var t=$('st'); if(t&&t.textContent!=='12:28')t.textContent='12:28'; }
     set12(); setInterval(set12,200);
     var t0=$('st'); if(t0)new MutationObserver(set12).observe(t0,{childList:true,characterData:true,subtree:true});
   })();
