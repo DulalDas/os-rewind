@@ -459,9 +459,14 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 .wathread{height:100%;display:flex;flex-direction:column;background:#efe6d4}
 .wahead{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fbf4e6;font-size:15px;font-weight:600;color:#2b2118;border-bottom:1px solid #e6dbc4}
 .wback{cursor:pointer;font-size:16px}
-.wamsgs{flex:1;overflow:auto;padding:12px}
-.wbub{max-width:74%;background:#fff;color:#2b2118;font-size:13px;line-height:1.45;padding:8px 12px;border-radius:12px;margin:6px 0}
+.wamsgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.wbub{max-width:74%;background:#fff;color:#2b2118;font-size:13px;line-height:1.45;padding:7px 11px 6px;border-radius:12px;margin:6px 0;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .wbub.me{background:#d6ead9;margin-left:auto}
+.wbmeta{display:flex;justify-content:flex-end;align-items:center;gap:3px;font-size:10px;line-height:1;color:#8d9a90;margin-top:3px}
+.wbub.me .wbmeta{color:#5f7d66}
+.wtk{width:19px;height:11px;flex:none;display:block}
+.wday{text-align:center;margin:12px 0 8px}
+.wday span{display:inline-block;background:#fbf4e6;color:#7a6a52;font-size:11px;padding:4px 11px;border-radius:9px;box-shadow:0 1px 1px rgba(0,0,0,.07)}
 .wain{margin:0 12px calc(var(--navh) + 10px);height:38px;border-radius:19px;background:#fff;color:#a2937c;font-size:13px;display:flex;align-items:center;padding:0 14px}
 </style>
 </head>
@@ -655,14 +660,15 @@ VIEWS.videos=()=>scr('vd',sec('Library')+[['Museum walkthrough','4:12'],['Materi
 VIEWS.work=()=>scr('wk',sec('Work profile')+[['Calendar','Work'],['Gmail','Work'],['Drive','Work'],['Teams','Work']].map(t=>row(t[0],t[1])).join(''));
 VIEWS.spotify=()=>scr('sp','<div style="height:100%;background:#121212;color:#fff;padding:22px 18px"><div style="width:100%;aspect-ratio:1/1;max-height:42%;border-radius:12px;background:radial-gradient(circle at 32% 28%,#37e08a,#1db954 40%,#0b3d21 100%)"></div>'+
  '<div style="margin-top:16px;font-size:17px;font-weight:600">Museum Nights</div><div style="font-size:12.5px;color:#b3b3b3;margin-top:3px">Android Ensemble</div></div>');
-const WA_CHATS=[['Android Team','See you at the museum','9:41'],['Nexus Support','All set','Yesterday'],['Ice Cream Social','Monday','Mon']];
-const WA_TH={'Android Team':[['them','Are you coming to the museum on Saturday?'],['me','Would not miss it.'],['them','Nine in the morning, before the queue.'],['me','See you there.']],
- 'Nexus Support':[['them','Your account is all set.'],['me','Thanks for the quick fix.']],
- 'Ice Cream Social':[['them','Ice cream on Monday?'],['me','Only if it is the sandwich kind.'],['them','It is.'],['me','Then yes.']]};
+const WA_CHATS=[['Android Team','See you at the museum','9:15'],['Nexus Support','Thanks for the quick fix.','Yesterday'],['Ice Cream Social','Then yes.','Mon']];
+const WA_TK='<svg class="wtk" viewBox="0 0 20 12" fill="none" stroke="#34b7f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 6.5l3 3 6.3-7.2"/><path d="M7.4 6.5l3 3 6.3-7.2"/></svg>';
+const WA_TH={'Android Team':[['d','Yesterday'],['them','Are you coming on Saturday?','20:41'],['me','Would not miss it.','20:44'],['d','Today'],['them','Nine in the morning, before the queue.','9:12'],['me','See you at the museum.','9:15']],
+ 'Nexus Support':[['d','Yesterday'],['them','Your account is all set.','16:02'],['me','Thanks for the quick fix.','16:05']],
+ 'Ice Cream Social':[['d','Monday'],['them','Ice cream on Monday?','11:20'],['me','Only if it is the sandwich kind.','11:24'],['them','It is.','11:26'],['me','Then yes.','11:27']]};
 function wrow(n,sub,t){return '<div class="wrow" data-act="wa-open" data-n="'+n+'"><div class="wav">'+n[0]+'</div><div class="wtx"><div class="wn">'+n+'</div><div class="wp">'+sub+'</div></div><div class="wt">'+t+'</div></div>'}
 function waThread(n){var m=WA_TH[n]||[['them','Hey.'],['me','Hi.']];
  return '<div class="wathread"><div class="wahead"><span class="wback" data-act="back">&larr;</span><span>'+n+'</span></div><div class="wamsgs">'+
- m.map(function(x){return '<div class="wbub'+(x[0]==='me'?' me':'')+'">'+x[1]+'</div>'}).join('')+
+ m.map(function(x){return x[0]==='d'?'<div class="wday"><span>'+x[1]+'</span></div>':'<div class="wbub'+(x[0]==='me'?' me':'')+'">'+x[1]+'<div class="wbmeta">'+x[2]+(x[0]==='me'?WA_TK:'')+'</div></div>'}).join('')+
  '</div><div class="wain" data-act="wa-send">Message</div></div>'}
 function wireWa(){var q=$('wq');if(!q)return;
  q.addEventListener('input',function(){var v=this.value.trim().toLowerCase(),n=0;
