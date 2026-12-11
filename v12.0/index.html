@@ -105,7 +105,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 #dsearch{margin:10px 14px 4px;height:40px;border-radius:20px;background:var(--field);display:flex;align-items:center;
  gap:10px;padding:0 14px;font-size:14px;color:var(--subtle);flex:none}
 #dsearch .dot{width:15px;height:15px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
-#dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px;align-content:start;padding:6px 4px;overflow:hidden}
+#dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:90px;align-content:start;padding:6px 4px 34px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px}
 #dgrid .ai .plate{box-shadow:0 1px 3px rgba(0,0,0,.18)}
 #dgrid .ai .plate img{width:44px;height:44px}
@@ -409,9 +409,11 @@ body>*{flex:0 0 auto}
 #wall{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
 #lock{background:url(assets/p17/lock.jpg) 0 0/100% 100% no-repeat!important}
 #home{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
-#drawer{background:url(assets/p17/drawer.jpg) 0 0/100% 100% no-repeat!important}
-#lock>*,#home>*,#drawer>*{display:none!important}
-#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{display:block!important}
+#drawer{background:#fbf4e6!important}
+#lock>*,#home>*{display:none!important}
+#lock .p17wrap,#home .p17wrap{display:block!important}
+#drawer>.p17wrap{display:none!important}
+#drawer>#dgrid{display:grid!important}
 #sb,#st{display:none!important}
 body:has(#appv.on) #sb,body:has(#appv.on) #st{display:block!important}
 #lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
@@ -522,7 +524,7 @@ $('pillwrap').onclick=()=>show('drawer');
 $('dsearch').onclick=()=>toast('Search is a demo in this museum');
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
-const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
+const APPS=[{"id": "calendar", "n": "Calendar", "icon": "calendar"},{"id": "gmail", "n": "Gmail", "icon": "gmail"},{"id": "playstore", "n": "Play Store", "icon": "playstore"},{"id": "photos", "n": "Photos", "icon": "photos"},{"id": "clock", "n": "Clock", "icon": "clock"},{"id": "messaging", "n": "Messages", "icon": "messaging"},{"id": "chrome", "n": "Chrome", "icon": "chrome"},{"id": "contacts", "n": "Contacts", "icon": "contacts"},{"id": "music", "n": "Music", "icon": "music"},{"id": "videos", "n": "Videos", "icon": "videos"},{"id": "maps", "n": "Maps", "icon": "maps"},{"id": "work", "n": "Work", "icon": "work"},{"id": "spotify", "n": "Spotify", "icon": "spotify"},{"id": "whatsapp", "n": "WhatsApp", "icon": "whatsapp"},{"id": "camera", "n": "Camera", "icon": "camera"},{"id": "phone", "n": "Phone", "icon": "phone"},{"id": "messenger", "n": "Messenger", "icon": "messenger"},{"id": "paypal", "n": "PayPal", "icon": "paypal"},{"id": "food", "n": "Food", "icon": "food"},{"id": "sleep", "n": "Sleep", "icon": "sleep"},{"id": "podcasts", "n": "Podcasts", "icon": "podcasts"},{"id": "settings", "n": "Settings", "icon": "settings"},{"id": "gallery", "n": "Gallery", "icon": "gallery"},{"id": "calculator", "n": "Calculator", "icon": "calculator"},{"id": "files", "n": "Files", "icon": "files"},{"id": "browser", "n": "Browser", "icon": "browser"}];
 const dock=$('dockwrap');
 ERA.dock.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.createElement('div');d.className='di';
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt="'+a.n+'"></div>';
@@ -532,7 +534,8 @@ ERA.homeIcons.forEach(id=>{const a=APPS.find(x=>x.id===id);const d=document.crea
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);hi.appendChild(d);});
 const dg=$('dgrid');
-APPS.slice().sort((a,b)=>a.n.localeCompare(b.n)).forEach(a=>{const d=document.createElement('div');d.className='ai';
+const DRAWER=['calendar','gmail','playstore','photos','clock','messaging','chrome','contacts','music','videos','maps','work','spotify','whatsapp','camera','phone','messenger','paypal','food','sleep','podcasts'];
+DRAWER.map(id=>APPS.find(x=>x.id===id)).forEach(a=>{const d=document.createElement('div');d.className='ai';
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);dg.appendChild(d);});
 const VIEWS={};
@@ -584,6 +587,38 @@ VIEWS.phone=dialerView; VIEWS.messaging=msgsList; VIEWS.contacts=()=>listView('C
 VIEWS.settings=settingsRoot; VIEWS.gallery=galleryView; VIEWS.clock=clockView; VIEWS.calculator=calcView;
 VIEWS.calendar=calendarView; VIEWS.camera=cameraView; VIEWS.files=()=>listView('Files',['Downloads','Documents','Pictures','Music','Movies','Archives']);
 VIEWS.browser=browserView; VIEWS.email=()=>msgsList();
+function scr(cls,body){return '<div class="'+cls+'" style="height:100%;overflow:auto;background:#fbf4e6">'+body+'</div>';}
+function sec(t){return '<div style="padding:14px 16px 4px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#7a6a52">'+t+'</div>';}
+function row(t,sub){return '<div style="background:#fff;border-radius:16px;padding:12px 14px;margin:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)">'+
+ '<div style="font-size:13.5px;color:#2b2118">'+t+'</div>'+(sub?'<div style="font-size:12px;color:#7a6a52;margin-top:3px">'+sub+'</div>':'')+'</div>';}
+VIEWS.gmail=()=>scr('gm',sec('Inbox')+[['Android Team','Welcome to Material You · 9:12'],['Museum Desk','Ticket confirmed · 8:40'],['Play Store','Apps updated · Yesterday']].map(m=>row(m[0],m[1])).join(''));
+VIEWS.playstore=()=>scr('ps',sec('Apps for you')+['Chrome · 4.3','Spotify · 4.4','Maps · 4.2','Photos · 4.5'].map(t=>row(t.split(' · ')[0],t.split(' · ')[1])).join(''));
+VIEWS.chrome=()=>scr('ch','<div style="padding:10px 12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)"><div style="background:#f1ede4;border-radius:16px;padding:9px 14px;font-size:12.5px;color:#5d5346">google.com</div></div>'+
+ '<div style="padding:18px 16px"><div style="font-size:20px;font-weight:600;color:#2b2118">Material You</div><div style="font-size:13px;color:#5d5346;line-height:1.6;margin-top:8px">Dynamic colour, bigger touch targets and a drawer that follows the wallpaper. A static museum copy of the era browser.</div></div>');
+VIEWS.maps=()=>scr('mp','<div style="position:relative;height:100%;background:#efe6d2"><div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.7) 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 2px,transparent 2px 50px)"></div>'+
+ '<div style="position:absolute;top:12px;left:12px;right:12px;background:#fff;border-radius:20px;padding:10px 14px;font-size:13px;color:#5d5346">Search here</div>'+
+ '<div style="position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);font-size:28px;color:#a4501f">&#9679;</div>'+
+ '<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px 16px"><div style="font-size:14px;font-weight:600;color:#2b2118">Museum of Android</div><div style="font-size:12px;color:#7a6a52;margin-top:3px">1.2 km &middot; open until 6 PM</div></div></div>');
+VIEWS.music=()=>scr('mu','<div style="height:100%;background:#2b2118;color:#fff;padding:22px 18px"><div style="width:100%;aspect-ratio:1/1;max-height:42%;border-radius:14px;background:radial-gradient(circle at 30% 25%,#f0b27a,#a4501f 55%,#3a2415 100%)"></div>'+
+ '<div style="margin-top:16px;font-size:17px;font-weight:600">Museum Nights</div><div style="font-size:12.5px;color:#c9bba6;margin-top:3px">Android Ensemble</div>'+
+ '<div style="margin-top:16px;height:3px;background:#4a3b2c;border-radius:2px"><div style="width:42%;height:3px;background:#f0b27a;border-radius:2px"></div></div>'+
+ '<div style="margin-top:22px;display:flex;justify-content:center;gap:26px;font-size:20px">&#9664; &#9654;</div></div>');
+VIEWS.videos=()=>scr('vd',sec('Library')+[['Museum walkthrough','4:12'],['Material You hands-on','12:38'],['Dynamic colour demo','1:05']].map(v=>row(v[0],v[1])).join(''));
+VIEWS.work=()=>scr('wk',sec('Work profile')+[['Calendar','Work'],['Gmail','Work'],['Drive','Work'],['Teams','Work']].map(t=>row(t[0],t[1])).join(''));
+VIEWS.spotify=()=>scr('sp','<div style="height:100%;background:#121212;color:#fff;padding:22px 18px"><div style="width:100%;aspect-ratio:1/1;max-height:42%;border-radius:12px;background:radial-gradient(circle at 32% 28%,#37e08a,#1db954 40%,#0b3d21 100%)"></div>'+
+ '<div style="margin-top:16px;font-size:17px;font-weight:600">Museum Nights</div><div style="font-size:12.5px;color:#b3b3b3;margin-top:3px">Android Ensemble</div></div>');
+VIEWS.whatsapp=()=>scr('wa',sec('Chats')+[['Android Team','See you at the museum &middot; 9:41'],['Nexus Support','All set &middot; Yesterday'],['Ice Cream Social','Monday']].map(m=>row(m[0],m[1])).join(''));
+VIEWS.messenger=()=>scr('ms',sec('Chats')+[['Android Team','Sent a photo &middot; 2m'],['Bugdroid','Typing&hellip;']].map(m=>row(m[0],m[1])).join(''));
+VIEWS.paypal=()=>scr('pp','<div style="padding:20px 16px"><div style="font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#7a6a52">Balance</div><div style="font-size:28px;font-weight:600;color:#2b2118;margin-top:4px">&#8377; 4,820.50</div></div>'+
+ '<div style="display:flex;gap:10px;padding:0 12px">'+['Send','Request','Add'].map(t=>'<div style="flex:1;text-align:center;background:#fff;border-radius:16px;padding:14px 0;font-size:13px;color:#2b2118;box-shadow:0 1px 3px rgba(0,0,0,.08)">'+t+'</div>').join('')+'</div>'+
+ sec('Recent')+row('Cafe Mocha','- &#8377;180 &middot; Today')+row('Museum Shop','- &#8377;599 &middot; Yesterday'));
+VIEWS.food=()=>scr('fd',sec('Nearby')+[['The Griddle','4.4 &middot; 1.1 km'],['Noodle Bar','4.2 &middot; 2.0 km'],['Cafe Mocha','4.6 &middot; 600 m']].map(r=>row(r[0],r[1])).join(''));
+VIEWS.sleep=()=>scr('sl','<div style="height:100%;background:#141b2b;color:#e8eaf6;padding:24px 18px"><div style="font-size:34px">&#9790;</div><div style="margin-top:14px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#8f9bc4">Bedtime</div>'+
+ '<div style="font-size:26px;font-weight:600;margin-top:4px">23:00</div><div style="font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#8f9bc4;margin-top:18px">Wake up</div>'+
+ '<div style="font-size:26px;font-weight:600;margin-top:4px">07:00</div><div style="margin-top:22px;height:8px;border-radius:5px;background:linear-gradient(90deg,#4b5d9e,#8f9bc4)"></div></div>');
+VIEWS.podcasts=()=>scr('pc',sec('Subscriptions')+[['Android Weekly','Ep. 212 &middot; 42 min'],['Museum Stories','Ep. 7 &middot; 28 min'],['Design Notes','Ep. 91 &middot; 35 min']].map(p=>row(p[0],p[1])).join(''));
+VIEWS.photos=galleryView;
+
 const THREADS=[{n:'Android Team',msgs:[['them','Welcome to '+ERA.name+'.'],['me','Is this the real thing?'],['them','It is a browser simulation of it.']]},
  {n:'Bugdroid',msgs:[['them','Have you found the easter egg?'],['me','Five taps on the home screen.']]},
  {n:'Museum',msgs:[['them','This thread is a demo, but it types.']]}];
@@ -594,7 +629,7 @@ function renderApp(){
  if(APP.id==='messaging'&&STACK[0]==='thread') html=msgsThread(STACK[1]);
  else if(APP.id==='settings'&&STACK[0]==='detail') html=settingsDetail(STACK[1],STACK[2]);
  else if(APP.id==='gallery'&&STACK[0]==='photo') html=photoView(STACK[1]);
- else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div><div class="srow">This app screen is part of the simulation.</div></div>'))();
+ else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div></div>'))();
  $('abody').innerHTML=html;
  if(APP.id==='calculator')wireCalc();
  if(APP.id==='clock'){tick();buildTicks();tickHands();}
@@ -924,6 +959,8 @@ body.osrn-fs .phone>div{border-radius:0!important}
       try{
         var av=document.getElementById('appv')||document.getElementById('app');
         if(av && vis(av)){ clearInterval(t); return; }
+        var dv=document.getElementById('drawer');
+        if(dv && vis(dv)){ clearInterval(t); return; }
         if(typeof show==='function'){ show('home'); }
       }catch(e){}
       if(n>14){ clearInterval(t); }
