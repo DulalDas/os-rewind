@@ -780,5 +780,29 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 
 
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<script id="osrn-nolock">(function(){
+  /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
+     which shows the boot logo and then the lock 2.6s later. Remember that this page has been
+     unlocked for the session and go straight back to the home screen instead. */
+  var K='osrn.unlocked:'+location.pathname;
+  var read=function(){try{return sessionStorage.getItem(K)==='1';}catch(e){return false;}};
+  var mark=function(){try{sessionStorage.setItem(K,'1');}catch(e){}};
+  function vis(e){ if(!e) return false; var cs=getComputedStyle(e); return cs.display!=='none' && cs.visibility!=='hidden' && e.offsetHeight>0; }
+  var was=read();
+  setInterval(function(){
+    try{
+      if(vis(document.getElementById('home'))||vis(document.getElementById('appv'))||vis(document.getElementById('app'))) mark();
+    }catch(e){}
+  },600);
+  if(was){
+    var n=0;
+    var t=setInterval(function(){
+      n++;
+      try{ if(typeof show==='function'){ show('home'); } }catch(e){}
+      if(n>14){ clearInterval(t); }
+    },300);
+  }
+})();</script>
+
 </body></body></body></body>
 </html>

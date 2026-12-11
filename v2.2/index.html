@@ -792,5 +792,29 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
   });
 })();</script>
 
+<script id="osrn-nolock">(function(){
+  /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
+     which shows the boot logo and then the lock 2.6s later. Remember that this page has been
+     unlocked for the session and go straight back to the home screen instead. */
+  var K='osrn.unlocked:'+location.pathname;
+  var read=function(){try{return sessionStorage.getItem(K)==='1';}catch(e){return false;}};
+  var mark=function(){try{sessionStorage.setItem(K,'1');}catch(e){}};
+  function vis(e){ if(!e) return false; var cs=getComputedStyle(e); return cs.display!=='none' && cs.visibility!=='hidden' && e.offsetHeight>0; }
+  var was=read();
+  setInterval(function(){
+    try{
+      if(vis(document.getElementById('home'))||vis(document.getElementById('appv'))||vis(document.getElementById('app'))) mark();
+    }catch(e){}
+  },600);
+  if(was){
+    var n=0;
+    var t=setInterval(function(){
+      n++;
+      try{ if(typeof show==='function'){ show('home'); } }catch(e){}
+      if(n>14){ clearInterval(t); }
+    },300);
+  }
+})();</script>
+
 </body></body></body></body>
 </html>

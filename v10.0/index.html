@@ -1311,5 +1311,29 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 <script>/* the design canvas is 480 wide; scale it to the screen box after any layout pass */
 (function(){function f(){var s=document.getElementById('screen'),c=document.getElementById('cv');if(!s||!c)return;var k=s.clientWidth/480;if(!k)return;c.style.transformOrigin='0 0';c.style.transform='scale('+k+')';}
 f();addEventListener('resize',f);setTimeout(f,300);setTimeout(f,1200);setTimeout(f,2500);setTimeout(f,4000);})();</script>
+<script id="osrn-nolock">(function(){
+  /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
+     which shows the boot logo and then the lock 2.6s later. Remember that this page has been
+     unlocked for the session and go straight back to the home screen instead. */
+  var K='osrn.unlocked:'+location.pathname;
+  var read=function(){try{return sessionStorage.getItem(K)==='1';}catch(e){return false;}};
+  var mark=function(){try{sessionStorage.setItem(K,'1');}catch(e){}};
+  function vis(e){ if(!e) return false; var cs=getComputedStyle(e); return cs.display!=='none' && cs.visibility!=='hidden' && e.offsetHeight>0; }
+  var was=read();
+  setInterval(function(){
+    try{
+      if(vis(document.getElementById('home'))||vis(document.getElementById('appv'))||vis(document.getElementById('app'))) mark();
+    }catch(e){}
+  },600);
+  if(was){
+    var n=0;
+    var t=setInterval(function(){
+      n++;
+      try{ if(typeof show==='function'){ show('home'); } }catch(e){}
+      if(n>14){ clearInterval(t); }
+    },300);
+  }
+})();</script>
+
 </body>
 </html>
