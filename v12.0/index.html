@@ -404,19 +404,6 @@ body>*{flex:0 0 auto}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
-
-<style id="osrn-p17">
-#wall{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
-#lock{background:url(assets/p17/lock.jpg) 0 0/100% 100% no-repeat!important}
-#home{background:url(assets/p17/home.jpg) 0 0/100% 100% no-repeat!important}
-#drawer{background:url(assets/p17/drawer.jpg) 0 0/100% 100% no-repeat!important}
-#lock>*,#home>*,#drawer>*{display:none!important}
-#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{display:block!important}
-#sb,#st,#abar,#abody,#ah,#am,#as{display:none!important}
-#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
-.p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
-</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -680,17 +667,12 @@ document.addEventListener('click',e=>{
 #osrn-fsw{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;vertical-align:middle}
 #osrn-fsw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 #osrn-fsw span{font:600 9px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-body.osrn-fs{overflow:hidden;padding:10px 0 76px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background:#05070a!important;min-height:100dvh}
+body.osrn-fs{overflow:hidden;padding:10px 0 30px!important;margin:0!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;background:#05070a!important;min-height:100dvh}
 body.osrn-fs .crumb,body.osrn-fs .foot{display:none!important}
 body.osrn-fs .devname{margin:6px 0 0!important}
 body.osrn-fs .phone{width:min(390px,96vw)!important;max-width:none!important;margin:0 auto!important;border-radius:0!important;
  position:static!important;left:auto!important;top:auto!important;box-shadow:none!important}
 body.osrn-fs .phone>div{border-radius:0!important}
-body.osrn-fs #osrn-fsw{position:fixed!important;left:50%!important;right:auto!important;bottom:16px!important;top:auto!important;margin:0!important;transform:translateX(-50%)!important;z-index:9995!important;background:rgba(10,13,18,.94)!important;border:1px solid rgba(255,255,255,.30)!important;padding:11px 18px!important;border-radius:999px!important;box-shadow:0 8px 24px rgba(0,0,0,.6)!important}
-body.osrn-fs #osrn-fsw{white-space:nowrap!important;width:max-content!important}
-body.osrn-fs #osrn-fsw span{color:rgba(255,255,255,.95)!important;font-size:10px!important;letter-spacing:.18em!important}
-body.osrn-fs #osrn-fsw svg{stroke:rgba(255,255,255,.9)!important;opacity:1!important}
-body.osrn-fs{padding-bottom:76px!important}
 </style>
 <div id="osrn-hits"></div>
 <div id="osrn-rec" aria-label="Recent apps"></div>
@@ -812,18 +794,8 @@ body.osrn-fs{padding-bottom:76px!important}
     try{ window.scrollTo(0,0); }catch(e){}
     ph.style.transform='none'; ph.style.marginBottom=''; ph.style.transformOrigin='top center';
     var w=ph.offsetWidth,h=ph.offsetHeight; if(!w||!h)return;
-    var avail=innerHeight-96;
+    var avail=innerHeight-52;
     var k=Math.min(innerWidth/w, avail/h, 1);
-    try{ var scr=doc.getElementById('screen')||doc.getElementById('scr')||doc.getElementById('cv');
-      var R0=1,R1=1;
-      if(scr){ var ims=scr.querySelectorAll('img');
-        for(var i=0;i<ims.length;i++){ var im=ims[i]; var nw=im.naturalWidth; if(!nw)continue;
-          var cw=im.clientWidth||0; if(!cw)continue;
-          var r0=cw/nw; if(r0>R0)R0=r0;
-          var r1=(cw*k)/nw; if(r1>R1)R1=r1; } }
-      if(R1>R0&&R0>0) k=k*(R0/R1);
-    }catch(e){}
-    if(stable&&stable.pw&&stable.pw>0) k=Math.min(k, stable.pw/w);
     ph.style.transform='scale('+k+')';
     ph.style.marginBottom=(-(1-k)*h)+'px';
     place(); }
@@ -840,44 +812,5 @@ body.osrn-fs{padding-bottom:76px!important}
 </script>
 
 
-
-<script id="osrn-p17-hits">
-(function(){
-  var doc=document;
-  function place(layer,items){
-    var L=doc.getElementById(layer); if(!L)return;
-    var wrap=doc.createElement('div');
-    wrap.className='p17wrap'; wrap.style.cssText='position:absolute;inset:0;z-index:70';
-    items.forEach(function(it){
-      var b=doc.createElement('button'); b.className='p17h';
-      b.setAttribute('aria-label',it[4]);
-      b.style.left=(it[0]*100)+'%'; b.style.top=(it[1]*100)+'%';
-      b.style.width=(it[2]*100)+'%'; b.style.height=(it[3]*100)+'%';
-      b.style.transform='translate(-50%,-50%)';
-      b.onclick=function(e){e.stopPropagation(); e.preventDefault(); openApp({id:it[5],n:it[4]});};
-      wrap.appendChild(b);
-    });
-    L.appendChild(wrap);
-  }
-  var X=[0.1535,0.378,0.604,0.8326];
-  var home=[[X[0],0.6787,0.17,0.085,'Gmail','gmail'],[X[1],0.6787,0.17,0.085,'Games','play'],[X[2],0.6787,0.17,0.085,'Wallpaper','wallpaper'],[X[3],0.6787,0.17,0.085,'Palette','palette'],
-            [X[0],0.8283,0.17,0.085,'Phone','phone'],[X[1],0.8283,0.17,0.085,'Messages','messaging'],[X[2],0.8283,0.17,0.085,'Chrome','chrome'],[X[3],0.8283,0.17,0.085,'Camera','camera'],
-            [0.5,0.895,0.88,0.062,'Search','search']];
-  var DX=[0.1516,0.3839,0.6161,0.8484], DY=[0.1884,0.3310,0.4542,0.5783,0.7016,0.8257,0.9481];
-  var LBL=[['Calendar','calendar'],['Gmail','gmail'],['Play Store','play'],['Wallpaper & style','wallpaper'],
-           ['Clock','clock'],['Messages','messaging'],['Chrome','chrome'],['Contacts','contacts'],
-           ['YT Music','music'],['YouTube','youtube'],['Maps','maps'],['Work','work'],
-           ['Spotify','spotify'],['WhatsApp','whatsapp'],['Camera','camera'],['Contacts','contacts'],
-           ['Phone','phone'],['Messenger','messenger'],['PayPal','paypal'],['Reddit','reddit'],
-           ['Messages','messaging'],['Play Store','play'],['Sleep','sleep'],['Sound','music'],
-           ['Wallpaper & style','wallpaper'],['WhatsApp','whatsapp'],['Calendar','calendar'],['Settings','settings']];
-  var drawer=[];
-  for(var r=0;r<7;r++) for(var c=0;c<4;c++){ var i=r*4+c; var l=LBL[i]||['App','files'];
-    drawer.push([DX[c],DY[r],0.21,0.115,l[0],l[1]]); }
-  place('home',home); place('drawer',drawer);
-  var lk=doc.getElementById('lock');
-  if(lk){ lk.addEventListener('click',function(){ try{ if(window.unlock)unlock(); else show('home'); }catch(e){} },true); }
-})();
-</script>
 </body>
 </html>
