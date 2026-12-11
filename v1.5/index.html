@@ -626,90 +626,129 @@ function init(){fit();i18n();build();wall();rn();tickClock();placeWidget();
   else boot();}
 init();
 </script>
+
+
 <!-- osrn-nav -->
 <style id="osrn-css">
-/* osrn-keys-off */ .keys{display:none!important}
-#nav,#navb,#navbar,#nkB,#nkH,#nkR{display:none!important}
-#osrn{position:fixed;z-index:9998;display:flex;align-items:center;justify-content:space-around;pointer-events:auto;touch-action:manipulation}
-#osrn button{pointer-events:auto;all:unset;flex:1 1 0;height:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
-#osrn button:active{background:rgba(255,255,255,.20)}
-#osrn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#fff;opacity:.94;filter:drop-shadow(0 1px 3px rgba(0,0,0,.65))}
-#osrn #osrn-fs{flex:0 0 46px}#osrn #osrn-fs svg{width:15px;height:15px;opacity:.8}
-#osrn-rec{position:fixed;z-index:9997;display:none;flex-direction:column;justify-content:center;gap:10px;background:rgba(12,14,18,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 16px;box-sizing:border-box}
+.keys{display:none!important}
+
+#osrn{position:fixed;z-index:9990;display:none;align-items:center;justify-content:space-around;pointer-events:auto;touch-action:manipulation}
+body.osrn-inject #osrn{display:flex}
+#osrn button{all:unset;flex:1 1 0;height:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+#osrn button:active{background:rgba(255,255,255,.18)}
+#osrn svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.95;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+#osrn-hits{position:fixed;inset:0;z-index:9991;pointer-events:none}
+#osrn-hits button{all:unset;position:fixed;cursor:pointer;border-radius:12px;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+#osrn-hits button:active{background:rgba(255,255,255,.14)}
+#osrn-rec{position:fixed;z-index:9989;display:none;flex-direction:column;justify-content:center;gap:10px;background:rgba(12,14,18,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 16px;box-sizing:border-box}
 #osrn-rec.on{display:flex}
 #osrn-rec .rc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;color:#fff;font:500 15px/1.2 system-ui,-apple-system,Roboto,sans-serif;cursor:pointer}
 #osrn-rec .rc b{display:flex;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);align-items:center;justify-content:center;font:600 14px/1 system-ui,sans-serif}
 #osrn-rec .rh{color:rgba(255,255,255,.72);font:600 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px 4px}
 #osrn-rec .rcx{margin-top:6px;align-self:center;color:#8ab4f8;font:600 14px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;background:rgba(138,180,248,.14);cursor:pointer}
 #osrn-rec .re{color:rgba(255,255,255,.6);font:400 14px/1.4 system-ui,sans-serif;text-align:center;padding:22px 6px}
-body.osrn-fs .devname,body.osrn-fs .foot{display:none!important}
+#osrn-fsw{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;vertical-align:middle}
+#osrn-fsw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#osrn-fsw span{font:600 9px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+body.osrn-fs .devname,body.osrn-fs .foot,body.osrn-fs .crumb{display:none!important}
 </style>
 <div id="osrn" aria-label="System navigation">
  <button id="osrn-b" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
  <button id="osrn-h" aria-label="Home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.4"/></svg></button>
  <button id="osrn-r" aria-label="Recents"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
- <button id="osrn-fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
+<div id="osrn-hits"></div>
 <div id="osrn-rec" aria-label="Recent apps"></div>
 <script>
 (function(){
-  var nav=document.getElementById('osrn'),fsb=document.getElementById('osrn-fs'),rec=document.getElementById('osrn-rec');
-  var cur='lock',stack=[],recent=[],recBack=null,lastNonLock='home';
-  function ref(){var h=document.getElementById('home');if(h&&h.parentElement)return h.parentElement;return document.querySelector('.scr')||document.querySelector('.phone')||document.body;}
-  function place(){
-    var r=ref().getBoundingClientRect(); if(!r.width||!r.height)return;
-    var h=Math.max(42,Math.round(r.height*0.062));
-    nav.style.left=r.left+'px';nav.style.width=r.width+'px';nav.style.top=(r.bottom-h)+'px';nav.style.height=h+'px';
-    rec.style.left=r.left+'px';rec.style.top=r.top+'px';rec.style.width=r.width+'px';rec.style.height=r.height+'px';
-  }
-  place();setInterval(place,350);window.addEventListener('resize',place);window.addEventListener('scroll',place,true);
-  ['pointerdown','mousedown','touchstart','click'].forEach(function(t){nav.addEventListener(t,function(e){e.stopPropagation();},false);});
+  var doc=document;
+  var cur='lock', stack=[], recent=[], recBack=null, lastNonLock='home';
+  var nav=doc.getElementById('osrn'), hits=doc.getElementById('osrn-hits'), rec=doc.getElementById('osrn-rec');
+  function screenEl(){var h=doc.getElementById('home');if(h&&h.parentElement)return h.parentElement;return doc.querySelector('.scr')||doc.querySelector('.phone')||doc.body;}
+  function rectOf(el){var r=el.getBoundingClientRect();return {l:r.left,t:r.top,w:r.width,h:r.height,b:r.bottom};}
+  /* --- history --- */
   var _show=window.show;
   if(typeof _show==='function'){
-    window.show=function(x){ if(cur&&cur!==x){stack.push(cur); if(stack.length>20)stack.shift();} cur=x; if(x!=='lock'&&x!=='shade')lastNonLock=x; return _show.apply(window,arguments); };
+    window.show=function(x){ if(cur&&cur!==x){stack.push(cur); if(stack.length>20)stack.shift();} cur=x;
+      if(x!=='lock'&&x!=='shade')lastNonLock=x; return _show.apply(window,arguments); };
   }
   var _open=window.openApp;
   if(typeof _open==='function'){
-    window.openApp=function(a){ if(a&&a.n){recent=recent.filter(function(r){return r.n!==a.n});recent.unshift({n:a.n});if(recent.length>6)recent.pop();} rec.classList.remove('on'); return _open.apply(window,arguments); };
+    window.openApp=function(a){ if(a&&a.n){recent=recent.filter(function(r){return r.n!==a.n});recent.unshift({n:a.n});if(recent.length>6)recent.pop();}
+      rec.classList.remove('on'); return _open.apply(window,arguments); };
   }
   function toast(t){ if(typeof window.toast==='function'){try{window.toast(t);return;}catch(e){}} }
-  document.getElementById('osrn-b').onclick=function(ev){if(ev)ev.stopPropagation();
-    if(rec.classList.contains('on')){rec.classList.remove('on');if(recBack&&window.show)window.show(recBack);return;}
-    var p=stack.pop();
-    if(p&&p!=='lock'){ if(window.show)window.show(p); }
-    else if(cur!=='home'){ if(window.show)window.show('home'); }
-    else toast('You are home');
-  };
-  document.getElementById('osrn-h').onclick=function(ev){if(ev)ev.stopPropagation(); rec.classList.remove('on'); stack=[]; if(window.show)window.show('home'); };
-  document.getElementById('osrn-r').onclick=function(ev){if(ev)ev.stopPropagation();
-    if(rec.classList.contains('on')){rec.classList.remove('on');if(recBack&&window.show)window.show(recBack);return;}
+  function goBack(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
+    var p=stack.pop(); if(p&&p!=='lock'){ if(window.show)window.show(p); return;} if(cur!=='home'){ if(window.show)window.show('home'); return;} toast('You are home'); }
+  function goHome(){ rec.classList.remove('on'); stack=[]; if(window.show)window.show('home'); }
+  function goRec(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
     recBack=lastNonLock; var html='<div class="rh">Recent</div>';
     if(!recent.length){ html+='<div class="re">No recent apps yet. Open one and it will show up here.</div>'; }
-    else{
-      recent.forEach(function(a,i){ html+='<div class="rc" data-i="'+i+'"><b>'+a.n.charAt(0).toUpperCase()+'</b><span>'+a.n+'</span></div>'; });
-      html+='<div class="rcx" id="osrn-clear">Clear all</div>';
-    }
+    else{ recent.forEach(function(a,i){ html+='<div class="rc" data-i="'+i+'"><b>'+a.n.charAt(0).toUpperCase()+'</b><span>'+a.n+'</span></div>'; });
+      html+='<div class="rcx" id="osrn-clear">Clear all</div>'; }
     rec.innerHTML=html; rec.classList.add('on');
-    rec.querySelectorAll('.rc').forEach(function(el){el.onclick=function(){
+    Array.prototype.forEach.call(rec.querySelectorAll('.rc'),function(el){el.onclick=function(){
       var a=recent[+el.dataset.i]; rec.classList.remove('on');
-      if(a&&typeof window.openApp==='function'){ var ap=(window.APPS||[]).filter(function(x){return x.n===a.n})[0]||{n:a.n,id:a.n.toLowerCase(),icon:a.n.toLowerCase()}; window.openApp(ap); }
-    };});
-    var c=document.getElementById('osrn-clear');
-    if(c)c.onclick=function(){recent=[];rec.classList.remove('on');toast('Cleared');};
+      var ap=(window.APPS||[]).filter(function(x){return x.n===a.n})[0]||{n:a.n,id:a.n.toLowerCase(),icon:a.n.toLowerCase()};
+      if(a&&typeof window.openApp==='function')window.openApp(ap); };});
+    var c=doc.getElementById('osrn-clear'); if(c)c.onclick=function(){recent=[];rec.classList.remove('on');toast('Cleared');};
+  }
+  /* --- which bar does this era already draw? --- */
+  var navEl=doc.querySelector('#navb')||doc.querySelector('#nav');
+  var mode=(doc.body.getAttribute('data-osrn')==='tiles')?'tiles':'bar';
+  var barRect=null;
+  if(mode==='bar'&&navEl){ var rr=rectOf(navEl); if(rr.w&&rr.h)barRect=rr; navEl.style.visibility='hidden'; }
+  /* --- poster-crop pages: hit areas measured on the drawn bar (496x915 canvas) --- */
+  if(mode==='tiles'){
+    var NAV=[[95,855,60,60],[210,855,75,60],[330,855,60,60]];
+    var fns=[goBack,goHome,goRec];
+    ['lock','home','drawer'].forEach(function(id){
+      var layer=doc.getElementById(id); if(!layer)return;
+      NAV.forEach(function(n,k){
+        var b=doc.createElement('button');
+        b.setAttribute('aria-label',['Back','Home','Recents'][k]);
+        b.style.cssText='position:absolute;left:'+(n[0]/496*100)+'%;top:'+(n[1]/915*100)+'%;width:'+(n[2]/496*100)+'%;height:'+(n[3]/915*100)+'%;background:transparent;border:0;padding:0;cursor:pointer;z-index:60;-webkit-tap-highlight-color:transparent';
+        b.onclick=function(e){if(e){e.stopPropagation();e.preventDefault();}fns[k]();};
+        layer.appendChild(b);
+      });
+    });
+  }
+  /* --- injected bar, only where the era draws no bar of its own --- */
+  doc.body.classList.add(mode==='bar'?'osrn-inject':'osrn-tiles');
+  function place(){
+    var r=rectOf(screenEl()); if(!r.w||!r.h)return;
+    rec.style.left=r.l+'px'; rec.style.top=r.t+'px'; rec.style.width=r.w+'px'; rec.style.height=r.h+'px';
+    if(mode==='bar'){
+      if(barRect){ nav.style.left=barRect.l+'px'; nav.style.width=barRect.w+'px'; nav.style.top=barRect.t+'px'; nav.style.height=barRect.h+'px'; }
+      else{ var h=Math.max(44,Math.round(r.h*0.062));
+        nav.style.left=r.l+'px'; nav.style.width=r.w+'px';
+        nav.style.top=(r.b-h-Math.round(r.h*0.035))+'px'; nav.style.height=h+'px'; }
+    }
+  }
+  place(); setInterval(place,350); window.addEventListener('resize',place); window.addEventListener('scroll',place,true);
+  doc.getElementById('osrn-b').onclick=function(e){if(e)e.stopPropagation();goBack();};
+  doc.getElementById('osrn-h').onclick=function(e){if(e)e.stopPropagation();goHome();};
+  doc.getElementById('osrn-r').onclick=function(e){if(e)e.stopPropagation();goRec();};
+  ['pointerdown','mousedown','touchstart','click'].forEach(function(t){nav.addEventListener(t,function(e){e.stopPropagation();},false);});
+  /* --- fullscreen, in the page chrome, never over the poster --- */
+  var fsw=doc.createElement('span'); fsw.id='osrn-fsw'; fsw.setAttribute('role','button'); fsw.setAttribute('aria-label','Full screen');
+  fsw.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span>';
+  var host=doc.querySelector('.devname')||doc.querySelector('.foot');
+  if(host)host.appendChild(fsw);
+  function fsOn(){return !!(doc.fullscreenElement||doc.webkitFullscreenElement);}
+  function syncFs(){ var on=fsOn()||doc.body.classList.contains('osrn-fs');
+    fsw.querySelector('span').textContent=on?'Exit full screen':'Full screen'; }
+  fsw.onclick=function(e){ if(e)e.stopPropagation();
+    if(fsOn()){ (doc.exitFullscreen||doc.webkitExitFullscreen||function(){}).call(doc); return; }
+    if(doc.body.classList.contains('osrn-fs')){ doc.body.classList.remove('osrn-fs'); syncFs(); place(); return; }
+    var el=doc.documentElement,p=null;
+    if(el.requestFullscreen)p=el.requestFullscreen({navigationUI:'hide'});
+    else if(el.webkitRequestFullscreen)p=el.webkitRequestFullscreen();
+    Promise.resolve(p).then(function(){doc.body.classList.add('osrn-fs');syncFs();place();})
+      .catch(function(){doc.body.classList.add('osrn-fs');syncFs();place();});
   };
-  function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
-  function syncFs(){ var on=fsOn()||document.body.classList.contains('osrn-fs'); fsb.innerHTML=on?'<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; fsb.setAttribute('aria-label',on?'Exit full screen':'Full screen'); }
-  fsb.onclick=function(ev){if(ev)ev.stopPropagation();
-    if(fsOn()){ (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document); return; }
-    if(document.body.classList.contains('osrn-fs')){ document.body.classList.remove('osrn-fs'); syncFs(); return; }
-    var el=document.documentElement, p=null;
-    if(el.requestFullscreen){ p=el.requestFullscreen({navigationUI:'hide'}); }
-    else if(el.webkitRequestFullscreen){ p=el.webkitRequestFullscreen(); }
-    Promise.resolve(p).then(function(){ document.body.classList.add('osrn-fs'); syncFs(); place(); })
-      .catch(function(){ document.body.classList.add('osrn-fs'); syncFs(); place(); });
-  };
-  document.addEventListener('fullscreenchange',function(){ if(!fsOn())document.body.classList.remove('osrn-fs'); syncFs(); place(); });
-  document.addEventListener('webkitfullscreenchange',function(){ if(!fsOn())document.body.classList.remove('osrn-fs'); syncFs(); place(); });
+  doc.addEventListener('fullscreenchange',function(){if(!fsOn())doc.body.classList.remove('osrn-fs');syncFs();place();});
+  doc.addEventListener('webkitfullscreenchange',function(){if(!fsOn())doc.body.classList.remove('osrn-fs');syncFs();place();});
   syncFs();
 })();
 </script>
