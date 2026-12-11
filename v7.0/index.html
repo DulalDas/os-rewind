@@ -1060,12 +1060,17 @@ init();
 #osrn-fsw{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;vertical-align:middle}
 #osrn-fsw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 #osrn-fsw span{font:600 9px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
-body.osrn-fs{overflow:hidden;padding:10px 0 30px!important;margin:0!important;display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;background:#05070a!important;min-height:100dvh}
+body.osrn-fs{overflow:hidden;padding:10px 0 76px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;background:#05070a!important;min-height:100dvh}
 body.osrn-fs .crumb,body.osrn-fs .foot{display:none!important}
 body.osrn-fs .devname{margin:6px 0 0!important}
 body.osrn-fs .phone{width:min(390px,96vw)!important;max-width:none!important;margin:0 auto!important;border-radius:0!important;
  position:static!important;left:auto!important;top:auto!important;box-shadow:none!important}
 body.osrn-fs .phone>div{border-radius:0!important}
+body.osrn-fs #osrn-fsw{position:fixed!important;left:50%!important;right:auto!important;bottom:16px!important;top:auto!important;margin:0!important;transform:translateX(-50%)!important;z-index:9995!important;background:rgba(10,13,18,.94)!important;border:1px solid rgba(255,255,255,.30)!important;padding:11px 18px!important;border-radius:999px!important;box-shadow:0 8px 24px rgba(0,0,0,.6)!important}
+body.osrn-fs #osrn-fsw{white-space:nowrap!important;width:max-content!important}
+body.osrn-fs #osrn-fsw span{color:rgba(255,255,255,.95)!important;font-size:10px!important;letter-spacing:.18em!important}
+body.osrn-fs #osrn-fsw svg{stroke:rgba(255,255,255,.9)!important;opacity:1!important}
+body.osrn-fs{padding-bottom:76px!important}
 </style>
 <div id="osrn-hits"></div>
 <div id="osrn-rec" aria-label="Recent apps"></div>
@@ -1187,8 +1192,18 @@ body.osrn-fs .phone>div{border-radius:0!important}
     try{ window.scrollTo(0,0); }catch(e){}
     ph.style.transform='none'; ph.style.marginBottom=''; ph.style.transformOrigin='top center';
     var w=ph.offsetWidth,h=ph.offsetHeight; if(!w||!h)return;
-    var avail=innerHeight-52;
+    var avail=innerHeight-96;
     var k=Math.min(innerWidth/w, avail/h, 1);
+    try{ var scr=doc.getElementById('screen')||doc.getElementById('scr')||doc.getElementById('cv');
+      var R0=1,R1=1;
+      if(scr){ var ims=scr.querySelectorAll('img');
+        for(var i=0;i<ims.length;i++){ var im=ims[i]; var nw=im.naturalWidth; if(!nw)continue;
+          var cw=im.clientWidth||0; if(!cw)continue;
+          var r0=cw/nw; if(r0>R0)R0=r0;
+          var r1=(cw*k)/nw; if(r1>R1)R1=r1; } }
+      if(R1>R0&&R0>0) k=k*(R0/R1);
+    }catch(e){}
+    if(stable&&stable.pw&&stable.pw>0) k=Math.min(k, stable.pw/w);
     ph.style.transform='scale('+k+')';
     ph.style.marginBottom=(-(1-k)*h)+'px';
     place(); }
