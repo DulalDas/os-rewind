@@ -768,6 +768,7 @@ B.camera=b=>{let mode='photo';const c=el('div','cam');c.style.backgroundImage='u
   sh.appendChild(tog);sh.appendChild(bt);sh.appendChild(th2);b.append(c,sh);};
 
 B.gallery=b=>{$('at').style.display='none';$('ab').style.top='38px';const gg=GingerbreadGallery(b,{lang:S.lang,toast:toast,photos:WP.map((w,i)=>wpu(i)),onCamera:()=>{$('at').style.display='';openApp('camera');},onWallpaper:src=>{const h=$('home');if(h){h.style.backgroundImage='url("'+src+'")';}},onExit:()=>{$('at').style.display='';$('ab').style.top='84px';show('home');}});back=()=>gg.back();}
+B.photos=b=>{$('at').style.display='';const wp='assets/wallpapers/wallpaper.jpg';b.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px">'+Array.from({length:12},function(_,i){return '<div style="height:84px;background:url('+wp+') center/cover;filter:hue-rotate('+(i*31)+'deg) saturate(1.15)"></div>';}).join('')+'</div>';};
 B.settings=b=>{const R=(ic,tx,fn,sub2)=>{const r=el('div','row','<img src="assets/settings/'+ic+'.png" alt=""><div>'+tx+(sub2?'<small>'+sub2+'</small>':'')+'</div>');r.onclick=()=>{snd('tick');fn();};b.appendChild(r);};
   const na=()=>toast(t('na'));const bn=S.lang==='bn';
   R('wireless',bn?'ওয়্যারলেস ও নেটওয়ার্ক':'Wireless & networks',na);R('call',bn?'কল সেটিংস':'Call settings',na);
