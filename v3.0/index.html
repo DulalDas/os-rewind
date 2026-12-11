@@ -241,7 +241,7 @@ $('abk').onclick=()=>show(prevLayer());
 function prevLayer(){return L==='appv'?'home':L==='drawer'?'home':L==='shade'?'home':L==='egg'?'home':'home'}
 $('abody').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
  const a=el.dataset.act; if(a==='call')toast('No carrier in the museum'); if(a==='shot')toast('Saved to the museum archive');
- if(a==='hb-back'){if(HB.i>0){HB.i--;HB.menu=false;hbRender();}else{toast('No page behind this one');}}
+ if(a==='hb-back'){if(HB.i>0){HB.i--;HB.menu=false;hbRender();}else{show('home');}}
  if(a==='hb-reload'){HB.menu=false;hbRender();toast('Reloaded');}
  if(a==='hb-menu'){HB.menu=!HB.menu;hbRender();}
  if(a==='hb-menu-close'){HB.menu=false;hbRender();toast('Not in this build');}

@@ -583,7 +583,7 @@ const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 function i18n(){document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i);});}
 
 /* apps registry */
-const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['battery','Battery','ব্যাটারি'],['notifch','Apps & notifications','অ্যাপস ও নোটিফিকেশন'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['twitter','Twitter','টুইটার'],['linkedin','LinkedIn','লিংকডইন']];
+const APPS=[['phone','Phone','ফোন'],['contacts','Contacts','কন্ট্যাক্টস'],['messaging','Messaging','মেসেজ'],['browser','Browser','ব্রাউজার'],['calendar','Calendar','ক্যালেন্ডার'],['play','Play Store','প্লে স্টোর'],['email','Email','ইমেইল'],['maps','Maps','ম্যাপস'],['downloads','Downloads','ডাউনলোড'],['calculator','Calculator','ক্যালকুলেটর'],['camera','Camera','ক্যামেরা'],['alarmclock','Clock','ঘড়ি'],['gallery','Gallery','গ্যালারি'],['music','Music','মিউজিক'],['gmail','Gmail','জিমেইল'],['settings','Settings','সেটিংস'],['chrome','Chrome','ক্রোম'],['drive','Drive','ড্রাইভ'],['latitude','Latitude','ল্যাটিটিউড'],['earth','Earth','আর্থ'],['googleplus','Google+','গুগল+'],['foursquare','Foursquare','ফোরস্কোয়ার'],['bookmark','Bookmarks','বুকমার্ক'],['flash','Flash Player','ফ্ল্যাশ'],['getjar','GetJar','গেটজার'],['astro','ASTRO','অ্যাস্ট্রো'],['benchpi','BenchmarkPi','বেঞ্চমার্কপাই'],['cfbench','CF-Bench','সিএফ-বেঞ্চ'],['youtube','YouTube','ইউটিউব'],['currents','Currents','কারেন্টস'],['evernote','Evernote','এভারনোট'],['videos','Videos','ভিডিও'],['talk','Talk','টক'],['messenger','Messenger','মেসেঞ্জার'],['fieldtrip','Field Trip','ফিল্ড ট্রিপ'],['now','Google Now','গুগল নাউ'],['camera2','Camera','ক্যামেরা'],['calendar2','Calendar','ক্যালেন্ডার'],['hangouts','Hangouts','হ্যাঙ্গআউটস'],['docs','Docs','ডকস'],['translate','Translate','ট্রান্সলেট'],['newsstand','Newsstand','নিউজস্ট্যান্ড'],['keep','Keep','কিপ'],['movies','Play Movies','প্লে মুভিজ'],['videos2','Video','ভিডিও'],['clockkk','Clock','ঘড়ি'],['chrome2','Chrome','ক্রোম'],['phone2','Phone','ফোন'],['photos','Photos','ফটোস'],['appsfolder','Apps','অ্যাপস'],['battery','Battery','ব্যাটারি'],['notifch','Apps & notifications','অ্যাপস ও নোটিফিকেশন'],['spotify','Spotify','স্পটিফাই'],['calculator2','Calculator','ক্যালকুলেটর'],['twitter','Twitter','টুইটার'],['linkedin','LinkedIn','লিংকডইন'],['whatsapp','WhatsApp','হোয়াটসঅ্যাপ'],['teams','Teams','টিমস']];
 const DRAWER=['gmail','calendar','chrome','phone','maps','youtube','drive','calculator','photos','contacts','messaging','music','settings'];
 const nm=a=>S.lang==='bn'?a[2]:a[1];
 const CONTACTS=[['Rafi','555-0134',2],['Mom','555-0101',1],['Pizza House','555-0142',3],['Tamim','555-0177',2]];
@@ -1087,7 +1087,7 @@ init();
     ['twitter','calendar','calendar','browser','movies'],
     ['drive','maps','keep','photos','linkedin'],
     ['drive','gmail','youtube','maps','music'],
-    ['chrome','messaging','messaging','newsstand','contacts']];
+    ['chrome','whatsapp','messaging','newsstand','teams']];
 
   var pill=document.createElement('div'); pill.id='piepill';
   pill.innerHTML='<svg class="lg" style="width:30px;height:26px;margin-right:auto;display:block" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.4z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.2v5.7C7.8 40.9 15.3 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.5-1.4-.7-2.8-.7-4.1s.3-2.8.7-4.1v-5.7H4.2C2.8 17.1 2 20.4 2 24s.8 6.9 2.2 9.8l7.4-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.2 30 2 24 2 15.3 2 7.8 7.1 4.2 14.2l7.4 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg>'+
@@ -1176,14 +1176,14 @@ B.photos=b=>{$('at').style.display='none';$('ab').style.top='34px';
  var art=['assets/photos/bentgrass-p.jpg','assets/photos/canyon-p.jpg','assets/photos/goldengate-p.jpg','assets/photos/jellyfish-p.jpg','assets/photos/leaves-p.jpg','assets/photos/monumentvalley-p.jpg'];
  var g=el('div','');g.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px';
  for(var i=0;i<60;i++){var c=el('div','');
-  c.style.cssText='height:54px;background:url('+art[i%art.length]+') '+(3+(i*13)%94)+'% '+(3+(i*41)%94)+'%/ '+(150+(i*9)%100)+'% '+(150+(i*17)%100)+'% no-repeat';
+  c.style.cssText='height:54px;background:url('+art[i%art.length]+') '+(3+(i*17)%94)+'% '+(3+(i*29)%94)+'%/ '+(150+(i*13)%120)+'% '+(150+(i*23)%120)+'% no-repeat';
   g.appendChild(c);}
  b.appendChild(g);};
 
 B.twitter=b=>{$('at').style.display='';$('ab').style.top='84px';
  var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Twitter';b.appendChild(bar);
  [['OS Rewind','@osrewind','Posters rebuilt pixel by pixel. Android 9 Pie is the newest room.','12','48'],
-  ['Dulal Das','@dulal','Testing the museum on a 412px screen.','5','19'],
+  ['Pixel Pilot','@pixelpilot','Testing the museum on a 412px screen.','5','19'],
   ['Android Museum','@androidmuseum','Honeycomb tablets are back on display.','31','104']].forEach(function(t){
   var n=el('div','');n.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
   n.innerHTML='<div style="font-weight:500">'+t[0]+' <span style="color:#8899a6;font-weight:400">'+t[1]+'</span></div><div style="margin:4px 0 6px;line-height:1.45">'+t[2]+'</div><div style="color:#8899a6;font-size:12px">'+t[3]+' retweets · '+t[4]+' likes</div>';
@@ -1195,6 +1195,24 @@ B.linkedin=b=>{$('at').style.display='';$('ab').style.top='84px';
   ['Nadia Khan','Product designer','The tablet rooms are the ones people linger in.']].forEach(function(p){
   var n=el('div','');n.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
   n.innerHTML='<div style="font-weight:500">'+p[0]+'</div><div style="color:#9aa0a6;font-size:12px;margin:1px 0 6px">'+p[1]+'</div><div style="line-height:1.45">'+p[2]+'</div>';
+  b.appendChild(n);});};
+
+</script>
+<script>
+
+B.whatsapp=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='WhatsApp';b.appendChild(bar);
+ [['Rafi','Posters look right now.','9:42'],['Nadia','Sent the caption copy.','9:18'],['Museum group','Twelve rooms open.','Yesterday']].forEach(function(t){
+  var n=el('div','');n.style.cssText='display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #23282e;cursor:pointer';
+  n.innerHTML='<div style="width:38px;height:38px;border-radius:19px;background:#25d366;color:#04240f;display:flex;align-items:center;justify-content:center;font:600 15px Roboto,Arial,sans-serif">'+t[0].charAt(0)+'</div>'+
+   '<div style="flex:1;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif"><div style="font-weight:500">'+t[0]+'<span style="float:right;color:#8899a6;font-size:12px;font-weight:400">'+t[2]+'</span></div><div style="color:#9aa0a6;margin-top:2px">'+t[1]+'</div></div>';
+  n.onclick=function(){snd('tick');toast('Chat opened');};b.appendChild(n);});};
+
+B.teams=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Teams';b.appendChild(bar);
+ [['General','Museum build is on track.'],['Design','Pie room reviewed.'],['Release','Deploy after the walk.']].forEach(function(t){
+  var n=el('div','');n.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
+  n.innerHTML='<div style="font-weight:500;color:#6264a7">'+t[0]+'</div><div style="color:#9aa0a6;margin-top:3px">'+t[1]+'</div>';
   b.appendChild(n);});};
 
 </script>
