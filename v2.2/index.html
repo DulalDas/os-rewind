@@ -750,5 +750,47 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 
 
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<style id="osrn-nav22">
+/* poster 5 draws the Froyo row on the glass below the display: back, menu, home, search,
+   then a chrome home button on the metal bezel. Nothing here is invented - it is that row. */
+#navb22{height:30px;background:#000;display:flex;align-items:center;justify-content:space-around;z-index:60}
+#navb22 button{background:none;border:0;margin:0;padding:0;width:46px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#navb22 button:active{background:rgba(255,255,255,.10)}
+#navb22 svg{width:17px;height:17px;fill:none;stroke:#d2d8de;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+
+.chin{position:relative;margin:7px -14px -14px;border-radius:0 0 46px 46px;background:transparent}
+.chin .strip{height:30px;background:#000;border-radius:0 0 7px 7px;display:flex;align-items:center;justify-content:space-around}
+.chin .cball{position:relative;margin:7px auto 0;width:26px;height:26px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#9aa0a8,#4a4e55 55%,#26282c);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5)}
+</style>
+<script id="osrn-nav22js">(function(){
+  var sc=document.getElementById('screen'); if(!sc||document.getElementById('navb22'))return;
+  var bar=document.createElement('div'); bar.id='navb22';
+  bar.innerHTML='<button data-a="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M10 7 5 12l5 5"/><path d="M5 12h8.5a4.5 4.5 0 0 1 0 9H12"/></svg></button>'
+   +'<button data-a="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+   +'<button data-a="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M9 18V10a4 4 0 0 1 8 0v2"/><path d="M13.5 12.5 17 9l3.5 3.5"/></svg></button>'
+   +'<button data-a="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.6 15.6 20 20"/></svg></button>';
+  var ph=document.querySelector('.phone'), dn=document.querySelector('.devname');
+  var chin=document.createElement('div'); chin.className='chin';
+  var strip=document.createElement('div'); strip.className='strip';
+  strip.style.cssText='height:30px;background:#000;display:block;width:100%;border-radius:0 0 7px 7px';
+  bar.style.cssText='height:30px;width:100%;background:#000;display:flex;align-items:center;justify-content:space-around';
+  strip.appendChild(bar);
+  chin.appendChild(strip);
+  var ball=document.createElement('span'); ball.className='cball';
+  ball.style.cssText='display:block;margin:7px auto 0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9aa0a8,#4a4e55 55%,#26282c);box-shadow:inset 0 1px 2px rgba(255,255,255,.35),inset 0 -2px 3px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.5)';
+  chin.appendChild(ball);
+  if(dn&&dn.parentNode===ph) ph.insertBefore(chin,dn); else ph.appendChild(chin);
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button'):null; if(!b)return;
+    try{snd('tick');}catch(err){}
+    var a=b.getAttribute('data-a');
+    if(a==='back'){ if(typeof back==='function'){back();} else {show('home');} }
+    else if(a==='home'){ show('home'); }
+    else if(a==='menu'){ try{ if(typeof addHomeMenu==='function'){addHomeMenu();} }catch(err){ show('home'); } }
+    else { try{toast('Search');}catch(err){} }
+  });
+})();</script>
+
 </body></body></body></body>
 </html>
