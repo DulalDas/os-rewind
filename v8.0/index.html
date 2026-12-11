@@ -1072,7 +1072,7 @@ init();
   var CX=[62,152,244,337,429],CY=[170,320,445,570,696,820,968];
   var IC=[['google','playstore','app','youtube','more'],['calendar','seturion','answer','chrome','clock'],['maps','shape','gmail','calendar_b','calculator'],['drive','files','calendar_c','store','news'],['youtube_b','fix','settings','photos','browser'],['playstatus','transfers','splendor','vinyl','onedrive'],['gmail_b','bulb','twitter','maps_b','grid']];
   var NM=[['Google','Play Store','Phone','YouTube','More'],['Calendar','Maps','Hangouts','Chrome','Clock'],['Maps','Photos','Gmail','Docs','Calculator'],['Drive','Files','Calendar','Play Store','News'],['YouTube','Camera','Settings','Photos','Browser'],['Play Movies & TV','Inbox','Play Music','','OneDrive'],['','','','','']];
-  var TG=[['browser','play','phone','browser','appsfolder'],['alarmclock','contacts','messaging','chrome','alarmclock'],['browser','gallery','gmail','alarmclock','calculator'],['gallery','appsfolder','alarmclock','play','now'],['browser','settings','settings','gallery','browser'],['battery','notifch','music','music','gallery'],['gmail','now','talk','browser','appsfolder']];
+  var TG=[['browser','play','phone','browser','folder'],['alarmclock','contacts','messaging','chrome','alarmclock'],['browser','gallery','gmail','alarmclock','calculator'],['gallery','downloads','alarmclock','play','now'],['browser','settings','settings','gallery','browser'],['battery','notifch','music','music','gallery'],['gmail','now','talk','browser','folder']];
   var pill=document.createElement('div'); pill.id='orpill';
   pill.innerHTML='<svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><span>Search apps\u2026</span>';
   pill.onclick=function(){snd('tick');openApp('browser');};
@@ -1084,7 +1084,7 @@ init();
       var d=document.createElement('div'); d.className='oc';
       d.style.left=(CX[c]-46)+'px'; d.style.top=(CY[r]-28)+'px';
       d.innerHTML='<img src="assets/icons/'+IC[r][c]+'.png" alt=""><span class="lb">'+NM[r][c]+'</span>';
-      d.onclick=function(){snd('tick');dr.classList.remove('open');hm.classList.remove('dopen');openApp(TG[r][c]);};
+      d.onclick=function(){snd('tick');dr.classList.remove('open');hm.classList.remove('dopen');var id=TG[r][c];if(id==='folder'){openFolder();}else{openApp(id);}};
       g.appendChild(d);
     })(r,c);
   }
@@ -1316,6 +1316,17 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 #hrow1 img{position:absolute;top:617px;width:66px;height:66px}
 #hrow1 span{position:absolute;top:685px;width:96px;text-align:center;font:400 15px Roboto,Arial,sans-serif;
   color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+
+/* the poster's folder tile opens the folder it depicts, in the era's own material */
+#folderpop{position:absolute;inset:0;display:none;z-index:80;background:rgba(0,0,0,.38)}
+#folderpop.on{display:flex;align-items:center;justify-content:center}
+#folderpop .fcard{width:372px;background:#f1f3f4;border-radius:24px;padding:20px 14px 12px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#folderpop .fname{font:500 15px 'Roboto',Arial,sans-serif;color:#5f6368;margin:0 0 12px 8px}
+#folderpop .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0}
+#folderpop .fitem{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+#folderpop .fitem:active img{transform:scale(.9)}
+#folderpop .fitem img{width:54px;height:54px;transition:transform .1s}
+#folderpop .fitem span{font:400 11.5px 'Roboto',Arial,sans-serif;color:#3c4043;margin-top:5px}
 </style>
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
@@ -1342,5 +1353,29 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
   }
 })();</script>
 
+
+<script>/* folder tile: the popover a folder opens, over the home screen */
+(function(){
+  var FOLDER=[['play','Play Store','playstore'],['youtube','YouTube','youtube'],['gallery','Photos','photos'],['drive','Drive','drive'],
+              ['gmail','Gmail','gmail'],['maps','Maps','maps'],['settings','Settings','settings'],['calculator','Calculator','calculator']];
+  function closeFolder(){var f=document.getElementById('folderpop');if(f)f.classList.remove('on');}
+  function openFolder(){
+    var hm=document.getElementById('home'),f=document.getElementById('folderpop');
+    if(!f){
+      f=document.createElement('div'); f.id='folderpop';
+      var g=''; FOLDER.forEach(function(a,i){g+='<div class="fitem" data-i="'+i+'"><img src="assets/icons/'+a[2]+'.png" alt=""><span>'+a[1]+'</span></div>';});
+      f.innerHTML='<div class="fcard"><div class="fname">Apps</div><div class="fgrid">'+g+'</div></div>';
+      hm.appendChild(f);
+      f.addEventListener('click',function(e){
+        var it=e.target.closest ? e.target.closest('.fitem') : null;
+        if(it){var a=FOLDER[+it.getAttribute('data-i')];snd('tick');closeFolder();openApp(a[0]);return;}
+        closeFolder();
+      });
+    }
+    f.classList.add('on');
+  }
+  window.openFolder=openFolder; window.closeFolder=closeFolder;
+})();
+</script>
 </body>
 </html>
