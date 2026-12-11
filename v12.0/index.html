@@ -49,7 +49,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:12px 10px 24p
 #sb .r{margin-left:auto;display:flex;align-items:center;gap:3px}
 #sb img{height:12px;filter:brightness(0) invert(1)}
 #sb.inv .t{color:#202124;text-shadow:none}
-#sb.inv img{filter:none}
+#sb.inv img{filter:brightness(0) opacity(.72)}
 /* nav */
 #nav{position:absolute;left:0;right:0;bottom:0;height:var(--navh);z-index:50;display:flex;align-items:center;
  justify-content:space-around;background:transparent}
@@ -106,7 +106,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
  gap:10px;padding:0 14px;font-size:14px;color:var(--subtle);flex:none}
 #dsearch .dot{width:15px;height:15px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
 #dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:90px;align-content:start;padding:6px 4px 34px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-#dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px}
+#dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px;height:auto!important;min-height:15px;line-height:15px!important;overflow:visible!important;display:block;white-space:nowrap}
 #dgrid .ai .plate{box-shadow:0 1px 3px rgba(0,0,0,.18)}
 #dgrid .ai .plate img{width:44px;height:44px}
 #dclose{position:absolute;left:0;right:0;bottom:0;height:calc(var(--navh) + 2px);background:transparent}
@@ -114,7 +114,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 #appv{z-index:45;background:var(--sheet)}
 #abar{height:82px;display:flex;align-items:center;gap:12px;padding:26px 16px 0;color:var(--ink);border-bottom:1px solid var(--line)}
 #abar .ttl{font-size:20px;font-weight:400}
-#abody{position:absolute;top:82px;left:0;right:0;bottom:0;overflow:hidden;background:#fffbfe;color:var(--ink)}
+#abody{position:absolute;top:82px;left:0;right:0;bottom:0;overflow:hidden;background:#fffbfe;color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .slist{height:100%;overflow:hidden;padding-bottom:8px}
 .ssearch{margin:8px 14px 10px;height:38px;border-radius:19px;background:var(--field);display:flex;align-items:center;
  padding:0 14px;font-size:14px;color:var(--subtle)}
@@ -415,10 +415,16 @@ body>*{flex:0 0 auto}
 #drawer>.p17wrap{display:none!important}
 #drawer>#dgrid{display:grid!important}
 #sb,#st{display:none!important}
-body:has(#appv.on) #sb,body:has(#appv.on) #st{display:block!important}
+body:has(#appv.on) #sb{display:flex!important}body:has(#appv.on) #st{display:block!important}
 #lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
 .p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
+/* Android 12's drawer is a full sheet: the status bar sits on the sheet, not on the wallpaper */
+#dsb{flex:none;height:26px;display:flex;align-items:center;gap:0;padding:0 16px;color:#202124;
+ font:500 12px/1 Roboto,'Droid Sans',Helvetica,Arial,sans-serif;pointer-events:none}
+#dsb .r{margin-left:auto;display:flex;align-items:center;gap:4px}
+#dsb img{height:12px;filter:brightness(0) opacity(.72)}
+#drawer.on>#dhandle{margin-top:2px}
 </style>
 <style id="osrn-pill">
 /* Android 10+ draws the gesture pill on every screen, apps included, in a colour that contrasts
@@ -453,6 +459,7 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
     </div>
 
     <div class="layer" id="drawer">
+      <div id="dsb"><span id="dst">9:41</span><div class="r"><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_wifi_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""></div></div>
       <div id="dhandle"></div>
       <div id="dsearch"><span class="dot"></span><span>Search apps</span></div>
       <div id="dgrid"></div>
@@ -491,6 +498,7 @@ $('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
 function tick(){const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');
  const h12=((h+11)%12)+1,ap=h<12?'AM':'PM';
  $('st').textContent=h12+':'+m;
+ const dst=$('dst');if(dst)dst.textContent=h12+':'+m;
  const lt=$('lt');if(lt)lt.textContent=h12+':'+m;
  const ld=$('ld');if(ld)ld.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  const gl=$('glance');if(gl)gl.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+(ERA.wx?'   \u00b7   '+ERA.wx:'');
@@ -937,7 +945,21 @@ body.osrn-fs .phone>div{border-radius:0!important}
 })();
 </script>
 <style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
-<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
+  if(ph.dataset.A===undefined){ var m0=getComputedStyle(ph).transform, A0=1;
+    if(m0&&m0!=="none"){ var p0=m0.match(/matrix\(([^)]+)\)/); if(p0){ A0=parseFloat(p0[1].split(",")[0])||1; } }
+    ph.dataset.A=String(A0); }
+  var A=parseFloat(ph.dataset.A)||1;
+  ph.style.transformOrigin="top center";
+  var lim=innerHeight-6, top=(cr?cr.getBoundingClientRect().bottom:0)+10;
+  ph.style.marginBottom="0px"; ph.style.transform="scale("+A+")";
+  var f0=ft.getBoundingClientRect(), k=1;
+  if(f0.bottom>lim){ k=Math.max(0.5,(lim-top)/(f0.bottom-top)); }
+  ph.style.transform="scale("+(A*k)+")";
+  var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();
+  var mb=Math.round(r.bottom+12-n.top); if(mb<-90)mb=-90; if(mb>260)mb=260;
+  ph.style.marginBottom=mb+"px"; }
+setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
   /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
      which shows the boot logo and then the lock 2.6s later. Remember that this page has been
