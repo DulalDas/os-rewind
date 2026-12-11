@@ -349,17 +349,9 @@ function fit(){const s=$('screen');
     /* a handset fixed to the viewport keeps its own horizontal centring */
     const fixed=getComputedStyle(ph).position==='fixed';
     if(k<1){ph.style.transformOrigin='center center';
-      /* scale until the whole column fits, and keep a real gap between the
-         scaled handset and the caption below it (the old -(1-k)*h pulled the
-         caption up inside the handset and left the footer 27px past the
-         viewport) */
-      for(let n=0;n<10;n++){
-        ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
-        ph.style.marginBottom=fixed?'':(-(1-k)*h+12)+'px';
-        if(fixed)ph.style.top=(pad/2)+'px';
-        if(document.documentElement.scrollHeight<=innerHeight+1) break;
-        k*=0.98;
-      }}
+      ph.style.transform=(fixed?'translateX(-50%) ':'')+'scale('+k+')';
+      ph.style.marginBottom=fixed?'':(-(1-k)*h)+'px';
+      if(fixed)ph.style.top=(pad/2)+'px';}
     else{ph.style.transform='';ph.style.marginBottom='';if(fixed)ph.style.top='';}
     document.body.style.justifyContent=(!portrait||chrome+k*h+gap>innerHeight)?'flex-start':'';
   }
@@ -842,7 +834,7 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
     function scale(){ph.style.transform='scale('+k+')';}
     function shrink(){k*=0.98;scale();
       ph.style.marginBottom=(ph.offsetHeight*(k-1)+GAP+22)+'px';}
-    function fit(){while(document.documentElement.scrollHeight>innerHeight+1&&guard++<60){shrink();}}
+    function fit(){while(document.documentElement.scrollHeight>innerHeight&&guard++<60){shrink();}}
     function place(){dn.style.transform='none';
       for(var i=0;i<6;i++){
         var pb=ph.getBoundingClientRect().bottom,dt=dn.getBoundingClientRect().top;
@@ -852,7 +844,7 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
         dn.style.transform='translateY('+(parseFloat(cur)+err)+'px)';
       }}
     scale();fit();place();
-    if(document.documentElement.scrollHeight>innerHeight+1){fit();place();}
+    if(document.documentElement.scrollHeight>innerHeight){fit();place();}
   }
   function later(){run();setTimeout(run,300);setTimeout(run,1200);setTimeout(run,2500);}
   if(document.readyState==='complete')later();else addEventListener('load',later);
