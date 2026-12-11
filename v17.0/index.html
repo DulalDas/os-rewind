@@ -105,6 +105,9 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 #dsearch{margin:10px 14px 4px;height:40px;border-radius:20px;background:var(--field);display:flex;align-items:center;
  gap:10px;padding:0 14px;font-size:14px;color:var(--subtle);flex:none}
 #dsearch .dot{width:15px;height:15px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
+#dsearch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);outline:none;padding:0}
+#dsearch input::placeholder{color:var(--subtle)}
+#dnone{display:none;padding:26px 10px;text-align:center;font-size:13px;color:var(--subtle)}
 #dgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:92px;align-content:start;padding:6px 4px;overflow:hidden}
 #dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px}
 #dgrid .ai .plate{box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -439,7 +442,7 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 
     <div class="layer" id="drawer">
       <div id="dhandle"></div>
-      <div id="dsearch"><span class="dot"></span><span>Search apps</span></div>
+      <div id="dsearch"><span class="dot"></span><input id="dq" type="text" placeholder="Search apps" autocomplete="off" aria-label="Search apps"></div>
       <div id="dgrid"></div>
     </div>
 
@@ -506,7 +509,15 @@ $('egg').onclick=()=>show('home');
 $('lock').onclick=()=>show('home');
 if($('chev'))$('chev').onclick=()=>show('drawer');
 $('pillwrap').onclick=()=>show('drawer');
-$('dsearch').onclick=()=>toast('Search');
+$('dsearch').onclick=null;
+(function(){var q=$('dq'),g=$('dgrid');if(!q||!g)return;
+ var none=document.createElement('div');none.id='dnone';none.textContent='No apps found';g.parentNode.appendChild(none);
+ function flt(){var v=q.value.trim().toLowerCase(),n=0;
+  [...g.children].forEach(function(c){if(!c.classList||!c.classList.contains('ai'))return;
+   var on=(c.innerText||'').toLowerCase().indexOf(v)>-1;c.style.display=on?'':'none';if(on)n++;});
+  none.style.display=(v&&!n)?'block':'none';g.style.display=(v&&!n)?'none':'grid';}
+ q.addEventListener('input',flt);
+ q.addEventListener('keydown',function(e){if(e.key==='Enter')q.blur();});})();
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
 const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
