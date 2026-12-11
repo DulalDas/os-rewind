@@ -420,19 +420,13 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #home.on~#navb,#drawer.open~#navb{background:transparent!important;border:0!important}
 #home.on~#navb svg,#drawer.open~#navb svg{opacity:0}
 /* ===== Android 10: poster 15 shell ===== */
+.keys{display:none!important}   /* Pixel 4 has no physical buttons */
 :root{--cw:480px;--ch:982px}
 #cv{width:var(--cw)!important;height:var(--ch)!important}
-.screen{aspect-ratio:var(--cw)/var(--ch)!important}
-.phone{width:var(--cw);height:var(--ch);padding:0;border:0;border-radius:0;background:#000;box-shadow:none;position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--piefit,1));transform-origin:center center}
-html,body{overflow:hidden!important;height:100%}
+.screen{width:100%!important;height:auto!important;aspect-ratio:480/982!important;border:0;border-radius:26px;box-shadow:none}
 
 /* the full-bleed phone hides the page chrome, but the way back to the index has to stay
    reachable: a small floating link above the handset, outside the poster layout */
-a.crumb{display:block!important;position:fixed;left:8px;top:8px;width:30px;height:30px;z-index:200;background:rgba(8,10,14,.66);border-radius:50%;font-size:0;line-height:30px;text-align:center;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.4);overflow:hidden}
-a.crumb::after{content:"\2190";font-size:15px;line-height:30px;color:#c8d3de}
-a.crumb:hover{background:rgba(8,10,14,.9)}
-.foot,.devname,.keys,.brand,.crumb,.how,#boothint,#shade,.hw,.speaker,.chin{display:none!important}
-.screen{width:var(--cw);height:var(--ch);aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 #sb,#navb,#livebg,#wsearch,#wclock,#jclock,#dots,#hgoogle,#hplay,#shortcuts,#botbar,#dtabs,#wgt,#shade,#homeclock,#wpow,#hmenu,#egg{display:none!important}
 .dim{display:none!important}
 #lkm,#lt,#ld,.car,#ring,#lockchev,#camlock,#lockhint,#lockmore,.slider{display:none!important}
@@ -456,7 +450,6 @@ a.crumb:hover{background:rgba(8,10,14,.9)}
 #piegrid .pc img{width:60px;height:60px;display:block;margin:0 auto}
 #piegrid .pc span{display:block;margin-top:0;font:400 13px Roboto,Arial,sans-serif;color:#1a1a1a;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#boot,.foot,.devname,.keys,.brand,.crumb,.how,#shade,.hw,.speaker,.chin{display:none!important}
 </style>
 <style id="osrn-premium">
 :root{--era:#e6201e}
@@ -523,11 +516,8 @@ body>*{flex:0 0 auto}
     </div>
     <div class="glare"></div>
   </div>
-  <div class="devname">OS Rewind Nexus 5X &middot; Android 7.0</div>
-  <div class="keys">
-    <button class="key call" id="kCall">&#9990;</button><button class="key" id="kHome">HOME</button><button class="key" id="kMenu">MENU</button><button class="key" id="kBack">BACK</button><button class="key end" id="kEnd">POWER</button>
-  </div>
 </div>
+  <div class="devname">OS Rewind Pixel 4 &middot; Android 10.0</div>
 <div class="foot">Fan-made Android museum, not affiliated with or endorsed by Google. Android is a trademark of Google LLC.<br>Screens are rebuilt from reference posters; icons, wallpapers and app interiors are open-source, redrawn here, or derived from that reference material. <a href="../credits.html">Licenses &amp; credits</a></div>
 
 <script src="ics-apps.js"></script>
@@ -1308,5 +1298,8 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 
 <style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<script>/* the design canvas is 480 wide; scale it to the screen box after any layout pass */
+(function(){function f(){var s=document.getElementById('screen'),c=document.getElementById('cv');if(!s||!c)return;var k=s.clientWidth/480;if(!k)return;c.style.transformOrigin='0 0';c.style.transform='scale('+k+')';}
+f();addEventListener('resize',f);setTimeout(f,300);setTimeout(f,1200);setTimeout(f,2500);setTimeout(f,4000);})();</script>
 </body>
 </html>
