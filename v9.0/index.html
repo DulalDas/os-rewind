@@ -1074,20 +1074,20 @@ init();
           ['google','maps','bantuls','photos','linkedin'],
           ['drive','gmail','youtube','fan','music'],
           ['chrome','whatsapp','messenger','news_b','teams']];
-  var NM=[['Contacts','Gmail','Home','Play Store','Camera'],
-          ['Phone','Messages','','Drive','News'],
-          ['Twitter','Calendar','Calendar','','Play Movies & TV'],
-          ['Drive','Maps','Keep','Photos','LinkedIn'],
-          ['Drive','Gmail','YouTube','Maps','Play Music'],
-          ['Chrome','WhatsApp','','News','Teams']];
+  var NM=[['Contacts','Gmail','Camera','Play Store','Apps'],
+    ['Phone','Messages','','Drive','News'],
+    ['Twitter','Calendar','Calendar','','Play Movies & TV'],
+    ['Drive','Maps','Keep','Photos','LinkedIn'],
+    ['Drive','Gmail','YouTube','Maps','Play Music'],
+    ['Chrome','WhatsApp','','News','Teams']];
   /* tiles whose own Pie interior is not built yet open the closest interior that exists,
      so no cell is a dead click while the three signature apps are being built */
-  var TG=[['contacts','messaging','camera','browser','appsfolder'],
-          ['phone','messaging','settings','browser','browser'],
-          ['browser','alarmclock','alarmclock','browser','music'],
-          ['gallery','browser','gallery','gallery','browser'],
-          ['gallery','gmail','youtube','browser','music'],
-          ['browser','messaging','messaging','browser','contacts']];
+  var TG=[['contacts','gmail','camera','play','appsfolder'],
+    ['phone','messaging','settings','drive','newsstand'],
+    ['browser','calendar','calendar','browser','movies'],
+    ['drive','maps','keep','photos','browser'],
+    ['drive','gmail','youtube','maps','music'],
+    ['chrome','messaging','messaging','newsstand','contacts']];
 
   var pill=document.createElement('div'); pill.id='piepill';
   pill.innerHTML='<svg class="lg" style="width:30px;height:26px;margin-right:auto;display:block" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.4z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.2v5.7C7.8 40.9 15.3 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.5-1.4-.7-2.8-.7-4.1s.3-2.8.7-4.1v-5.7H4.2C2.8 17.1 2 20.4 2 24s.8 6.9 2.2 9.8l7.4-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.2 30 2 24 2 15.3 2 7.8 7.1 4.2 14.2l7.4 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg>'+
