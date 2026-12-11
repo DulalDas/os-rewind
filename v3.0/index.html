@@ -106,7 +106,7 @@ body>*{flex:0 0 auto}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
-<style id="osrn-fsw-pin">#osrn-fsw{position:fixed!important;left:50%!important;right:auto!important;bottom:14px!important;top:auto!important;margin:0!important;transform:translateX(-50%)!important;z-index:9996!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 14px!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important}</style>
+<style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
 </head>
 <body data-osrn="tiles">
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -395,6 +395,6 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 </script>
 
 
-<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}})();</script>
-</body>
+<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+</body></body></body></body>
 </html>
