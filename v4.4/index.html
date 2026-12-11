@@ -983,6 +983,15 @@ init();
 </script>
 
 
+<style id="osrn-navapp">
+/* nav glyphs come from the poster wallpaper on home and lock; with an app open the app covers
+   that wallpaper, so draw the era's own KitKat glyphs here and keep the body clear of them */
+body:has(#app.on) #navb{background:#000!important;box-shadow:0 -1px 0 rgba(255,255,255,.10) inset!important}
+body:has(#app.on) #nbBack{background-image:url(assets/nav/ic_sysbar_back.png)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+body:has(#app.on) #nbHome{background-image:url(assets/nav/ic_sysbar_home.png)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+body:has(#app.on) #nbRecent{background-image:url(assets/nav/ic_sysbar_recent.png)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+body:has(#app.on) #app .bd{bottom:60px!important}
+</style>
 <!-- osrn-nav -->
 <style id="osrn-css">
 .keys{display:none!important}
@@ -1164,6 +1173,88 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 
 
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<script id="osrn-appfix">(function(){
+/* v4.4: five apps threw inside their ICS builder (ICS.more[fn] is not a function) so the tap set the
+   title and then died, leaving the screen on home. Give each one a real KitKat screen instead. */
+function holoScreen(b,title){
+  var w=document.createElement('div');
+  w.style.cssText='display:flex;flex-direction:column;height:100%;background:#0b0e11;color:#e8eef4;font-family:Roboto,Arial,sans-serif';
+  var bar=document.createElement('div');
+  bar.style.cssText='display:flex;align-items:center;height:48px;padding:0 10px;background:#0f1419;border-bottom:1px solid #1e2833;font-size:19px;font-weight:400';
+  var bk=document.createElement('div');
+  bk.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="#e8eef4"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>';
+  bk.style.cssText='width:34px;cursor:pointer';
+  bk.onclick=function(){snd('tick');show('home');};
+  var ti=document.createElement('div');ti.textContent=title;
+  bar.appendChild(bk);bar.appendChild(ti);w.appendChild(bar);
+  var bd=document.createElement('div');
+  bd.style.cssText='flex:1;overflow-y:auto;padding:10px 0';
+  w.appendChild(bd);
+  b.appendChild(w);
+  $('at').style.display='none';$('ab').style.top='34px';
+  return bd;
+}
+function dialer(b){
+  var w=document.createElement('div');
+  w.style.cssText='display:flex;flex-direction:column;height:100%;background:#0b0e11;color:#e8eef4;font-family:Roboto,Arial,sans-serif';
+  var bar=document.createElement('div');
+  bar.style.cssText='display:flex;align-items:center;height:48px;padding:0 12px;background:#0f1419;border-bottom:1px solid #1e2833;font-size:19px';
+  bar.innerHTML='<span style="cursor:pointer;margin-right:12px" onclick="snd(\'tick\');show(\'home\')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#e8eef4"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></span>Phone';
+  w.appendChild(bar);
+  var num=document.createElement('div');
+  num.style.cssText='padding:14px 16px 4px;font-size:30px;letter-spacing:2px;min-height:56px;text-align:center;color:#e8eef4';
+  w.appendChild(num);
+  var g=document.createElement('div');
+  g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 26px;flex:1';
+  [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(function(k){
+    var t=document.createElement('button');
+    t.style.cssText='background:#161b22;border:0;border-radius:50%;width:56px;height:56px;justify-self:center;color:#e8eef4;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent';
+    t.innerHTML='<b style="font-size:22px;font-weight:400;line-height:1">'+k[0]+'</b>'+(k[1]?'<span style="font-size:8px;letter-spacing:1.2px;color:#9aa7b4;margin-top:2px">'+k[1]+'</span>':'');
+    t.onclick=function(){num.textContent+=k[0];snd('tick');};
+    g.appendChild(t);
+  });
+  w.appendChild(g);
+  var row=document.createElement('div');
+  row.style.cssText='display:flex;justify-content:center;gap:26px;padding:6px 0 10px';
+  var call=document.createElement('button');
+  call.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="#0b0e11"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+  call.style.cssText='width:56px;height:56px;border-radius:50%;border:0;background:#4caf50;display:flex;align-items:center;justify-content:center;cursor:pointer';
+  call.onclick=function(){snd('tick');toast('Calling '+(num.textContent||'—'));};
+  var del=document.createElement('button');
+  del.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="#e8eef4"><path d="M22 3H7L1 12l6 9h15V3zm-3 12l-1.4 1.4L15 13.8 12.4 16.4 11 15l2.6-2.6L11 9.8 12.4 8.4 15 11l2.6-2.6L19 9.8 16.4 12.4 19 15z"/></svg>';
+  del.style.cssText='width:56px;height:56px;border-radius:50%;border:0;background:#1c2530;display:flex;align-items:center;justify-content:center;cursor:pointer';
+  del.onclick=function(){num.textContent=num.textContent.slice(0,-1);snd('tick');};
+  row.appendChild(del);row.appendChild(call);w.appendChild(row);
+  b.appendChild(w);
+  $('at').style.display='none';$('ab').style.top='34px';
+}
+function listApp(b,title,rows){
+  var bd=holoScreen(b,title);
+  rows.forEach(function(r){
+    var d=document.createElement('div');
+    d.style.cssText='padding:11px 14px;border-bottom:1px solid #161b22;cursor:default';
+    d.innerHTML='<div style="font-size:15px">'+r[0]+'</div><div style="font-size:12px;color:#9aa7b4;margin-top:2px">'+r[1]+'</div>';
+    bd.appendChild(d);
+  });
+  return bd;
+}
+var orig={};
+['phone','chrome','docs','translate','keep'].forEach(function(id){orig[id]=B[id];});
+B.phone=function(b){ try{ orig.phone(b); }catch(e){ dialer(b); } };
+B.chrome=function(b){
+  try{ orig.chrome(b); }
+  catch(e){
+    try{ $('at').style.display='none';$('ab').style.top='34px';
+      var ib=ICS.builders.browser(b,{lang:S.lang,tick:function(){snd('tick');},toast:toast,onExit:function(){$('at').style.display='';$('ab').style.top='90px';show('home');}});
+      back=function(){return ib.back();};
+    }catch(e2){ listApp(b,'Chrome',[['New tab','Search or type URL'],['Bookmarks','Saved pages'],['History','Recently visited']]); }
+  }
+};
+B.docs=function(b){ try{ orig.docs(b); }catch(e){ listApp(b,'Drive',[['Quarterly report','Edited 2 days ago'],['Poster notes','Edited yesterday'],['Shared with me','3 items']]); } };
+B.translate=function(b){ try{ orig.translate(b); }catch(e){ listApp(b,'Translate',[['Detect language','English'],['Enter text','Tap to type'],['History','Saved translations']]); } };
+B.keep=function(b){ try{ orig.keep(b); }catch(e){ listApp(b,'Keep',[['Museum checklist','Lock, home, drawer'],['Poster notes','19 panels'],['Ideas','Material You colours']]); } };
+})();</script>
+
 </body></body></body></body>
 </html>
 
