@@ -410,6 +410,13 @@ body>*{flex:0 0 auto}
 body:has(#appv.on) #nav .gpill{background:rgba(0,0,0,.55);opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.38)}
 body:has(#appv.on) #abody{bottom:var(--navh)!important}
 </style>
+<style id="osrn-dsearch">
+#dsearch{cursor:text}
+#dsearch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--ink);padding:0}
+#dsearch input::placeholder{color:var(--subtle);opacity:1}
+#dnone{display:none;position:absolute;left:0;right:0;top:132px;text-align:center;color:var(--subtle);font-size:13.5px;padding:20px 16px}
+#dnone.on{display:block}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -438,8 +445,9 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 
     <div class="layer" id="drawer">
       <div id="dhandle"></div>
-      <div id="dsearch"><span class="dot"></span><span>Search apps</span></div>
+      <div id="dsearch"><span class="dot"></span><input id="dq" type="text" placeholder="Search apps" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div id="dgrid"></div>
+      <div id="dnone">No apps found</div>
     </div>
 
     <div class="layer" id="appv">
@@ -505,7 +513,7 @@ $('egg').onclick=()=>show('home');
 $('lock').onclick=()=>show('home');
 if($('chev'))$('chev').onclick=()=>show('drawer');
 $('pillwrap').onclick=()=>show('drawer');
-$('dsearch').onclick=()=>toast('Search is a demo in this museum');
+
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
 const APPS=[{"id": "google", "n": "Google", "icon": "google"},{"id": "playstore", "n": "Play Store", "icon": "playstore"},{"id": "chrome", "n": "Chrome", "icon": "chrome"},{"id": "screenshot", "n": "Screenshot", "icon": "screenshot"},{"id": "more", "n": "More", "icon": "more"},{"id": "phone", "n": "Phone", "icon": "phone"},{"id": "messaging", "n": "Messages", "icon": "messaging"},{"id": "calendar", "n": "Calendar", "icon": "calendar"},{"id": "gmail", "n": "Gmail", "icon": "gmail"},{"id": "settings", "n": "Settings", "icon": "settings"},{"id": "maps", "n": "Maps", "icon": "maps"},{"id": "store", "n": "Store", "icon": "store"},{"id": "contacts", "n": "Contacts", "icon": "contacts"},{"id": "spotify", "n": "Spotify", "icon": "spotify"},{"id": "home", "n": "Home", "icon": "home"},{"id": "drive", "n": "Drive", "icon": "drive"},{"id": "cloud", "n": "Cloud", "icon": "cloud"},{"id": "photos", "n": "Photos", "icon": "photos"},{"id": "clock", "n": "Clock", "icon": "clock"},{"id": "files", "n": "Files", "icon": "files"},{"id": "videos", "n": "Videos", "icon": "videos"},{"id": "facebook", "n": "Facebook", "icon": "facebook"},{"id": "calculator", "n": "Calculator", "icon": "calculator"},{"id": "news", "n": "News", "icon": "news"},{"id": "camera", "n": "Camera", "icon": "camera"},{"id": "gallery", "n": "Gallery", "icon": "gallery"}];
@@ -522,6 +530,13 @@ const DRAWER=['google','playstore','chrome','screenshot','more','phone','messagi
 DRAWER.map(id=>APPS.find(x=>x.id===id)).forEach(a=>{const d=document.createElement('div');d.className='ai';
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);dg.appendChild(d);});
+/* drawer search: real filter over the built grid */
+const dq=$('dq'), dnone=$('dnone');
+function filterDrawer(){const q=(dq.value||'').trim().toLowerCase();let hit=0;
+ Array.prototype.forEach.call(dg.children,function(el){var sp=el.querySelector('span');var t=sp?sp.textContent.toLowerCase():'';
+  var on=!q||t.indexOf(q)>-1; el.style.display=on?'':'none'; if(on)hit++;});
+ dnone.classList.toggle('on',!!q&&hit===0);}
+dq.addEventListener('input',filterDrawer);
 const VIEWS={};
 let APP=null, STACK=[];
 function fmt(n){return String(n).padStart(2,'0')}
@@ -585,7 +600,8 @@ VIEWS.chrome=()=>scr('capp','<div style="padding:10px 12px;background:#fff;displ
  '<div style="flex:1;background:#f1f3f4;border-radius:16px;padding:8px 14px;font-size:12.5px;color:#3c4043">google.com</div></div>'+
  '<div style="padding:18px 16px"><div style="font-size:20px;font-weight:600;color:#202124">Android 11</div>'+
  '<div style="font-size:13px;color:#5f6368;margin-top:8px;line-height:1.6">Conversations sit in their own section at the top of the shade, with priority people and a bubble that floats over whatever else is open. Permissions became one-time: an app can borrow the camera for a single session and loses it when you leave. Media controls moved into quick settings, so playback follows you from app to app.</div>'+
- '<div style="margin-top:14px;font-size:13px;color:#1a73e8">Read more</div></div>');
+ '<div style="margin-top:14px;font-size:13px;color:#1a73e8;cursor:pointer" onclick="document.getElementById(\'rmorebody\').style.display=\'block\';this.style.display=\'none\'">Read more</div>'+
+ '<div id="rmorebody" style="display:none;margin-top:12px;font-size:13px;color:#5f6368;line-height:1.6">Bubbles keep a conversation floating over whatever else is on screen, so a reply does not pull you out of the app you are in. A long press tucks a bubble away and a drag drops it at the edge of the display. Screen recording moved into quick settings next to the media controls, and a recording can capture a single app instead of the whole screen.</div></div>');
 VIEWS.screenshot=()=>scr('sapp','<div style="height:100%;background:#202124;position:relative;display:flex;align-items:center;justify-content:center">'+
  '<div style="width:62%;height:52%;border:2px dashed #fff;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px">Crop</div>'+
  '<div style="position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:22px;color:#fff;font-size:12px"><span>Share</span><span>Edit</span><span>Save</span></div></div>');

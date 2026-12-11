@@ -432,6 +432,13 @@ body:has(#appv.on) #sb{display:flex!important}body:has(#appv.on) #st{display:blo
 body:has(#appv.on) #nav .gpill{background:rgba(0,0,0,.55);opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.38)}
 body:has(#appv.on) #abody{bottom:var(--navh)!important}
 </style>
+<style id="osrn-dsearch">
+#dsearch{cursor:text}
+#dsearch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:inherit;font-size:14px;color:var(--ink);padding:0}
+#dsearch input::placeholder{color:var(--subtle);opacity:1}
+#dnone{display:none;position:absolute;left:0;right:0;top:132px;text-align:center;color:var(--subtle);font-size:13.5px;padding:20px 16px}
+#dnone.on{display:block}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -461,8 +468,9 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
     <div class="layer" id="drawer">
       <div id="dsb"><span id="dst">9:41</span><div class="r"><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_wifi_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""></div></div>
       <div id="dhandle"></div>
-      <div id="dsearch"><span class="dot"></span><span>Search apps</span></div>
+      <div id="dsearch"><span class="dot"></span><input id="dq" type="text" placeholder="Search apps" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div id="dgrid"></div>
+      <div id="dnone">No apps found</div>
     </div>
 
     <div class="layer" id="appv">
@@ -529,7 +537,7 @@ $('egg').onclick=()=>show('home');
 $('lock').onclick=()=>show('home');
 if($('chev'))$('chev').onclick=()=>show('drawer');
 $('pillwrap').onclick=()=>show('drawer');
-$('dsearch').onclick=()=>toast('Search is a demo in this museum');
+
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
 const APPS=[{"id": "calendar", "n": "Calendar", "icon": "calendar"},{"id": "gmail", "n": "Gmail", "icon": "gmail"},{"id": "playstore", "n": "Play Store", "icon": "playstore"},{"id": "photos", "n": "Photos", "icon": "photos"},{"id": "clock", "n": "Clock", "icon": "clock"},{"id": "messaging", "n": "Messages", "icon": "messaging"},{"id": "chrome", "n": "Chrome", "icon": "chrome"},{"id": "contacts", "n": "Contacts", "icon": "contacts"},{"id": "music", "n": "Music", "icon": "music"},{"id": "videos", "n": "Videos", "icon": "videos"},{"id": "maps", "n": "Maps", "icon": "maps"},{"id": "work", "n": "Work", "icon": "work"},{"id": "spotify", "n": "Spotify", "icon": "spotify"},{"id": "whatsapp", "n": "WhatsApp", "icon": "whatsapp"},{"id": "camera", "n": "Camera", "icon": "camera"},{"id": "phone", "n": "Phone", "icon": "phone"},{"id": "messenger", "n": "Messenger", "icon": "messenger"},{"id": "paypal", "n": "PayPal", "icon": "paypal"},{"id": "food", "n": "Food", "icon": "food"},{"id": "sleep", "n": "Sleep", "icon": "sleep"},{"id": "podcasts", "n": "Podcasts", "icon": "podcasts"},{"id": "settings", "n": "Settings", "icon": "settings"},{"id": "gallery", "n": "Gallery", "icon": "gallery"},{"id": "calculator", "n": "Calculator", "icon": "calculator"},{"id": "files", "n": "Files", "icon": "files"},{"id": "browser", "n": "Browser", "icon": "browser"}];
@@ -546,6 +554,13 @@ const DRAWER=['calendar','gmail','playstore','photos','clock','messaging','chrom
 DRAWER.map(id=>APPS.find(x=>x.id===id)).forEach(a=>{const d=document.createElement('div');d.className='ai';
  d.innerHTML='<div class="plate"><img src="assets/icons/'+a.icon+'.png" alt=""></div><span>'+a.n+'</span>';
  d.onclick=()=>openApp(a);dg.appendChild(d);});
+/* drawer search: real filter over the built grid */
+const dq=$('dq'), dnone=$('dnone');
+function filterDrawer(){const q=(dq.value||'').trim().toLowerCase();let hit=0;
+ Array.prototype.forEach.call(dg.children,function(el){var sp=el.querySelector('span');var t=sp?sp.textContent.toLowerCase():'';
+  var on=!q||t.indexOf(q)>-1; el.style.display=on?'':'none'; if(on)hit++;});
+ dnone.classList.toggle('on',!!q&&hit===0);}
+dq.addEventListener('input',filterDrawer);
 const VIEWS={};
 let APP=null, STACK=[];
 function fmt(n){return String(n).padStart(2,'0')}
