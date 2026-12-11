@@ -423,6 +423,8 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #cv{width:480px!important;height:968px!important}
 .screen{aspect-ratio:480/968!important}
 .phone{width:480px;height:968px;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;position:fixed;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--piefit,1));transform-origin:center center}
+/* the fit script rewrites transform to scale(k) alone, which drops the translate(-50%) and leaves the 480px box hanging off the right edge; centre with a margin instead so any scale stays centred */
+.phone{left:50%!important;margin-left:-240px!important;transform-origin:center top!important}
 html,body{overflow:hidden!important;height:100%}
 
 /* the full-bleed phone hides the page chrome, but the way back to the index has to stay
