@@ -963,5 +963,40 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
   }
 })();</script>
 
-</body></body></body></body>
+<script>/* osrn-late-fit: the page's own fit() measures before the footer and caption
+   have their final height, so the column can run past the viewport, and its
+   negative margin leaves the caption on the handset's bezel. Size the handset
+   until the page fits, then place the caption a measured GAP below the
+   handset's real bottom. GAP 12 is what the accepted v3.0/v4.0 pages land on
+   (handset bottom 465, caption top 477 at 360x640; 519 / 531 at 412x700). */
+(function(){
+  var GAP=12;
+  function run(){
+    var ph=document.querySelector('.phone'),dn=document.querySelector('.devname');
+    if(!ph||!dn)return;
+    if(getComputedStyle(ph).position==='fixed')return;
+    var m=(getComputedStyle(ph).transform||'').match(/matrix\(([^)]+)\)/);
+    var k=m?parseFloat(m[1].split(',')[0])||1:1,guard=0;
+    function scale(){ph.style.transform='scale('+k+')';}
+    function shrink(){k*=0.98;scale();
+      ph.style.marginBottom=(ph.offsetHeight*(k-1)+GAP+22)+'px';}
+    function fit(){while(document.documentElement.scrollHeight>innerHeight+1&&guard++<60){shrink();}}
+    function place(){dn.style.transform='none';
+      for(var i=0;i<6;i++){
+        var pb=ph.getBoundingClientRect().bottom,dt=dn.getBoundingClientRect().top;
+        var err=(pb+GAP)-dt;
+        if(Math.abs(err)<0.6)break;
+        var cur=(dn.style.transform.match(/translateY\((-?[\d.]+)px\)/)||[0,0])[1];
+        dn.style.transform='translateY('+(parseFloat(cur)+err)+'px)';
+      }}
+    scale();fit();place();
+    if(document.documentElement.scrollHeight>innerHeight+1){fit();place();}
+  }
+  function later(){run();setTimeout(run,300);setTimeout(run,1200);setTimeout(run,2500);}
+  if(document.readyState==='complete')later();else addEventListener('load',later);
+  addEventListener('resize',function(){setTimeout(run,320);});
+})();
+</script>
+</body>
+</body></body></body>
 </html>
