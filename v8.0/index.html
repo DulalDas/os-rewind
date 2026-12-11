@@ -495,6 +495,13 @@ body>*{flex:0 0 auto}
       </div>
       <div class="layer" id="home">
         <div class="bg" id="hbg"></div><div id="livebg"></div>
+        <div id="hrow1">
+          <img src="assets/home/r1-1.png" alt="" style="left:28px"><span style="left:13px">Google</span>
+          <img src="assets/home/r1-2.png" alt="" style="left:117px"><span style="left:102px">Duo</span>
+          <img src="assets/home/r1-3.png" alt="" style="left:207px">
+          <img src="assets/home/r1-4.png" alt="" style="left:297px"><span style="left:282px">Wallet</span>
+          <img src="assets/home/r1-5.png" alt="" style="left:386px">
+        </div>
         <div id="wsearch"><span class="gl"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span><img id="mic" style="width:30px;height:36px;cursor:pointer" alt=""></div>
         <div class="aclock" id="wclock" style="left:130px;top:238px;width:220px;height:220px"><img alt=""><img class="hH" alt=""><img class="hM" alt=""></div>
         <div id="homeclock" style="display:none"><div class="t" id="hct">12:28</div><div class="d" id="hcd"></div></div>
@@ -1302,7 +1309,14 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 </script>
 
 
-<style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
+<style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}
+/* home row 1 rebuilt as DOM: the poster crop's own icons, cut out, with corrected labels.
+   The band behind them in the wallpaper was replaced with the wallpaper's own gradient. */
+#hrow1{position:absolute;left:0;top:0;right:0;bottom:0;z-index:6;pointer-events:none}
+#hrow1 img{position:absolute;top:617px;width:66px;height:66px}
+#hrow1 span{position:absolute;top:685px;width:96px;text-align:center;font:400 15px Roboto,Arial,sans-serif;
+  color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+</style>
 <script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
   /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
