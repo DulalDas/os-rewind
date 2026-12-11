@@ -438,7 +438,7 @@ window.ICS.more = (function () {
     var F = [[T('Holiday photo', 'ছুটির ছবি'), 'IMG_20111228_1042.jpg', '2.4 MB'], [T('Roster', 'রোস্টার'), 'roster-week-52.pdf', '180 KB'],
       [T('Song', 'গান'), 'track-04.mp3', '4.1 MB'], [T('App backup', 'অ্যাপ ব্যাকআপ'), 'backup-1226.zip', '12 MB']];
     var sh = I.shell(); host.appendChild(sh.root);
-    sh.bar.innerHTML = ''; sh.bar.appendChild(el('div', 'ti', T('Downloads', 'ডাউনলোড')));
+    sh.bar.innerHTML = ''; sh.bar.appendChild(el('div', 'ti', T('Files', 'ফাইল')));
     sh.bar.appendChild(I.act(I.SEARCH, function () { o.tick(); o.toast(T('Search downloads', 'ডাউনলোডে খোঁজো')); }));
     sh.body.className = 'body';
     F.forEach(function (f, i) {
