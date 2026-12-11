@@ -1311,7 +1311,7 @@ B.keep=function(b){ try{ orig.keep(b); }catch(e){ listApp(b,'Keep',[['Museum che
     function scale(){ph.style.transform='scale('+k+')';}
     function shrink(){k*=0.98;scale();
       ph.style.marginBottom=(ph.offsetHeight*(k-1)+GAP+22)+'px';}
-    function fit(){while(document.documentElement.scrollHeight>innerHeight&&guard++<60){shrink();}}
+    function fit(){while(document.documentElement.scrollHeight>innerHeight&&guard++<40&&k>0.55){shrink();}}
     function place(){dn.style.transform='none';
       for(var i=0;i<6;i++){
         var pb=ph.getBoundingClientRect().bottom,dt=dn.getBoundingClientRect().top;

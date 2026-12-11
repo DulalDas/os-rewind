@@ -146,11 +146,11 @@
      The icons themselves are untouched: they are the poster's own cut pixels.
      Unresolved icons keep the poster's label: Springs (purple stack), Sounds (grey antenna),
      Christibaer (pale crescent), St Neonts (hexagon stack). */
-  var NAMES = [['Gmail', 'gmail'], ['Gmail', 'gmail'], ['Calendar', 'calendar'], ['Contacts', 'contacts'], ['Springs', 'springs'],
-               ['Sounds', 'sounds'], ['Messenger', 'messenger'], ['YouTube Music', 'ytmusic'], ['Chrome', 'chrome'], ['Play Music', 'music'],
+  var NAMES = [['Gmail', 'gmail'], ['Gmail', 'gmail'], ['Calendar', 'calendar'], ['Contacts', 'contacts'], ['', 'springs'],
+               ['', 'sounds'], ['Messenger', 'messenger'], ['YouTube Music', 'ytmusic'], ['Chrome', 'chrome'], ['Play Music', 'music'],
                ['Maps', 'maps'], ['Google Translate', 'translate'], ['Play Games', 'playgames'], ['YouTube', 'youtube'], ['Messages', 'messaging'],
-               ['Sheets', 'sheets'], ['Play Movies', 'movies'], ['Drive', 'drive'], ['Christibaer', 'christibaer'], ['Home', 'googlehome'],
-               ['Photos', 'photos'], ['Play Store', 'play'], ['Calendar', 'calendar'], ['Settings', 'settings'], ['St Neonts', 'stneonts']];
+               ['Sheets', 'sheets'], ['Play Movies', 'movies'], ['Drive', 'drive'], ['', 'christibaer'], ['Home', 'googlehome'],
+               ['Photos', 'photos'], ['Play Store', 'play'], ['Calendar', 'calendar'], ['Settings', 'settings'], ['', 'stneonts']];
   for (var j = 0; j < 5; j++) {
     for (var i = 0; i < 5; i++) {
       var k = j * 5 + i, nmn = NAMES[k];
