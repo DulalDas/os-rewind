@@ -439,6 +439,31 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 #dnone{display:none;position:absolute;left:0;right:0;top:132px;text-align:center;color:var(--subtle);font-size:13.5px;padding:20px 16px}
 #dnone.on{display:block}
 </style>
+<style id="osrn-wa">
+.wasearch{padding:10px 12px 2px}
+.wasearch input{width:100%;height:34px;border:0;border-radius:17px;background:#f1e7d4;color:#2b2118;font:inherit;font-size:13px;padding:0 14px;outline:none}
+#wlist{padding-bottom:8px}
+.wrow{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;margin:6px 12px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.07);cursor:pointer}
+.wav{width:38px;height:38px;border-radius:50%;background:#3f6b4f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none}
+.wtx{flex:1;min-width:0}
+.wn{font-size:14px;color:#2b2118;font-weight:600}
+.wp{font-size:12px;color:#7a6a52;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt{font-size:11px;color:#a2937c;flex:none}
+#wnone{display:none;text-align:center;color:#7a6a52;font-size:13px;padding:22px 16px}
+.wfab{position:absolute;right:14px;bottom:calc(var(--navh) + 14px);width:52px;height:52px;border-radius:18px;background:#3f6b4f;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.28);cursor:pointer;z-index:5}
+#wsheet{position:absolute;inset:0;background:rgba(20,12,6,.42);display:none;align-items:flex-end;z-index:9}
+#wsheet.on{display:flex}
+.wcard{background:#fbf4e6;width:100%;border-radius:20px 20px 0 0;padding:14px 12px 18px}
+.wttl{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#7a6a52;padding:4px 8px 8px}
+.wct{display:flex;align-items:center;gap:12px;padding:10px 8px;font-size:14px;color:#2b2118;cursor:pointer}
+.wathread{height:100%;display:flex;flex-direction:column;background:#efe6d4}
+.wahead{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fbf4e6;font-size:15px;font-weight:600;color:#2b2118;border-bottom:1px solid #e6dbc4}
+.wback{cursor:pointer;font-size:16px}
+.wamsgs{flex:1;overflow:auto;padding:12px}
+.wbub{max-width:74%;background:#fff;color:#2b2118;font-size:13px;line-height:1.45;padding:8px 12px;border-radius:12px;margin:6px 0}
+.wbub.me{background:#d6ead9;margin-left:auto}
+.wain{margin:0 12px calc(var(--navh) + 10px);height:38px;border-radius:19px;background:#fff;color:#a2937c;font-size:13px;display:flex;align-items:center;padding:0 14px}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -630,7 +655,25 @@ VIEWS.videos=()=>scr('vd',sec('Library')+[['Museum walkthrough','4:12'],['Materi
 VIEWS.work=()=>scr('wk',sec('Work profile')+[['Calendar','Work'],['Gmail','Work'],['Drive','Work'],['Teams','Work']].map(t=>row(t[0],t[1])).join(''));
 VIEWS.spotify=()=>scr('sp','<div style="height:100%;background:#121212;color:#fff;padding:22px 18px"><div style="width:100%;aspect-ratio:1/1;max-height:42%;border-radius:12px;background:radial-gradient(circle at 32% 28%,#37e08a,#1db954 40%,#0b3d21 100%)"></div>'+
  '<div style="margin-top:16px;font-size:17px;font-weight:600">Museum Nights</div><div style="font-size:12.5px;color:#b3b3b3;margin-top:3px">Android Ensemble</div></div>');
-VIEWS.whatsapp=()=>scr('wa',sec('Chats')+[['Android Team','See you at the museum &middot; 9:41'],['Nexus Support','All set &middot; Yesterday'],['Ice Cream Social','Monday']].map(m=>row(m[0],m[1])).join(''));
+const WA_CHATS=[['Android Team','See you at the museum','9:41'],['Nexus Support','All set','Yesterday'],['Ice Cream Social','Monday','Mon']];
+const WA_TH={'Android Team':[['them','Are you coming to the museum on Saturday?'],['me','Would not miss it.'],['them','Nine in the morning, before the queue.'],['me','See you there.']],
+ 'Nexus Support':[['them','Your account is all set.'],['me','Thanks for the quick fix.']],
+ 'Ice Cream Social':[['them','Ice cream on Monday?'],['me','Only if it is the sandwich kind.'],['them','It is.'],['me','Then yes.']]};
+function wrow(n,sub,t){return '<div class="wrow" data-act="wa-open" data-n="'+n+'"><div class="wav">'+n[0]+'</div><div class="wtx"><div class="wn">'+n+'</div><div class="wp">'+sub+'</div></div><div class="wt">'+t+'</div></div>'}
+function waThread(n){var m=WA_TH[n]||[['them','Hey.'],['me','Hi.']];
+ return '<div class="wathread"><div class="wahead"><span class="wback" data-act="back">&larr;</span><span>'+n+'</span></div><div class="wamsgs">'+
+ m.map(function(x){return '<div class="wbub'+(x[0]==='me'?' me':'')+'">'+x[1]+'</div>'}).join('')+
+ '</div><div class="wain" data-act="wa-send">Message</div></div>'}
+function wireWa(){var q=$('wq');if(!q)return;
+ q.addEventListener('input',function(){var v=this.value.trim().toLowerCase(),n=0;
+  Array.prototype.forEach.call(document.querySelectorAll('#wlist .wrow'),function(r){var on=r.textContent.toLowerCase().indexOf(v)>-1;r.style.display=on?'':'none';if(on)n++;});
+  var e=$('wnone');if(e)e.style.display=(v&&!n)?'block':'none';});}
+VIEWS.whatsapp=()=>scr('wa',
+ '<div class="wasearch"><input id="wq" type="text" placeholder="Search" autocomplete="off"></div>'+
+ '<div id="wlist">'+WA_CHATS.map(function(c){return wrow(c[0],c[1],c[2])}).join('')+'</div>'+
+ '<div id="wnone">No chats found</div>'+
+ '<div class="wfab" data-act="wa-new"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#ffffff" d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7V9zm6 6H7v-2h6v2zm4-8H7V5h10v2z"/></svg></div>'+
+ '<div id="wsheet"><div class="wcard"><div class="wttl">New chat</div>'+WA_CHATS.map(function(c){return '<div class="wct" data-act="wa-pick" data-n="'+c[0]+'"><div class="wav">'+c[0][0]+'</div><div>'+c[0]+'</div></div>'}).join('')+'<div class="wct" data-act="wa-close">Cancel</div></div></div>');
 VIEWS.messenger=()=>scr('ms',sec('Chats')+[['Android Team','Sent a photo &middot; 2m'],['Bugdroid','Typing&hellip;']].map(m=>row(m[0],m[1])).join(''));
 VIEWS.paypal=()=>scr('pp','<div style="padding:20px 16px"><div style="font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#7a6a52">Balance</div><div style="font-size:28px;font-weight:600;color:#2b2118;margin-top:4px">&#8377; 4,820.50</div></div>'+
  '<div style="display:flex;gap:10px;padding:0 12px">'+['Send','Request','Add'].map(t=>'<div style="flex:1;text-align:center;background:#fff;border-radius:16px;padding:14px 0;font-size:13px;color:#2b2118;box-shadow:0 1px 3px rgba(0,0,0,.08)">'+t+'</div>').join('')+'</div>'+
@@ -652,9 +695,14 @@ function renderApp(){
  if(APP.id==='messaging'&&STACK[0]==='thread') html=msgsThread(STACK[1]);
  else if(APP.id==='settings'&&STACK[0]==='detail') html=settingsDetail(STACK[1],STACK[2]);
  else if(APP.id==='gallery'&&STACK[0]==='photo') html=photoView(STACK[1]);
+ else if(APP.id==='whatsapp'&&STACK[0]==='wa-thread') html=waThread(STACK[1]);
  else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div></div>'))();
  $('abody').innerHTML=html;
  if(APP.id==='calculator')wireCalc();
+ var waT=(APP.id==='whatsapp'&&STACK[0]==='wa-thread');
+ $('abar').style.display=waT?'none':'';
+ $('abody').style.top=waT?'24px':'';
+ if(APP.id==='whatsapp'&&!waT)wireWa();
  if(APP.id==='clock'){tick();buildTicks();tickHands();}
  if(APP.id==='calendar')tick();
 }
@@ -680,6 +728,10 @@ function appAction(el){
  else if(act==='call'){toast('No SIM in this device');}
  else if(act==='shutter'){toast('Saved to Photos');}
  else if(act==='toast'){toast(el.dataset.t||'Demo');}
+ else if(act==='wa-open'||act==='wa-pick'){STACK=['wa-thread',el.dataset.n];renderApp();}
+ else if(act==='wa-new'){$('wsheet').classList.add('on');}
+ else if(act==='wa-close'){$('wsheet').classList.remove('on');}
+ else if(act==='wa-send'){toast('Message sent');}
 }
 function back(){ if(L==='appv'){ if(STACK.length){STACK=[];renderApp();} else show('home'); }
  else if(L==='drawer'||L==='shade'||L==='egg') show('home'); }
