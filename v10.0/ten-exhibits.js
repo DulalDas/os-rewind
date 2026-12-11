@@ -35,7 +35,7 @@
     var source=node('div','','rwbar');source.append(input);s.body.append(band,source,out);
     function swap(){langs.reverse();left.textContent=langs[0];right.textContent=langs[1];input.value='';render();}
     function render(){var idx=langs[0]==='English'?0:1,q=input.value.trim().toLowerCase(),hit=pairs.find(function(p){return p[idx].toLowerCase()===q;});out.textContent=hit?hit[1-idx]:q?'No translation for that phrase.':'Try hello, thank you, or good morning.';}
-    input.oninput=render;render();cap(s.body,'Detect language');
+    input.oninput=render;render();
   };
 
   B.ytmusic=function(b){

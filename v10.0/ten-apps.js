@@ -197,22 +197,7 @@
   var rail = document.createElement('img');
   rail.className = 'rail'; rail.src = 'assets/ten-drawer/rail.png'; dr.appendChild(rail);
 
-  (function () {
-    var row = 379 + 132 * 5;
-    ['Settings'].forEach(function (nmn, i) {
-      var cx = COLS[i] + 30, cy = row + 30, half = 33;
-      var cell = mk(sc, 'tc', 'left:' + ((cx - half) * F) + 'px;top:' + ((cy - half) * F) + 'px;width:' + (66 * F) + 'px');
-      var im = document.createElement('img');
-      im.src = 'assets/ten-drawer/t-settings.png';
-      im.style.cssText = 'width:' + (66 * F) + 'px;height:' + (66 * F) + 'px';
-      var sp = document.createElement('span');
-      sp.textContent = nmn;
-      sp.style.cssText = 'font-size:16px;margin-top:' + ((453 - 376) * F - 66 * F - 0.13 * 16) + 'px;';
-      cell.append(im, sp);
-      cell.title = nmn;
-      cell.onclick = function (e) { e.stopPropagation(); snd('tick'); open('settings'); };
-    });
-  })();
+
 
   /* The poster's bottom dock strip (nav.png) carries the poster's own garbled labels
      ("Play Slot", "St Neonts") baked into the pixels, and it sat on top of the drawer's

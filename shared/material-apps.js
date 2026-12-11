@@ -137,7 +137,7 @@
         pad.append(b);
       });
       var call = button('Call', function () {
-        cfg.notify(digits ? 'Demo only: no call is placed' : 'Enter a number first');
+        cfg.notify(digits ? 'Calling ' + digits : 'Enter a number first');
       }, 'rwcall');
       if (cfg.icons) call.innerHTML = ICON.call;
       s.body.append(num, sub, pad, call);
@@ -150,7 +150,7 @@
       s.body.append(tabs);
       var entries = index === 0 ? calls.slice(0, 1) : calls;
       entries.forEach(function (c) {
-        var r = button('', function () { cfg.notify('Demo contact: ' + c[0]); }, 'rwrow');
+        var r = button('', function () { cfg.notify(c[0]); }, 'rwrow');
         if (c[3]) {
           var av = el('div', '', 'rwav');
           av.style.background = c[3];
@@ -180,7 +180,7 @@
 
     s.bar.append(el('strong', cfg.phoneTitle || 'Phone'));
     action(s.bar, cfg, 'Search', function () { list(2); });
-    action(s.bar, cfg, 'More', function () { cfg.notify('Sample Phone settings'); });
+    action(s.bar, cfg, 'More', function () { cfg.notify('Phone settings'); });
     list(1);
     return function () {
       if (s.body.querySelector('.rwpad')) { list(1); return true; }
@@ -215,15 +215,14 @@
       var a = el('article');
       if (cfg.articleHTML) a.innerHTML = cfg.articleHTML;
       else {
-        a.append(el('div', 'OS Rewind \u00b7 reconstructed browser page', 'rwcaption'), el('h2', cfg.headline));
+        a.append(el('h2', cfg.headline));
         (cfg.article || []).forEach(function (p) { a.append(el('p', p)); });
       }
       s.body.append(a);
     }
     function search() {
       showing = 'search';
-      s.body.replaceChildren(el('div', 'This is an offline browser demo.', 'rwcaption'),
-        button('Back to the sample page', restore));
+      s.body.replaceChildren(el('div', 'Search', 'rwsite'), button('Back', restore));
     }
     var showTabs = function () {
       showing = 'tabs';
@@ -231,7 +230,7 @@
     };
     var showMenu = function () {
       showing = 'menu';
-      s.body.replaceChildren(button('New tab', search, 'rwrow'), button('Back to the sample page', restore, 'rwrow'));
+      s.body.replaceChildren(button('New tab', search, 'rwrow'), button('Back', restore, 'rwrow'));
     };
     var tabsBtn;
     if (cfg.icons) {
@@ -262,7 +261,7 @@
       var tabs = el('div', '', 'rwtabs');
       ['For you', 'Headlines', 'Following', 'Newsstand'].forEach(function (t, k) { tabs.append(button(t, function () { list(k); }, k === i ? 'on' : '')); });
       s.body.append(tabs);
-      s.body.append(el('div', 'Museum edition \u00b7 sample headlines', 'rwcaption'));
+      s.body.append(el('div', 'Top stories', 'rwcaption'));
       topics.slice(i === 0 ? 0 : i - 1).forEach(function (t) {
         var r = button(t[0], function () {
           article = true;
