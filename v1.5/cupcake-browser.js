@@ -107,7 +107,7 @@ window.CupcakeBrowser = function (host, o) {
     var d = el('div', 'err');
     d.innerHTML = '<b>' + T('Web page not available', 'ওয়েব পেজ পাওয়া যাচ্ছে না') + '</b>'
       + T('The Web page at ', 'এই ঠিকানার পেজ: ') + '<i>' + esc(u) + '</i>'
-      + T(' could not be loaded because this exhibit has no network connection. It is a museum piece, not a live browser.', ' লোড হয়নি, কারণ এই ঘরে ইন্টারনেট নেই। এটি জাদুঘরের নমুনা, লাইভ ব্রাউজার নয়।');
+      + T(' could not be loaded because there is no network connection.', ' লোড হয়নি, কারণ এই ঘরে ইন্টারনেট নেই। এটি জাদুঘরের নমুনা, লাইভ ব্রাউজার নয়।');
     pgwrap.appendChild(d);
     page = 2;
   }

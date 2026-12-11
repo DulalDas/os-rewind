@@ -71,7 +71,7 @@ window.FroyoGallery3D = function (host, o) {
     var z = document.createElement('button'); z.textContent = T('Zoom', 'জুম');
     z.onclick = function () { snd(); zoomOverlay(v); };
     var sh = document.createElement('button'); sh.textContent = T('Share', 'শেয়ার');
-    sh.onclick = function () { snd(); toast(T('Nothing to share with in the museum', 'মিউজিয়ামে শেয়ার করার অ্যাপ নেই')); };
+    sh.onclick = function () { snd(); toast(T('No apps to share with', 'মিউজিয়ামে শেয়ার করার অ্যাপ নেই')); };
     var wp = document.createElement('button'); wp.textContent = T('Set as wallpaper', 'ওয়ালপেপার');
     wp.onclick = function () { snd(); if (o.onWallpaper) o.onWallpaper(P[i]); };
     var bk = document.createElement('button'); bk.textContent = T('Back', 'ফিরে');

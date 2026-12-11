@@ -515,7 +515,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTime
 /* nav */
 $('nh').onclick=()=>{homePress();show('home');};
 if($('nb'))$('nb').onclick=()=>{if(L==='appv')show('home');else if(L==='drawer'||L==='shade'||L==='egg')show('home');};
-if($('nr'))$('nr').onclick=()=>toast('No recent apps in the museum');
+if($('nr'))$('nr').onclick=()=>toast('No recent apps');
 $('sb').onclick=()=>{if(L==='home')show('shade');};
 /* easter egg: 5 taps on home */
 let hc=0,ht=null;
@@ -524,7 +524,7 @@ $('egg').onclick=()=>show('home');
 $('lock').onclick=()=>show('home');
 if($('chev'))$('chev').onclick=()=>show('drawer');
 $('pillwrap').onclick=()=>show('drawer');
-$('dsearch').onclick=()=>toast('Search is a demo in this museum');
+$('dsearch').onclick=()=>toast('Search');
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer')show('home');});
 /* apps */
 const APPS=[{"id": "phone", "n": "Phone", "icon": "phone"}, {"id": "messaging", "n": "Messages", "icon": "messaging"}, {"id": "contacts", "n": "Contacts", "icon": "contacts"}, {"id": "camera", "n": "Camera", "icon": "camera"}, {"id": "gallery", "n": "Gallery", "icon": "gallery"}, {"id": "clock", "n": "Clock", "icon": "clock"}, {"id": "calendar", "n": "Calendar", "icon": "calendar"}, {"id": "calculator", "n": "Calculator", "icon": "calculator"}, {"id": "files", "n": "Files", "icon": "files"}, {"id": "settings", "n": "Settings", "icon": "settings"}];
@@ -562,7 +562,7 @@ function settingsRoot(){const rows=[];
  return '<div class="slist">'+rows.join('')+'</div>'}
 function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replace('OS Rewind ','')],
   ['Android version',(ERA.name.indexOf('Android')===0?ERA.name:ERA.ver+' '+ERA.name)],['Build number',ERA.tag],['Build type','AOSP userdebug'],
-  ['Baseband','OS Rewind museum, no radio']];
+  ['Baseband','AOSP, no radio']];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; Settings</div><div class="shead">About phone</div>'+
   rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
@@ -591,7 +591,7 @@ VIEWS.calendar=calendarView; VIEWS.camera=cameraView; VIEWS.files=()=>listView('
 VIEWS.browser=browserView; VIEWS.email=()=>msgsList();
 const THREADS=[{n:'Android Team',msgs:[['them','Welcome to '+ERA.name+'.'],['me','Is this the real thing?'],['them','It is a browser simulation of it.']]},
  {n:'Bugdroid',msgs:[['them','Have you found the easter egg?'],['me','Five taps on the home screen.']]},
- {n:'Museum',msgs:[['them','This thread is a demo, but it types.']]}];
+ {n:'Museum',msgs:[['them','Let me know when you are free.']]}];
 function openApp(a){if(typeof a==='string'){a=APPS.find(function(x){return x.id===a;})||{id:a,n:a};}APP=a;$('apptitle').textContent=a.n;STACK=[];renderApp();show('appv')}
 function renderApp(){
  if(!APP)return;
@@ -624,8 +624,8 @@ function appAction(el){
  else if(act==='photo'){STACK=['photo',+el.dataset.i];renderApp();}
  else if(act==='back'){STACK=[];renderApp();}
  else if(act==='send'){toast('Sending is a demo');}
- else if(act==='call'){toast('No carrier in the museum');}
- else if(act==='shutter'){toast('Photo saved to the museum archive');}
+ else if(act==='call'){toast('No carrier');}
+ else if(act==='shutter'){toast('Photo saved');}
  else if(act==='toast'){toast(el.dataset.t||'Demo');}
 }
 function back(){ if(L==='appv'){ if(STACK.length){STACK=[];renderApp();} else show('home'); }
