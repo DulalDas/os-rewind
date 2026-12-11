@@ -412,7 +412,8 @@ body>*{flex:0 0 auto}
 #drawer{background:url(assets/p17/drawer.jpg) 0 0/100% 100% no-repeat!important}
 #lock>*,#home>*,#drawer>*{display:none!important}
 #lock .p17wrap,#home .p17wrap,#drawer .p17wrap{display:block!important}
-#sb,#st,#abar,#abody,#ah,#am,#as{display:none!important}
+#sb,#st{display:none!important}
+body:has(#appv.on) #sb,body:has(#appv.on) #st{display:block!important}
 #lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
 .p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
