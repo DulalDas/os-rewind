@@ -779,7 +779,22 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 </script>
 
 
-<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;  if(ph.dataset.A===undefined){ var m=getComputedStyle(ph).transform, A=1;    if(m&&m!=="none"){ var p=m.match(/matrix\(([^)]+)\)/); if(p){ A=parseFloat(p[1].split(",")[0])||1; } }    ph.dataset.A=String(A); ph.dataset.baseMb=String(parseFloat(getComputedStyle(ph).marginBottom)||0); }  var A=parseFloat(ph.dataset.A)||1, base=parseFloat(ph.dataset.baseMb)||0;  var top=(cr?cr.getBoundingClientRect().bottom:0)+10, lim=innerHeight-6, k=1;  function apply(kk){ ph.style.transformOrigin="top center"; ph.style.transform="scale("+(A*kk)+")";    ph.style.marginBottom=base+"px";    var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();    ph.style.marginBottom=(base+(r.bottom+12-n.top))+"px"; }  for(var i=0;i<4;i++){ apply(k); var bot=ft.getBoundingClientRect().bottom;    if(bot<=lim) break; var kk=k*(lim-top)/(bot-top); if(kk>k*0.92) kk=k*0.92; k=Math.max(0.5,kk); } }setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
+<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
+  if(ph.dataset.A===undefined){ var m0=getComputedStyle(ph).transform, A0=1;
+    if(m0&&m0!=="none"){ var p0=m0.match(/matrix\(([^)]+)\)/); if(p0){ A0=parseFloat(p0[1].split(",")[0])||1; } }
+    ph.dataset.A=String(A0); }
+  var A=parseFloat(ph.dataset.A)||1;
+  ph.style.transformOrigin="top center";
+  var lim=innerHeight-6, top=(cr?cr.getBoundingClientRect().bottom:0)+10;
+  var flow=(ph.contains(nx)&&ft)?ft:nx;
+  ph.style.marginBottom="0px"; ph.style.transform="scale("+A+")";
+  var pr0=ph.getBoundingClientRect(), ft0=ft.getBoundingClientRect(), fl0=flow.getBoundingClientRect();
+  var D=ft0.bottom-fl0.top, H0=pr0.height, avail=lim-top-12-D;
+  var k=(H0>0)?Math.min(1,avail/H0):1; if(k<0.45)k=0.45;
+  ph.style.transform="scale("+(A*k)+")";
+  var r=ph.getBoundingClientRect(), f1=flow.getBoundingClientRect();
+  ph.style.marginBottom=Math.round(r.bottom+12-f1.top)+"px"; }
+setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
   /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
      which shows the boot logo and then the lock 2.6s later. Remember that this page has been

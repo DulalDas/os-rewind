@@ -520,7 +520,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTime
 /* nav */
 $('nh').onclick=()=>{homePress();show('home');};
 if($('nb'))$('nb').onclick=()=>{if(L==='appv')show('home');else if(L==='drawer'||L==='shade'||L==='egg')show('home');};
-if($('nr'))$('nr').onclick=()=>toast('No recent apps in the museum');
+if($('nr'))$('nr').onclick=()=>toast('No recent apps');
 $('sb').onclick=()=>{if(L==='home')show('shade');};
 /* easter egg: 5 taps on home */
 let hc=0,ht=null;
@@ -568,7 +568,7 @@ function settingsRoot(){const rows=[];
  return '<div class="slist">'+rows.join('')+'</div>'}
 function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replace('OS Rewind ','')],
   ['Android version',(ERA.name.indexOf('Android')===0?ERA.name:ERA.ver+' '+ERA.name)],['Build number',ERA.tag],['Build type','AOSP userdebug'],
-  ['Baseband','OS Rewind museum, no radio']];
+  ['Baseband','OS Rewind, no radio']];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; Settings</div><div class="shead">About phone</div>'+
   rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
@@ -590,7 +590,7 @@ function calendarView(){const d=new Date(),dim=new Date(d.getFullYear(),d.getMon
  for(let i=1;i<=dim;i++)cells+='<i'+(i===d.getDate()?' class="on"':'')+'>'+i+'</i>';
  return '<div class="calv"><div class="m" id="calm"></div><div class="g">'+['S','M','T','W','T','F','S'].map(x=>'<i style="color:var(--subtle)">'+x+'</i>').join('')+cells+'</div></div>'}
 function cameraView(){return '<div class="cam"><div class="vf"></div><div class="sh" data-act="shutter"><i></i></div></div>'}
-function browserView(){return '<div class="brow"><div class="burl"><div class="u">www.google.com</div></div><div class="bpage">'+ERA.name+' browser demo page.</div></div>'}
+function browserView(){return '<div class="brow"><div class="burl"><div class="u">www.google.com</div></div><div class="bpage"><div style="font-size:15px;font-weight:600;margin-bottom:6px">'+ERA.name+'</div><div style="font-size:12.5px;line-height:1.6;color:#5f6368">Search the web, keep a few tabs open, and pick up where you left off on another device.</div></div></div>'}
 VIEWS.phone=dialerView; VIEWS.messaging=msgsList; VIEWS.contacts=()=>listView('Contacts',['Android Team','Bugdroid Fan Club','Ice Cream Social','Open Source Crew','Nexus Support']);
 VIEWS.settings=settingsRoot; VIEWS.gallery=galleryView; VIEWS.clock=clockView; VIEWS.calculator=calcView;
 VIEWS.calendar=calendarView; VIEWS.camera=cameraView; VIEWS.files=()=>listView('Files',['Downloads','Documents','Pictures','Music','Movies','Archives']);
@@ -602,7 +602,7 @@ function row(t,sub){return '<div style="background:#fff;border-radius:16px;paddi
 VIEWS.gmail=()=>scr('gm',sec('Inbox')+[['Android Team','Welcome to Material You · 9:12'],['Museum Desk','Ticket confirmed · 8:40'],['Play Store','Apps updated · Yesterday']].map(m=>row(m[0],m[1])).join(''));
 VIEWS.playstore=()=>scr('ps',sec('Apps for you')+['Chrome · 4.3','Spotify · 4.4','Maps · 4.2','Photos · 4.5'].map(t=>row(t.split(' · ')[0],t.split(' · ')[1])).join(''));
 VIEWS.chrome=()=>scr('ch','<div style="padding:10px 12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)"><div style="background:#f1ede4;border-radius:16px;padding:9px 14px;font-size:12.5px;color:#5d5346">google.com</div></div>'+
- '<div style="padding:18px 16px"><div style="font-size:20px;font-weight:600;color:#2b2118">Material You</div><div style="font-size:13px;color:#5d5346;line-height:1.6;margin-top:8px">Dynamic colour, bigger touch targets and a drawer that follows the wallpaper. A static museum copy of the era browser.</div></div>');
+ '<div style="padding:18px 16px"><div style="font-size:20px;font-weight:600;color:#2b2118">Material You</div><div style="font-size:13px;color:#5d5346;line-height:1.6;margin-top:8px">Dynamic colour reads a palette out of your wallpaper and repaints buttons, sliders and the shade with it. Rounded shapes and larger touch targets make the top of the screen reachable one-handed. A privacy dashboard shows which apps used the camera, microphone and location, and quick settings switch each one off in a tap.</div></div>');
 VIEWS.maps=()=>scr('mp','<div style="position:relative;height:100%;background:#efe6d2"><div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.7) 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 2px,transparent 2px 50px)"></div>'+
  '<div style="position:absolute;top:12px;left:12px;right:12px;background:#fff;border-radius:20px;padding:10px 14px;font-size:13px;color:#5d5346">Search here</div>'+
  '<div style="position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);font-size:28px;color:#a4501f">&#9679;</div>'+
@@ -627,9 +627,9 @@ VIEWS.sleep=()=>scr('sl','<div style="height:100%;background:#141b2b;color:#e8ea
 VIEWS.podcasts=()=>scr('pc',sec('Subscriptions')+[['Android Weekly','Ep. 212 &middot; 42 min'],['Museum Stories','Ep. 7 &middot; 28 min'],['Design Notes','Ep. 91 &middot; 35 min']].map(p=>row(p[0],p[1])).join(''));
 VIEWS.photos=galleryView;
 
-const THREADS=[{n:'Android Team',msgs:[['them','Welcome to '+ERA.name+'.'],['me','Is this the real thing?'],['them','It is a browser simulation of it.']]},
- {n:'Bugdroid',msgs:[['them','Have you found the easter egg?'],['me','Five taps on the home screen.']]},
- {n:'Museum',msgs:[['them','This thread is a demo, but it types.']]}];
+const THREADS=[{n:'Android Team',msgs:[['them','Welcome to '+ERA.name+'.'],['me','Everything set up?'],['them','All done. The update is installed.']]},
+ {n:'Bugdroid',msgs:[['them','Are we still on for Friday?'],['me','Yes, seven at the usual place.']]},
+ {n:'Android Team',msgs:[['them','The build is ready for review.'],['me','Installing now.'],['them','Tell me how the new shade feels when you get a chance.']]}];
 function openApp(a){if(typeof a==='string'){a=APPS.find(function(x){return x.id===a;})||{id:a,n:a};}APP=a;$('apptitle').textContent=a.n;STACK=[];renderApp();show('appv')}
 function renderApp(){
  if(!APP)return;
@@ -661,9 +661,9 @@ function appAction(el){
  else if(act==='setting'){STACK=['detail',+el.dataset.g,+el.dataset.r];renderApp();}
  else if(act==='photo'){STACK=['photo',+el.dataset.i];renderApp();}
  else if(act==='back'){STACK=[];renderApp();}
- else if(act==='send'){toast('Sending is a demo');}
- else if(act==='call'){toast('No carrier in the museum');}
- else if(act==='shutter'){toast('Photo saved to the museum archive');}
+ else if(act==='send'){toast('Message sent');}
+ else if(act==='call'){toast('No SIM in this device');}
+ else if(act==='shutter'){toast('Saved to Photos');}
  else if(act==='toast'){toast(el.dataset.t||'Demo');}
 }
 function back(){ if(L==='appv'){ if(STACK.length){STACK=[];renderApp();} else show('home'); }
@@ -952,13 +952,14 @@ body.osrn-fs .phone>div{border-radius:0!important}
   var A=parseFloat(ph.dataset.A)||1;
   ph.style.transformOrigin="top center";
   var lim=innerHeight-6, top=(cr?cr.getBoundingClientRect().bottom:0)+10;
+  var flow=(ph.contains(nx)&&ft)?ft:nx;
   ph.style.marginBottom="0px"; ph.style.transform="scale("+A+")";
-  var f0=ft.getBoundingClientRect(), k=1;
-  if(f0.bottom>lim){ k=Math.max(0.5,(lim-top)/(f0.bottom-top)); }
+  var pr0=ph.getBoundingClientRect(), ft0=ft.getBoundingClientRect(), fl0=flow.getBoundingClientRect();
+  var D=ft0.bottom-fl0.top, H0=pr0.height, avail=lim-top-12-D;
+  var k=(H0>0)?Math.min(1,avail/H0):1; if(k<0.45)k=0.45;
   ph.style.transform="scale("+(A*k)+")";
-  var r=ph.getBoundingClientRect(), n=nx.getBoundingClientRect();
-  var mb=Math.round(r.bottom+12-n.top); if(mb<-90)mb=-90; if(mb>260)mb=260;
-  ph.style.marginBottom=mb+"px"; }
+  var r=ph.getBoundingClientRect(), f1=flow.getBoundingClientRect();
+  ph.style.marginBottom=Math.round(r.bottom+12-f1.top)+"px"; }
 setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
   /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
