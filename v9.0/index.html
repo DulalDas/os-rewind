@@ -1250,11 +1250,11 @@ body.osrn-fs .phone>div{border-radius:0!important}
     var ph0=null,sx=0,sy=0;
     doc.addEventListener('touchstart',function(e){ var t=e.touches&&e.touches[0]; if(!t)return;
       var ph=doc.querySelector('.phone')||doc.querySelector('.dev'); if(!ph)return; var b=ph.getBoundingClientRect();
-      if(t.clientX>=b.left-6&&t.clientX<=b.right+6&&t.clientY>=b.top&&t.clientY<=b.bottom){ ph0=b; sx=t.clientX; sy=t.clientY; } else ph0=null; },{passive:true});
+      if(t.clientX>=b.left-6&&t.clientX<=b.right+6&&t.clientY>=b.top&&t.clientY<=b.bottom){ ph0=b; sx=t.clientX; sy=t.clientY; } else ph0=null; },{passive:true,capture:true});
     doc.addEventListener('touchend',function(e){ if(!ph0)return; var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
       var b=ph0, dx=t.clientX-sx, dy=t.clientY-sy, relY=(sy-b.top)/b.height; ph0=null;
       if(dx>40&&Math.abs(dx)>Math.abs(dy)&&(sx-b.left)<b.width*0.09){ goBack(); return; }
-      if(dy<-40&&Math.abs(dy)>Math.abs(dx)&&relY>0.86){ goRec(); return; } },{passive:true});
+      if(dy<-40&&Math.abs(dy)>Math.abs(dx)&&relY>0.86){ goRec(); return; } },{passive:true,capture:true});
   }
   place(); setInterval(place,400); addEventListener('resize',place); addEventListener('scroll',place,true);
   function setPar(){ var ph=doc.querySelector('.phone'); if(!ph)return;
