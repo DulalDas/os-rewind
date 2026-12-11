@@ -974,11 +974,15 @@ init();
   hot('p9pad',function(){snd('tick');unlock();},'Unlock');
   hot('p9chev',function(){snd('tick');unlock();},'Unlock');
   hot('p9cam',function(){snd('tick');openApp('camera');},'Camera');
+  /* the poster prints 12:28, so lock and home hold that time; an open app shows the real time
+     (same as v4.1) instead of the frozen poster value */
+  var appOpen=function(){var a=document.getElementById('app');return !!(a&&a.classList.contains('on'));};
   var lt=$('lt');
-  if(lt){var keep=function(){if(lt.textContent!=='12:28')lt.textContent='12:28';};keep();setInterval(keep,500);}
+  if(lt){var keep=function(){if(appOpen())return;if(lt.textContent!=='12:28')lt.textContent='12:28';};keep();setInterval(keep,500);}
   var st0=$('st');
-  if(st0){var fix=function(){if(st0.textContent!=='12:28')st0.textContent='12:28';};fix();
-    new MutationObserver(fix).observe(st0,{childList:true,characterData:true,subtree:true});}
+  if(st0){var fix=function(){if(appOpen())return;if(st0.textContent!=='12:28')st0.textContent='12:28';};fix();
+    new MutationObserver(fix).observe(st0,{childList:true,characterData:true,subtree:true});
+    setInterval(function(){if(appOpen()){var d=new Date();var h=d.getHours();var ap=h>=12?'PM':'AM';h=h%12||12;st0.textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap;}},1000);}
 })();
 </script>
 
@@ -991,6 +995,17 @@ body:has(#app.on) #nbBack{background-image:url(assets/nav/ic_sysbar_back.png)!im
 body:has(#app.on) #nbHome{background-image:url(assets/nav/ic_sysbar_home.png)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
 body:has(#app.on) #nbRecent{background-image:url(assets/nav/ic_sysbar_recent.png)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
 body:has(#app.on) #app .bd{bottom:60px!important}
+</style>
+<style id="osrn-sbapp">
+/* the 4.4 status bar draws nothing on its right side (#sb .r img and .r:before are both hidden),
+   because on home the poster wallpaper already carries it - an open app covers that wallpaper,
+   so draw the era's own status icons and clock while an app is up */
+body:has(#app.on) #sb{height:25px!important;background:#000!important;border-bottom:0!important;padding:0 7px!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+body:has(#app.on) #sb .l,body:has(#app.on) #sb .r{height:25px!important;display:flex!important;align-items:center!important}
+body:has(#app.on) #sb .r{width:auto!important;justify-content:flex-end!important}
+body:has(#app.on) #sb .r img{display:block!important;width:14px!important;height:14px!important;margin-left:5px!important;opacity:.92!important;filter:none!important}
+body:has(#app.on) #sb .l img{width:16px!important;height:16px!important;opacity:.92!important;filter:none!important}
+body:has(#app.on) #sb .t,body:has(#app.on) #sb #st{display:inline!important;font-size:12px!important;line-height:1!important;margin-left:6px!important;color:#fff!important;white-space:nowrap!important}
 </style>
 <!-- osrn-nav -->
 <style id="osrn-css">
