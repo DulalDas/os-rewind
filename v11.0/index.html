@@ -96,7 +96,7 @@ body{display:flex;flex-direction:column;align-items:center;padding:12px 10px 24p
 #dockwrap .di .plate{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
  box-shadow:0 1px 4px rgba(0,0,0,.35)}
 #dockwrap .di .plate img{width:36px;height:36px}
-img[src$="/settings.png"]{filter:brightness(.42)}
+img[src$="/settings.png"]{}
 /* drawer */
 #drawer{z-index:40;top:96px;background:var(--sheet);border-radius:20px 20px 0 0;box-shadow:0 -6px 26px rgba(0,0,0,.4);
  display:none;flex-direction:column}
@@ -105,7 +105,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 #dsearch{margin:10px 14px 4px;height:40px;border-radius:20px;background:var(--field);display:flex;align-items:center;
  gap:10px;padding:0 14px;font-size:14px;color:var(--subtle);flex:none}
 #dsearch .dot{width:15px;height:15px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
-#dgrid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:88px;align-content:start;padding:6px 4px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#dgrid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:88px;align-content:start;padding:6px 4px 34px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #dgrid .ai span{color:var(--ink);text-shadow:none;font-size:11.5px}
 #dgrid .ai .plate{box-shadow:0 1px 3px rgba(0,0,0,.18)}
 #dgrid .ai .plate img{width:44px;height:44px}
@@ -574,8 +574,7 @@ VIEWS.browser=browserView; VIEWS.email=()=>msgsList();
 /* ---- poster-16 screens ---- */
 const CARD='background:#fff;border-radius:14px;padding:12px 14px;margin:8px 10px;box-shadow:0 1px 3px rgba(0,0,0,.10)';
 function scr(cls,body){return '<div class="'+cls+'" style="height:100%;overflow:auto;background:#f4f2ee">'+body+'</div>';}
-function hdr(t,sub){return '<div style="padding:16px 16px 6px"><div style="font-size:21px;font-weight:600;color:#202124">'+t+'</div>'+
- (sub?'<div style="font-size:12.5px;color:#5f6368;margin-top:2px">'+sub+'</div>':'')+'</div>';}
+function hdr(t,sub){return '<div style="padding:14px 16px 4px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#5f6368">'+(sub||t)+'</div>';}
 VIEWS.google=()=>scr('gapp',hdr('Google','Android 11')+
  '<div style="margin:8px 14px 4px;background:#fff;border-radius:22px;padding:11px 16px;color:#5f6368;font-size:13.5px;box-shadow:0 1px 3px rgba(0,0,0,.12)">Search Google</div>'+
  ['Android 11 features','Nearby coffee','Weather today','Pixel tips'].map(q=>'<div style="padding:11px 18px;font-size:13.5px;color:#202124;border-bottom:1px solid #e8e6e1">'+q+'</div>').join(''));
@@ -609,7 +608,7 @@ VIEWS.store=()=>scr('stapp',hdr('Store','Featured today')+
  '<div style="background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.10)"><div style="height:64px;background:#f1f3f4;border-radius:10px"></div>'+
  '<div style="font-size:12.5px;margin-top:8px;color:#202124">'+p[0]+'</div><div style="font-size:12px;color:#5f6368">'+p[1]+'</div></div>').join('')+'</div>');
 VIEWS.spotify=()=>scr('spapp','<div style="height:100%;background:#121212;color:#fff;padding:22px 18px">'+
- '<div style="width:100%;aspect-ratio:1/1;max-height:44%;background:linear-gradient(135deg,#1db954,#0d5c2b);border-radius:12px"></div>'+
+ '<div style="width:100%;aspect-ratio:1/1;max-height:44%;border-radius:12px;background:radial-gradient(circle at 32% 28%,#37e08a 0%,#1db954 38%,#0b3d21 100%);position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 10px,transparent 10px 26px)"></div><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;height:34%;border:6px solid rgba(255,255,255,.85);border-radius:50%"></div></div>'+
  '<div style="margin-top:16px;font-size:17px;font-weight:600">Museum Nights</div><div style="font-size:12.5px;color:#b3b3b3;margin-top:3px">Android Ensemble</div>'+
  '<div style="margin-top:16px;height:3px;background:#3e3e3e;border-radius:2px"><div style="width:38%;height:3px;background:#1db954;border-radius:2px"></div></div>'+
  '<div style="margin-top:20px;display:flex;justify-content:center;gap:26px;font-size:20px">◀ ▶</div></div>');
@@ -635,7 +634,7 @@ VIEWS.facebook=()=>scr('fbapp',hdr('Facebook','News feed')+
 VIEWS.news=()=>scr('nwapp',hdr('News','For you')+
  [['Android 11 is rolling out','The Verge · 1h'],['Bubbles arrive in Messages','Android Police · 3h'],['Pixel 4a review','Engadget · 6h']].map(n=>
  '<div style="'+CARD+'"><div style="font-size:13.5px;color:#202124">'+n[0]+'</div><div style="font-size:11.5px;color:#5f6368;margin-top:4px">'+n[1]+'</div></div>').join(''));
-VIEWS.photos=galleryView;
+VIEWS.photos=()=>'<div style="height:100%;background:#fff;overflow:auto"><div style="padding:12px 14px 6px;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#5f6368">Recent</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 3px 10px">'+[0,1,2,3,4,5,6,7,8].map(i=>'<img src="assets/photos/photo'+i+'.jpg" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block">').join('')+'</div></div>';
 
 const THREADS=[{n:'Android Team',msgs:[['them','Welcome to '+ERA.name+'.'],['me','Is this the real thing?'],['them','It is a browser simulation of it.']]},
  {n:'Bugdroid',msgs:[['them','Have you found the easter egg?'],['me','Five taps on the home screen.']]},
@@ -926,6 +925,8 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
       try{
         var av=document.getElementById('appv')||document.getElementById('app');
         if(av && vis(av)){ clearInterval(t); return; }
+        var dv=document.getElementById('drawer');
+        if(dv && vis(dv)){ clearInterval(t); return; }
         if(typeof show==='function'){ show('home'); }
       }catch(e){}
       if(n>14){ clearInterval(t); }
