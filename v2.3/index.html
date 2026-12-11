@@ -419,7 +419,7 @@ function dclose(){$('drawer').classList.remove('open');$('home').classList.remov
 function toast(m,ms=1800){const e=$('toast');e.textContent=m;e.classList.add('s');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('s'),ms);}
 const pad=n=>n<10?'0'+n:''+n;
 function tickClock(){const d=new Date();let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;const hm=h+':'+pad(d.getMinutes());
-  $('st').textContent=LOCKTXT;$('lt').textContent=LOCKTXT;
+  $('st').textContent=hm;$('lt').textContent=LOCKTXT;
   const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const ds=D[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate();$('ld').textContent=LOCKDATE;$('shdate').textContent=M[d.getMonth()]+' '+d.getDate();
   document.querySelectorAll('.hH').forEach(e=>e.style.transform='rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+'deg)');
