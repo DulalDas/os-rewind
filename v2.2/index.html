@@ -811,7 +811,11 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
     var n=0;
     var t=setInterval(function(){
       n++;
-      try{ if(typeof show==='function'){ show('home'); } }catch(e){}
+      try{
+        var av=document.getElementById('appv')||document.getElementById('app');
+        if(av && vis(av)){ clearInterval(t); return; }
+        if(typeof show==='function'){ show('home'); }
+      }catch(e){}
       if(n>14){ clearInterval(t); }
     },300);
   }
