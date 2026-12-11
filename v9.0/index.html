@@ -1128,6 +1128,47 @@ init();
 var l=document.getElementById('lock');if(l&&!location.hash.slice(1)&&!document.querySelector('.layer.on'))l.classList.add('on');}
 if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);})();</script>
 
+<script>
+
+B.phone=b=>{$('at').style.display='none';$('ab').style.top='34px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Phone';b.appendChild(bar);
+ var num=el('div','');num.style.cssText='padding:10px 12px;font-size:26px;text-align:right;color:#8fd0f0;min-height:52px;letter-spacing:1px';b.appendChild(num);
+ var keys=el('div','');keys.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px';b.appendChild(keys);
+ [['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']].forEach(function(k){
+  var e=el('button','',k[0]+(k[1]?'<small style="display:block;font-size:10px;color:#7d8b99;letter-spacing:1px">'+k[1]+'</small>':''));
+  e.style.cssText='height:54px;border:1px solid #1b222a;border-radius:4px;background:#101820;color:#e8eef4;font-family:inherit;font-size:21px;cursor:pointer';
+  e.onclick=function(){snd('tick');num.textContent+=k[0];};keys.appendChild(e);});
+ var call=el('button','','Call');call.style.cssText='margin:0 8px 12px;height:46px;border:0;border-radius:23px;background:#1a73e8;color:#fff;font:500 16px Roboto,Arial,sans-serif;cursor:pointer';
+ call.onclick=function(){snd('tick');toast('No carrier in the museum');};b.appendChild(call);};
+
+B.chrome=b=>{$('at').style.display='none';$('ab').style.top='34px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Chrome';b.appendChild(bar);
+ var url=el('div','');url.style.cssText='margin:8px 10px;padding:10px 14px;border-radius:18px;background:#202124;color:#9aa0a6;font:400 14px Roboto,Arial,sans-serif';url.textContent='android.com/pie';b.appendChild(url);
+ var page=el('div','');page.style.cssText='padding:14px 16px;color:#e8eaed;font:400 15px/1.5 Roboto,Arial,sans-serif';
+ page.innerHTML='<div style="font:500 20px Roboto,Arial,sans-serif;margin-bottom:10px">Android 9 Pie</div>Android 9 Pie is here. Slices, Adaptive Battery and gesture navigation arrived with it. Tap the address bar to go back.';
+ b.appendChild(page);};
+
+B.docs=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Docs';b.appendChild(bar);
+ [['Museum notes','Edited today'],['Poster inventory','12 items'],['Era checklist','Shared with Rafi'],['Budget draft','Last week']].forEach(function(d){
+  var r=el('div','');r.style.cssText='padding:12px 16px;border-bottom:1px solid #23282e;cursor:pointer;color:#e8eaed;font:500 15px Roboto,Arial,sans-serif';
+  r.innerHTML=d[0]+'<div style="font:400 12px Roboto,Arial,sans-serif;color:#9aa0a6;margin-top:2px">'+d[1]+'</div>';
+  r.onclick=function(){snd('tick');toast(d[0]+' opened');};b.appendChild(r);});};
+
+B.translate=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Translate';b.appendChild(bar);
+ var src=el('div','');src.style.cssText='margin:12px 14px;padding:12px;min-height:64px;border:1px solid #2a3138;border-radius:6px;color:#c9d1d9;font:400 15px Roboto,Arial,sans-serif';src.textContent='Good morning';b.appendChild(src);
+ var btn=el('button','','Translate');btn.style.cssText='margin:0 14px;height:42px;border:0;border-radius:21px;background:#1a73e8;color:#fff;font:500 15px Roboto,Arial,sans-serif;cursor:pointer';
+ var out=el('div','');out.style.cssText='margin:12px 14px;padding:12px;min-height:64px;border:1px solid #2a3138;border-radius:6px;color:#8fd0f0;font:400 15px Roboto,Arial,sans-serif';
+ btn.onclick=function(){snd('tick');out.textContent='শুভ সকাল';};b.appendChild(btn);b.appendChild(out);};
+
+B.keep=b=>{$('at').style.display='';$('ab').style.top='84px';
+ var bar=el('div','');bar.style.cssText='height:56px;display:flex;align-items:center;padding:0 16px;background:#202124;color:#fff;font:500 20px Roboto,Arial,sans-serif;border-bottom:1px solid #2a2f36';bar.innerHTML='Keep';b.appendChild(bar);
+ [['Poster colours','Warm greys, teal accent'],['Nav bar rows','Four rows on this page'],['Caption copy','Android 9 Pie']].forEach(function(d){
+  var n=el('div','');n.style.cssText='margin:10px 14px;padding:12px;border-radius:8px;background:#1d2126;color:#e8eaed;font:400 14px Roboto,Arial,sans-serif';
+  n.innerHTML='<div style="font-weight:500;margin-bottom:4px">'+d[0]+'</div><div style="color:#9aa0a6">'+d[1]+'</div>';b.appendChild(n);});};
+
+</script>
 <script>/* a builder that throws must not leave a blank screen: say so instead */
 (function(){function nameOf(id){try{var a=APPS.filter(function(z){return z[0]===id;})[0];if(a)return (typeof S!=='undefined'&&S.lang==='bn')?a[2]:a[1];}catch(e){}return id.charAt(0).toUpperCase()+id.slice(1);}
 function notice(b,id){b.innerHTML='<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#121316;color:#e8eaed;font:400 15px Roboto,Arial,sans-serif"><b style="font-size:22px;font-weight:500">'+nameOf(id)+'</b><span style="color:#9aa0a6">Not available in this museum</span></div>';}
