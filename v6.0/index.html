@@ -488,7 +488,7 @@ left:16px;right:16px;top:46px;height:58px;border-radius:4px;background:rgba(12,1
 #mmdr .sbi svg{width:18px;height:18px;fill:#4a4a4a}
 </style>
 </head>
-<body>
+<body data-osrn-nav="glyphs:0.2307,0.8808|0.5002,0.8808|0.7592,0.8808">
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
 <div class="phone">
   <div class="speaker"></div>
@@ -1242,12 +1242,25 @@ body.osrn-fs .phone>div{border-radius:0!important}
   var acts=[goBack,goHome,goRec], hitBtns=[], lastR=[null,null,null], NAV=[[95,855,60,60],[210,855,75,60],[330,855,60,60]];
   function mkHit(i){ var b=doc.createElement('button'); b.setAttribute('aria-label',['Back','Home','Recents'][i]);
     b.setAttribute('data-act',String(i)); hits.appendChild(b); hitBtns.push(b); return b; }
+  var navSpec=doc.body.getAttribute('data-osrn-nav')||'';
   if(tiles){ NAV.forEach(function(n,i){ mkHit(i); }); }
+  else if(navSpec){ if(navSpec.indexOf('pill:')===0){ mkHit(1); } else { for(var si=0;si<3;si++) mkHit(si); } }
   else if(navEl && navEl.children.length>=2){
     Array.prototype.forEach.call(navEl.children,function(k){k.style.pointerEvents='none';});
     for(var i=0;i<3;i++) mkHit(i);
   }
   function placeHits(){
+    if(navSpec){ var ph=doc.querySelector('.phone')||doc.querySelector('.dev'); if(!ph)return; var b=rectOf(ph);
+      var parts=navSpec.split(':'), pts=parts[1].split('|');
+      if(parts[0]==='glyphs'){ pts.forEach(function(s,i){ var v=s.split(','), bb=hitBtns[i]; if(!bb)return;
+          var w=b.w*0.10, h=b.h*0.07; bb.style.display='block';
+          bb.style.left=(b.l+b.w*(+v[0])-w/2)+'px'; bb.style.top=(b.t+b.h*(+v[1])-h/2)+'px';
+          bb.style.width=w+'px'; bb.style.height=h+'px'; }); }
+      else { var v=pts[0].split(','), bb=hitBtns[0]; if(!bb)return;
+          var w=b.w*(+v[2]), h=b.h*(+v[3]); bb.style.display='block';
+          bb.style.left=(b.l+b.w*(+v[0])-w/2)+'px'; bb.style.top=(b.t+b.h*(+v[1])-h/2)+'px';
+          bb.style.width=w+'px'; bb.style.height=h+'px'; }
+      return; }
     if(tiles){ var scr=rectOf(screenEl());
       hitBtns.forEach(function(b,i){ var n=NAV[i];
         b.style.left=(scr.l+scr.w*n[0]/496)+'px'; b.style.top=(scr.t+scr.h*n[1]/915)+'px';
@@ -1272,6 +1285,16 @@ body.osrn-fs .phone>div{border-radius:0!important}
         if(t==='click'||t==='touchend'){ var k=+el.getAttribute('data-act'); if(acts[k])acts[k](); }
       },true);
     });
+  }
+  if(navSpec&&navSpec.indexOf('pill:')===0){
+    var ph0=null,sx=0,sy=0;
+    doc.addEventListener('touchstart',function(e){ var t=e.touches&&e.touches[0]; if(!t)return;
+      var ph=doc.querySelector('.phone')||doc.querySelector('.dev'); if(!ph)return; var b=ph.getBoundingClientRect();
+      if(t.clientX>=b.left-6&&t.clientX<=b.right+6&&t.clientY>=b.top&&t.clientY<=b.bottom){ ph0=b; sx=t.clientX; sy=t.clientY; } else ph0=null; },{passive:true});
+    doc.addEventListener('touchend',function(e){ if(!ph0)return; var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+      var b=ph0, dx=t.clientX-sx, dy=t.clientY-sy, relY=(sy-b.top)/b.height; ph0=null;
+      if(dx>40&&Math.abs(dx)>Math.abs(dy)&&(sx-b.left)<b.width*0.09){ goBack(); return; }
+      if(dy<-40&&Math.abs(dy)>Math.abs(dx)&&relY>0.86){ goRec(); return; } },{passive:true});
   }
   place(); setInterval(place,400); addEventListener('resize',place); addEventListener('scroll',place,true);
   function setPar(){ var ph=doc.querySelector('.phone'); if(!ph)return;
