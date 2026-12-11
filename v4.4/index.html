@@ -1309,8 +1309,8 @@ B.keep=function(b){ try{ orig.keep(b); }catch(e){ listApp(b,'Keep',[['Museum che
     var m=(getComputedStyle(ph).transform||'').match(/matrix\(([^)]+)\)/);
     var k=m?parseFloat(m[1].split(',')[0])||1:1,guard=0;
     function scale(){ph.style.transform='scale('+k+')';}
-    function shrink(){k*=0.98;scale();
-      ph.style.marginBottom=(ph.offsetHeight*(k-1)+GAP+22)+'px';}
+    function mb(){ph.style.marginBottom=(ph.offsetHeight*(k-1)+GAP+dn.offsetHeight*k+8)+'px';}
+    function shrink(){k*=0.98;scale();mb();}
     function fit(){while(document.documentElement.scrollHeight>innerHeight&&guard++<40&&k>0.55){shrink();}}
     function place(){dn.style.transform='none';
       for(var i=0;i<6;i++){
@@ -1320,7 +1320,7 @@ B.keep=function(b){ try{ orig.keep(b); }catch(e){ listApp(b,'Keep',[['Museum che
         var cur=(dn.style.transform.match(/translateY\((-?[\d.]+)px\)/)||[0,0])[1];
         dn.style.transform='translateY('+(parseFloat(cur)+err)+'px)';
       }}
-    scale();fit();place();
+    scale();mb();fit();place();
     if(document.documentElement.scrollHeight>innerHeight){fit();place();}
   }
   function later(){run();setTimeout(run,300);setTimeout(run,1200);setTimeout(run,2500);}
