@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="OS Rewind">
 <meta property="og:title" content="Android 14 (2023) — OS Rewind">
 <meta property="og:description" content="Android 14 (2023) as a phone you can pick up: unlock it, swipe through the home screen and open the apps, each screen rebuilt from that version's own poster.">
-<meta property="og:url" content="https://dulaldas.github.io/os-rewind/v14.0/">
-<meta property="og:image" content="https://dulaldas.github.io/os-rewind/shared/og/v14.0.jpg">
+<meta property="og:url" content="https://dulaldas.github.io/os-rewind/v12.0/">
+<meta property="og:image" content="https://dulaldas.github.io/os-rewind/shared/og/v12.0.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Android 14 (2023) — OS Rewind">
 <meta name="twitter:description" content="Android 14 (2023) as a phone you can pick up: unlock it, swipe through the home screen and open the apps, each screen rebuilt from that version's own poster.">
-<meta name="twitter:image" content="https://dulaldas.github.io/os-rewind/shared/og/v14.0.jpg">
+<meta name="twitter:image" content="https://dulaldas.github.io/os-rewind/shared/og/v12.0.jpg">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
 html,body{height:100%;background:#0a0e16;font-family:Roboto,'Droid Sans',Helvetica,Arial,sans-serif}
@@ -388,10 +388,10 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 .ai .plate img,#dgrid .ai .plate img{width:56px!important;height:56px!important;border-radius:0!important}
 #dockwrap .di .plate img{width:50px!important;height:50px!important;border-radius:24%!important}</style>
 <style id="osrn-premium">
-:root{--era:#1258c7}
+:root{--era:#b3925f}
 body{background:
- radial-gradient(1100px 620px at 50% -12%, rgba(18,88,199,.16), rgba(0,0,0,0) 62%),
- radial-gradient(700px 420px at 50% 108%, rgba(18,88,199,.07), rgba(0,0,0,0) 70%),
+ radial-gradient(1100px 620px at 50% -12%, rgba(179,146,95,.16), rgba(0,0,0,0) 62%),
+ radial-gradient(700px 420px at 50% 108%, rgba(179,146,95,.07), rgba(0,0,0,0) 70%),
  linear-gradient(#0a0e13,#05070a 60%)!important;
  min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:16px 0 18px!important}
 body>*{flex:0 0 auto}
@@ -400,9 +400,27 @@ body>*{flex:0 0 auto}
 .phone,.dev,.frame,#phone{filter:drop-shadow(0 26px 46px rgba(0,0,0,.62))}
 .devname{margin-top:22px!important;color:rgba(255,255,255,.92)!important;font:600 11px/1.2 system-ui,sans-serif!important;letter-spacing:.26em!important;text-transform:uppercase}
 .foot{margin-top:12px!important;color:rgba(255,255,255,.30)!important;font:400 10px/1.6 system-ui,sans-serif!important;max-width:300px!important;text-align:center!important;letter-spacing:.01em}
-.foot a{color:rgba(18,88,199,.85)!important;text-decoration:none}
+.foot a{color:rgba(179,146,95,.85)!important;text-decoration:none}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
+</style>
+
+<style id="osrn-p17">
+#wall{background:url(assets/p18/home.jpg) 0 0/100% 100% no-repeat!important}
+#lock{background:url(assets/p18/lock.jpg) 0 0/100% 100% no-repeat!important}
+#home{background:url(assets/p18/home.jpg) 0 0/100% 100% no-repeat!important}
+#drawer{background:url(assets/p18/drawer.jpg) 0 0/100% 100% no-repeat!important}
+#drawer{top:0!important;border-radius:0!important;box-shadow:none!important}
+/* poster 18 phone is 20:9; the template frame is 16:9, which stretched the art */
+#scr{aspect-ratio:480/1101!important}
+.scaler{height:826px!important}
+.phone{width:min(94vw,400px,calc((100svh - 176px)*0.47))!important}
+#lock>*,#home>*,#drawer>*{display:none!important}
+#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{display:block!important}
+#sb,#st,#abar,#abody,#ah,#am,#as{display:none!important}
+#lock .p17wrap,#home .p17wrap,#drawer .p17wrap{z-index:200!important;pointer-events:auto!important}
+.p17h{position:absolute;z-index:70;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p17h:active{background:rgba(0,0,0,.10);border-radius:14px}
 </style>
 </head>
 <body>
@@ -413,7 +431,13 @@ body>*{flex:0 0 auto}
    <div class="scaler" id="scaler">
     <div class="wall" id="wall"></div>
 
-    <div class="layer on" id="lock"><div class="lcar">OS REWIND</div><div class="lockicon"><svg width="18" height="22" viewBox="0 0 24 24" fill="#fff" opacity=".9"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-5 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3-9h-6V6a3 3 0 0 1 6 0z"/></svg></div><div class="ltime2"><span class="h" id="lth">9</span><span class="m"><span id="ltm">41</span><span class="ap">AM</span></span></div><div class="ldate" id="ld" style="top:230px;left:24px;right:auto;text-align:left;font-size:14px"></div><div class="lwx" style="top:252px;left:24px;right:auto;text-align:left">21° Clear</div><div class="ncard"><div><b style="font-weight:500">Lock screen clock</b><div class="d">Tap to customise</div></div></div><div class="unlockhint">Swipe up to unlock</div></div>
+    <div class="layer on" id="lock"><div class="lcar">OS REWIND</div>
+      <div class="lockicon"><svg width="18" height="22" viewBox="0 0 24 24" fill="#fff" opacity=".9"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-5 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3-9h-6V6a3 3 0 0 1 6 0z"/></svg></div>
+      <div class="ltime" id="lt">9:41</div>
+      <div class="ldate" id="ld"></div>
+      <div class="lwx">19° Clear</div>
+      <div class="ncard"><div><b style="font-weight:500">Now playing</b><div class="d">Material You · OS Rewind</div></div></div>
+      <div class="unlockhint">Swipe up to unlock</div></div>
 
     <div class="layer" id="home">
       <div id="glance"></div>
@@ -444,7 +468,7 @@ body>*{flex:0 0 auto}
       <div class="nrow"><span class="ni">S</span><div>System<div class="d">Update ready to install</div></div></div>
     </div>
 
-    <div class="layer" id="egg"><div class="sp14"><div class="stars"></div><div class="stars s2"></div><div class="cap"><div class="f"></div><div class="b"></div></div><div class="eggcap" style="color:#9fb3c8;position:absolute;bottom:7%;left:0;right:0">ANDROID 14 &middot; SPACE CAPSULE</div></div></div>
+    <div class="layer" id="egg"><div class="twelve"><div class="bub b1"></div><div class="bub b2"></div><div class="bub b3"></div><div class="bub b4"></div><div class="n12">14</div><div class="chips"><i></i><i></i><i></i><i></i><i></i></div><div class="eggcap" style="color:#6b5f7a;position:absolute;bottom:8%;left:0;right:0">ANDROID 14 &middot; LOCK SCREEN CUSTOMISATION</div></div></div>
 
     <div id="sb"><span class="t" id="st">9:41</span><div class="r"><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_wifi_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""></div></div>
     <div id="nav"><button id="nh"><span class="gpill"></span></button></div>
@@ -456,7 +480,7 @@ body>*{flex:0 0 auto}
 <div class="foot">Fan-made Android museum, not affiliated with or endorsed by Google. Android is a trademark of Google LLC.<br>Screens are rebuilt from reference posters; icons, wallpapers and app interiors are open-source, redrawn here, or derived from that reference material. <a href="../credits.html">Licenses &amp; credits</a></div>
 <script>
 const $=id=>document.getElementById(id);
-const ERA={"ver": "14", "name": "Android 14", "dev": "OS Rewind Pixel 8", "tag": "android-14.0.0_r1", "dock": ["phone", "messaging", "files", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["C", "Conversations", ""]]], ["Display", [["L", "Lock screen", "Custom clock"], ["P", "Wallpaper &amp; style", "Material You"]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["H", "Health Connect", ""]]], ["System", [["L", "Languages", "Per-app language"], ["G", "Gestures", ""], ["P", "Privacy", ""]]], ["", [["I", "About phone", "Android 14"]]]], "wx": "21\u00b0 Clear", "light": true};
+const ERA={"ver": "14", "name": "Android 14", "dev": "OS Rewind Pixel 8", "tag": "android-14.0.0_r1", "dock": ["phone", "messaging", "files", "camera", "contacts"], "homeIcons": ["clock", "calendar", "gallery", "settings", "calculator"], "settings": [["Network &amp; internet", [["W", "Wi-Fi", "OS Rewind Wireless"], ["M", "Mobile network", "Connected"]]], ["Connected devices", [["B", "Bluetooth", "On"]]], ["Apps", [["A", "Apps", ""], ["N", "Notifications", ""], ["C", "Conversations", ""]]], ["Wallpaper &amp; style", [["P", "Material You", "Dynamic color on"]]], ["Device", [["B", "Battery", ""], ["S", "Storage", ""], ["D", "Display", ""]]], ["System", [["L", "Languages &amp; input", ""], ["G", "Gestures", ""], ["P", "Privacy", "Privacy dashboard"]]], ["", [["I", "About phone", "Android 14"]]]], "wx": "19\u00b0 Clear", "light": true};
 function fit(){const s=$('scr');const k=s.clientWidth/360;$('scaler').style.transform='scale('+k+')';}
 window.addEventListener('resize',fit);fit();
 $('wall').style.backgroundImage="url('assets/wallpapers/wallpaper.jpg')";
@@ -661,6 +685,10 @@ document.addEventListener('click',e=>{
 #osrn-fsw{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);cursor:pointer;vertical-align:middle}
 #osrn-fsw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 #osrn-fsw span{font:600 9px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+body.osrn-fs #osrn-fsw{position:fixed!important;top:14px!important;right:14px!important;left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;z-index:9996!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.66)!important;pointer-events:auto!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.osrn-fs #osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}
+body.osrn-fs #osrn-fsw span{display:none!important}
+body.osrn-fs #osrn-fsw svg{width:15px!important;height:15px!important;stroke:rgba(255,255,255,.92)!important;opacity:1!important}
 body.osrn-fs{overflow:hidden;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#05070a!important;min-height:100dvh}
 body.osrn-fs .crumb,body.osrn-fs .foot{display:none!important}
 body.osrn-fs .devname{margin:6px 0 0!important}
@@ -670,11 +698,6 @@ body.osrn-fs .devname{position:fixed!important;left:0!important;right:0!importan
 body.osrn-fs .phone{max-width:none!important;margin:0 auto!important;border-radius:0!important;
  position:static!important;left:auto!important;top:auto!important;box-shadow:none!important}
 body.osrn-fs .phone>div{border-radius:0!important}
-body.osrn-fs #osrn-fsw{position:fixed!important;top:14px!important;right:14px!important;left:auto!important;bottom:auto!important;margin:0!important;transform:none!important;z-index:9996!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.66)!important;pointer-events:auto!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 4px 14px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-body.osrn-fs #osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}
-body.osrn-fs #osrn-fsw span{display:none!important}
-body.osrn-fs #osrn-fsw svg{width:15px!important;height:15px!important;stroke:rgba(255,255,255,.92)!important;opacity:1!important}
-body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 </style>
 <div id="osrn-hits"></div>
 <div id="osrn-rec" aria-label="Recent apps"></div>
@@ -758,6 +781,19 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
       },true);
     });
   }
+  /* poster-17 pill-only nav: swipe up from the gesture pill opens Recents while an app is open */
+  if(!hitBtns.length && navEl){
+    var gy=null,gx=null,gt=0;
+    doc.addEventListener('touchstart',function(e){ var p=e.touches&&e.touches[0]; if(!p)return;
+      var r=rectOf(screenEl()); if(!r.h)return;
+      if(p.clientY < r.t+r.h*0.86) return;
+      gy=p.clientY; gx=p.clientX; gt=Date.now(); },{capture:true,passive:true});
+    doc.addEventListener('touchend',function(e){ if(gy===null)return;
+      var p=e.changedTouches&&e.changedTouches[0]; var y0=gy; gy=null; if(!p)return;
+      var dy=p.clientY-y0, dx=Math.abs(p.clientX-gx), dt=Date.now()-gt;
+      if(dt>900||dy>-40||dx>70)return;
+      if(cur==='appv'){ goRec(); } },{capture:true,passive:true});
+  }
   place(); setInterval(place,400); addEventListener('resize',place); addEventListener('scroll',place,true);
   function setPar(){ var ph=doc.querySelector('.phone'); if(!ph)return;
     if(doc.body.classList.contains('osrn-fs'))return;
@@ -824,5 +860,46 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
 </script>
 
 
+
+<script id="osrn-p18-hits">
+(function(){
+  var doc=document;
+  function place(layer,items){
+    var L=doc.getElementById(layer); if(!L)return;
+    var wrap=doc.createElement('div');
+    wrap.className='p17wrap'; wrap.style.cssText='position:absolute;inset:0;z-index:70';
+    items.forEach(function(it){
+      var b=doc.createElement('button'); b.className='p17h';
+      b.setAttribute('aria-label',it[4]);
+      b.style.left=(it[0]*100)+'%'; b.style.top=(it[1]*100)+'%';
+      b.style.width=(it[2]*100)+'%'; b.style.height=(it[3]*100)+'%';
+      b.style.transform='translate(-50%,-50%)';
+      b.onclick=function(e){e.stopPropagation(); e.preventDefault(); openApp({id:it[5],n:it[4]});};
+      wrap.appendChild(b);
+    });
+    L.appendChild(wrap);
+  }
+  /* poster 18: icon centres measured off the panel crops */
+  var HX=[0.1477,0.3817,0.6065,0.8394];
+  var home=[[HX[0],0.6527,0.207,0.1045,'Camera','camera'],[HX[1],0.6527,0.207,0.1045,'Gmail','email'],
+            [HX[2],0.6527,0.207,0.1045,'Wallpaper & style','wallpaper'],[HX[3],0.6527,0.207,0.1045,'Settings','settings'],
+            [HX[0],0.8208,0.207,0.1045,'Phone','phone'],[HX[1],0.8208,0.207,0.1045,'Messages','messaging'],
+            [HX[2],0.8208,0.207,0.1045,'Chrome','browser'],[HX[3],0.8208,0.207,0.1045,'Camera','camera'],
+            [0.5,0.9183,0.92,0.075,'Search','search']];
+  var DX=[0.1476,0.3813,0.6138,0.8482], DY=[0.2076,0.3717,0.5139,0.6571,0.8004,0.9406];
+  var LBL=[['Gmail','email'],['Messages','messaging'],['Chrome','browser'],['Camera','camera'],
+           ['Gmail','email'],['Calendar','calendar'],['Messenger','messenger'],['Play Store','play'],
+           ['Google','google'],['Maps','maps'],['Drive','drive'],['Files','files'],
+           ['Photos','gallery'],['Chrome','browser'],['Clock','clock'],['Clock','clock'],
+           ['Calendar','calendar'],['Translate','translate'],['Messages','messaging'],['Messages','messaging'],
+           ['YouTube','youtube'],['Google News','news'],['Gmail','email'],['Home','home']];
+  var drawer=[];
+  for(var r=0;r<6;r++) for(var c=0;c<4;c++){ var i=r*4+c; var l=LBL[i]||['App','files'];
+    drawer.push([DX[c],DY[r],0.213,0.1293,l[0],l[1]]); }
+  place('home',home); place('drawer',drawer);
+  var lk=doc.getElementById('lock');
+  if(lk){ lk.addEventListener('click',function(){ try{ if(window.unlock)unlock(); else show('home'); }catch(e){} },true); }
+})();
+</script>
 </body>
 </html>
