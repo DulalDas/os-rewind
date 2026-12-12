@@ -471,13 +471,17 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 </style>
 
 <style id="osrn-exhibit">
-#exhibit{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px 40px;background:#07070a}
-#exhibit.on{display:flex}
-#exhibit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#exhibit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
-#exhibit .exlabel{position:relative;z-index:1;margin-bottom:10px;font:500 9.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:center}
-#exhibit-go{position:relative;z-index:1;font:600 11.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.20em;text-transform:uppercase;color:#fff;background:rgba(18,14,10,.55);border:1px solid rgba(255,255,255,.62);border-radius:999px;padding:16px 30px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#exhibit-go:active{background:rgba(255,255,255,.18)}
+#exhibit{position:absolute;inset:0;z-index:70;display:none;background:#07070a}
+#exhibit.on{display:block}
+#exhibit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.exbar{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:14px}
+.exbar.gone{display:none!important}
+body.osrn-fs .exbar{display:none!important}
+.exbar .exlabel{font:500 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.62);text-align:center}
+.exbar #exhibit-go{display:block;min-height:48px;min-width:232px;padding:0 40px;font:600 12.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.5);border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.exbar #exhibit-go:hover{background:rgba(255,255,255,.13)}
+.exbar #exhibit-go:active{background:rgba(255,255,255,.22)}
+.exbar .exnote{font:400 10px/1.4 system-ui,-apple-system,sans-serif;color:rgba(255,255,255,.34);letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -488,10 +492,7 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
    <div class="scaler" id="scaler">
     <div class="wall" id="wall"></div>
 
-    <div id="exhibit" class="on">
-      <img src="assets/p17/lock.jpg" alt="">
-      <div class="exlabel">Lock screen &middot; Android 12</div>
-      <button id="exhibit-go" type="button">Live preview</button>
+    <div id="exhibit" class="on"><img src="assets/p17/lock.jpg" alt="Android 12 lock screen from the reference poster"></div>
     </div>
     <div class="layer on" id="lock"><div class="lcar">OS REWIND</div>
       <div class="lockicon"><svg width="18" height="22" viewBox="0 0 24 24" fill="#fff" opacity=".9"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-5 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3-9h-6V6a3 3 0 0 1 6 0z"/></svg></div>
@@ -540,6 +541,7 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
    </div>
   </div>
   </div>
+<div class="exbar" id="exbar"><div class="exlabel">Lock screen &middot; Android 12</div><button id="exhibit-go" type="button">Live preview</button></div>
 <div class="devname">OS Rewind Pixel 6 &middot; ANDROID 12</div>
 <div class="foot">Fan-made Android museum, not affiliated with or endorsed by Google. Android is a trademark of Google LLC.<br>Screens are rebuilt from reference posters; icons, wallpapers and app interiors are open-source, redrawn here, or derived from that reference material. <a href="../credits.html">Licenses &amp; credits</a></div>
 <script>
@@ -1057,7 +1059,7 @@ body.osrn-fs .phone>div{border-radius:0!important}
 })();
 </script>
 <style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
-<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
+<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".exbar")||document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
   if(ph.dataset.A===undefined){ var m0=getComputedStyle(ph).transform, A0=1;
     if(m0&&m0!=="none"){ var p0=m0.match(/matrix\(([^)]+)\)/); if(p0){ A0=parseFloat(p0[1].split(",")[0])||1; } }
     ph.dataset.A=String(A0); }
@@ -1121,6 +1123,7 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
     try{ var f=document.getElementById('osrn-fsw');
       if(f&&!document.body.classList.contains('osrn-fs'))f.click(); }catch(e){}
     ex.classList.remove('on'); ex.setAttribute('aria-hidden','true');
+    var bar=document.getElementById('exbar'); if(bar)bar.classList.add('gone');
     toLock(); setTimeout(toLock,60);
   }
   go.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); start(); });
