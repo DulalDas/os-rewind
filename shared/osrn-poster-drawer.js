@@ -7,6 +7,10 @@
   var CFG=window.OSRN_DRAWER; if(!CFG) return;
   function build(){
     var dr=document.getElementById('drawer'); if(!dr) return;
+    /* DR_COVER: some pages lay the drawer out short of the screen; pin it to the screen rect */
+    dr.style.position='absolute'; dr.style.top='0'; dr.style.left='0';
+    dr.style.right='auto'; dr.style.bottom='auto';
+    dr.style.width='100%'; dr.style.height='100%';
     var sc=CFG.scale||1;   /* >1 pushes the panel's cut-off bottom row below the frame */
     var st=document.createElement('style'); st.id='osrn-pd-style';
     st.textContent='#drawer{background-color:#fff!important;background-image:url("'+CFG.img+'")!important;'
