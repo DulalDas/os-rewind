@@ -1385,5 +1385,21 @@ B.teams=b=>{$('at').style.display='';$('ab').style.top='84px';
   n.innerHTML='<div style="font-weight:500;color:#6264a7">'+t[0]+'</div><div style="color:#9aa0a6;margin-top:3px">'+t[1]+'</div>';
   b.appendChild(n);});};
 </script>
+<script id="osrn-shadehandle">
+/* the shade had no working handle on this page: the status bar is drawn as part of the
+   poster, so its tap handler never fires. Android opens the shade by dragging down from
+   the top edge, so that gesture is wired here. */
+(function(){
+  var scr=document.getElementById('scr')||document.getElementById('screen')||document.querySelector('.phone');
+  var sh=document.getElementById('shade'); if(!scr||!sh)return;
+  function isOpen(){ return sh.classList.contains('open')||sh.classList.contains('on')||getComputedStyle(sh).display!=='none'; }
+  function open(){ if(window.show){try{show('shade');}catch(e){}} sh.classList.add('open'); }
+  var y0=null;
+  scr.addEventListener('touchstart',function(e){ var p=e.touches&&e.touches[0]; if(!p)return;
+    var r=scr.getBoundingClientRect(); y0=(p.clientY-r.top)<r.height*0.12?p.clientY:null; },{passive:true});
+  scr.addEventListener('touchend',function(e){ if(y0===null)return; var p=e.changedTouches&&e.changedTouches[0]; var s=y0; y0=null;
+    if(!p)return; if(p.clientY-s>40&&!isOpen())open(); },{passive:true});
+})();
+</script>
 </body>
 </html>
