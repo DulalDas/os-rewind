@@ -347,7 +347,7 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
   function toast(t){ if(typeof window.toast==='function'){try{window.toast(t);return;}catch(e){}} }
   function goBack(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
     var p=stack.pop(); if(p&&p!=='lock'){ if(window.show)window.show(p); return;} if(cur!=='home'){ if(window.show)window.show('home'); return;} toast('You are home'); }
-  function goHome(){ rec.classList.remove('on'); stack=[]; if(window.show)window.show('home'); }
+  function goHome(){ rec.classList.remove('on'); stack=[]; var d=document.getElementById('drawer'); if(d){d.classList.remove('open');d.classList.remove('on');} var hm=document.getElementById('home'); if(hm)hm.classList.remove('dopen'); if(window.show)window.show('home'); }
   function goRec(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
     recBack=lastNonLock; var html='<div class="rh">Recent</div>';
     if(!recent.length){ html+='<div class="re">No recent apps yet. Open one and it will show up here.</div>'; }
