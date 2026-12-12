@@ -805,8 +805,10 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
     var b=e.target.closest?e.target.closest('button'):null; if(!b)return;
     try{snd('tick');}catch(err){}
     var a=b.getAttribute('data-a');
-    if(a==='back'){ if(typeof back==='function'){back();} else {show('home');} }
-    else if(a==='home'){ show('home'); }
+    function closeDrawer(){ var dr=document.getElementById('drawer'); if(dr){dr.classList.remove('open');dr.classList.remove('on');}
+      var hm=document.getElementById('home'); if(hm)hm.classList.remove('dopen'); }
+    if(a==='back'){ closeDrawer(); if(typeof back==='function'){back();} else {show('home');} }
+    else if(a==='home'){ closeDrawer(); show('home'); }
     else if(a==='menu'){ try{ if(typeof addHomeMenu==='function'){addHomeMenu();} }catch(err){ show('home'); } }
     else { try{toast('Search');}catch(err){} }
   });
