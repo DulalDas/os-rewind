@@ -592,12 +592,16 @@ function renderApp(){
  if(APP.id==='messaging'&&STACK[0]==='thread') html=msgsThread(STACK[1]);
  else if(APP.id==='settings'&&STACK[0]==='detail') html=settingsDetail(STACK[1],STACK[2]);
  else if(APP.id==='gallery'&&STACK[0]==='photo') html=photoView(STACK[1]);
- else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div><div class="srow">This app screen is part of the simulation.</div></div>'))();
+ else html=(VIEWS[APP.id]||(()=>'<div class="slist"><div class="shead">'+APP.n+'</div><div class="srow">App is not installed</div></div>'))();
  $('abody').innerHTML=html;
  if(APP.id==='calculator')wireCalc();
+ if(APP.id==='phone')wireDial();
  if(APP.id==='clock'){tick();buildTicks();tickHands();}
  if(APP.id==='calendar')tick();
 }
+function wireDial(){var n=document.getElementById('dnum');if(!n)return;
+ document.querySelectorAll('.dial .pad button').forEach(function(b){b.onclick=function(){if(window.snd)snd('tick');n.textContent+=b.getAttribute('data-k');};});
+ var c=document.querySelector('.dial .callbtn');if(c)c.onclick=function(){if(window.snd)snd('tick');if(n.textContent)toast('Calling '+n.textContent);};}
 /* The Calculator view draws its keys, but nothing ever wired them: renderApp
    calls wireCalc and no such function existed, so the Calculator app threw on
    open and the drawer stayed put. Wiring lives here. */

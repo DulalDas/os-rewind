@@ -665,7 +665,11 @@ $('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
 function ring(a){pushN('stat_notify_alarm',t('ringing'),a,true);snd('alarm');$('shade').classList.add('open');}
 
 /* boot / lock */
-function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
+function boot(){N=[];rn();show('boot');
+  /* the boot screen must never pull the page out from under a visitor who has already touched it */
+  clearTimeout(boot._t);
+  boot._t=setTimeout(function(){if(cur==='boot')show('lock');},2600);}
+['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){clearTimeout(boot._t);},{once:true,capture:true});});
 function unlock(){snd('tick');show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
 (function(){const kn=$('kn'),sl=$('sl');let dr=false,x0=0;
   const scale=()=>$('screen').clientWidth/480;
@@ -1435,5 +1439,44 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
   }
 })();</script>
 
+
+<script id="osrn-alias">/* drawer tiles whose own app has no builder open the closest interior that exists,
+   the same rule v10.0 already uses, so no tile is a dead tap */
+(function(){try{
+  if(!B.spotify&&B.music)B.spotify=B.music;
+  if(!B.googleapp&&B.browser)B.googleapp=B.browser;
+  if(!B.playmusic&&B.music)B.playmusic=B.music;
+  if(!B.photos&&B.gallery)B.photos=B.gallery;
+  if(!B.calculator2&&B.calculator)B.calculator2=B.calculator;
+  B.keep=function(b){var w=document.createElement('div');
+    w.style.cssText='height:100%;background:#fbfbf6;padding:12px;overflow:auto;font:400 14px/1.4 Roboto,Arial,sans-serif;color:#202124';
+    [['Shopping','Milk, rice, dal'],['Weekend','Call Alex about Saturday'],['Work','Send the review notes']].forEach(function(n){
+      var c=document.createElement('div');
+      c.style.cssText='background:#fff8b8;border-radius:6px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 2px rgba(0,0,0,.12)';
+      var h=document.createElement('div');h.textContent=n[0];h.style.cssText='font-weight:600;margin-bottom:4px';
+      var p=document.createElement('div');p.textContent=n[1];
+      c.appendChild(h);c.appendChild(p);w.appendChild(c);});
+    b.appendChild(w);};   /* was wired to a missing ICS.more entry */
+  B.translate=B.browser; /* same */
+  /* Phone and Keep were wired to ICS.more entries that do not exist, so the tap threw */
+  B.phone=function(b){var w=document.createElement('div');
+    w.style.cssText='display:flex;flex-direction:column;height:100%;background:#101820;color:#e8eef4';
+    var n=document.createElement('div');n.id='dnum';
+    n.style.cssText='padding:14px;font-size:28px;text-align:right;min-height:60px;color:#8fd0f0';
+    w.appendChild(n);
+    var pad=document.createElement('div');
+    pad.style.cssText='flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px';
+    ['1','2','3','4','5','6','7','8','9','*','0','#'].forEach(function(k){
+      var btn=document.createElement('button');btn.textContent=k;
+      btn.style.cssText='font:inherit;font-size:22px;border:1px solid #1b222a;border-radius:4px;background:#101820;color:#e8eef4;cursor:pointer';
+      btn.onclick=function(){if(window.snd)snd('tick');n.textContent+=k;};
+      pad.appendChild(btn);});
+    w.appendChild(pad);
+    var call=document.createElement('button');call.textContent='Call';
+    call.style.cssText='margin:0 8px 12px;height:52px;border:0;border-radius:4px;background:linear-gradient(#3f9dd8,#2a6f9e);color:#fff;font:inherit;font-size:18px;cursor:pointer';
+    call.onclick=function(){if(window.snd)snd('tick');if(n.textContent)toast('Calling '+n.textContent);};
+    w.appendChild(call);b.appendChild(w);};
+}catch(e){}})();
+</script>
 </body>
 </html>

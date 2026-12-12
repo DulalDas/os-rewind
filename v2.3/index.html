@@ -440,7 +440,11 @@ $('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
 function ring(a){pushN('stat_notify_alarm',t('ringing'),a,true);snd('alarm');$('shade').classList.add('open');}
 
 /* boot / lock */
-function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
+function boot(){N=[];rn();show('boot');
+  /* the boot screen must never pull the page out from under a visitor who has already touched it */
+  clearTimeout(boot._t);
+  boot._t=setTimeout(function(){if(cur==='boot')show('lock');},2600);}
+['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){clearTimeout(boot._t);},{once:true,capture:true});});
 function unlock(){snd('tick');show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
 (function(){const kn=$('kn'),sl=$('sl');let dr=false,x0=0;
   const scale=()=>$('screen').clientWidth/480;

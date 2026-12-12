@@ -344,6 +344,7 @@
       m.appendChild(it);
     });
     b.appendChild(m);
+    return m;
   }
   function chrome46(b){
     screen(b,'#fff');

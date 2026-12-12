@@ -431,7 +431,11 @@ $('clr').onclick=()=>{N=[];rn();$('shade').classList.remove('open');};
 function ring(a){pushN('stat_notify_alarm',t('ringing'),a,true);snd('alarm');$('shade').classList.add('open');}
 
 /* boot / lock */
-function boot(){N=[];rn();show('boot');setTimeout(()=>show('lock'),2600);}
+function boot(){N=[];rn();show('boot');
+  /* the boot screen must never pull the page out from under a visitor who has already touched it */
+  clearTimeout(boot._t);
+  boot._t=setTimeout(function(){if(cur==='boot')show('lock');},2600);}
+['pointerdown','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){clearTimeout(boot._t);},{once:true,capture:true});});
 function unlock(){snd('tick');show('home');if(!S.greeted){S.greeted=true;save();setTimeout(()=>pushN('stat_notify_chat',t('welcome'),t('welcomesub')),700);}}
 $('pat').querySelectorAll('i').forEach((d,i)=>{d.onclick=()=>{snd('tick');d.classList.add('on');const n=$('pat').querySelectorAll('i');for(let k=0;k<=i;k++)n[k].classList.add('on');setTimeout(()=>{n.forEach(x=>x.classList.remove('on'));unlock();},260);};});
 
@@ -482,6 +486,22 @@ let presetNum=null,wallSub=false;
 function openApp(id){clearToast();const a=APPS.find(z=>z[0]===id);back=null;$('at').textContent=nm(a);const b=$('ab');document.querySelectorAll('.osk').forEach(e=>e.remove());b.style.bottom='0';b.innerHTML='';b.onclick=null;B[id](b);show('app');}
 function wallpaperSub(){wallSub=true;openApp('settings');}
 const B={};
+/* the home clock widget opens the Alarm app; v1.5 had no builder for it, so the tap threw */
+B.alarmclock=function(b){var w=document.createElement('div');
+ w.style.cssText='padding:18px 16px;display:flex;flex-direction:column;gap:14px;align-items:center';
+ var d=document.createElement('img');d.src='assets/clock/clock_dial.png';d.alt='';d.style.cssText='width:170px;height:170px';
+ w.appendChild(d);
+ var i=document.createElement('input');i.type='time';
+ i.style.cssText='font:inherit;font-size:17px;padding:9px 12px;border-radius:6px;border:1px solid #5a5a5a;background:#101010;color:#f2f2f2';
+ w.appendChild(i);
+ var btn=document.createElement('button');btn.textContent=(S.lang==='bn'?'অ্যালার্ম সেট করো':'Set alarm');
+ btn.style.cssText='font:inherit;font-size:15px;padding:10px 20px;border:0;border-radius:6px;background:#3f9dd8;color:#fff;cursor:pointer';
+ btn.onclick=function(){if(!i.value)return;S.alarm=i.value;if(typeof save==='function')save();if(typeof rn==='function')rn();toast(i.value);snd('tick');};
+ w.appendChild(btn);
+ if(S.alarm){var r=document.createElement('div');r.textContent=S.alarm+'  ON';
+  r.style.cssText='font-size:15px;color:#8cc63f';w.appendChild(r);}
+ b.appendChild(w);};
+B.clock=B.alarmclock;
 const ERA={bg:'#0f0f10',fg:'#eaeaea',line:'#262626',acc:'#8cc63f',dim:'#9aa0a6',hdrbg:'rgba(255,255,255,.07)',rad:'3px',fs:'15px',hfs:'17px'};
 function sharedBack(){back=()=>{if(!window.OSApps||!OSApps.back())show('home');};}
 function wallURL(i){return wpu(i);}
