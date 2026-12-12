@@ -469,6 +469,16 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 .wday span{display:inline-block;background:#fbf4e6;color:#7a6a52;font-size:11px;padding:4px 11px;border-radius:9px;box-shadow:0 1px 1px rgba(0,0,0,.07)}
 .wain{margin:0 12px calc(var(--navh) + 10px);height:38px;border-radius:19px;background:#fff;color:#a2937c;font-size:13px;display:flex;align-items:center;padding:0 14px}
 </style>
+
+<style id="osrn-exhibit">
+#exhibit{position:absolute;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 18px 40px;background:#07070a}
+#exhibit.on{display:flex}
+#exhibit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#exhibit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none}
+#exhibit .exlabel{position:relative;z-index:1;margin-bottom:10px;font:500 9.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:center}
+#exhibit-go{position:relative;z-index:1;font:600 11.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.20em;text-transform:uppercase;color:#fff;background:rgba(18,14,10,.55);border:1px solid rgba(255,255,255,.62);border-radius:999px;padding:16px 30px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#exhibit-go:active{background:rgba(255,255,255,.18)}
+</style>
 </head>
 <body>
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -478,6 +488,11 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
    <div class="scaler" id="scaler">
     <div class="wall" id="wall"></div>
 
+    <div id="exhibit" class="on">
+      <img src="assets/p17/lock.jpg" alt="">
+      <div class="exlabel">Lock screen &middot; Android 12</div>
+      <button id="exhibit-go" type="button">Live preview</button>
+    </div>
     <div class="layer on" id="lock"><div class="lcar">OS REWIND</div>
       <div class="lockicon"><svg width="18" height="22" viewBox="0 0 24 24" fill="#fff" opacity=".9"><path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-5 9a2 2 0 1 1 2-2 2 2 0 0 1-2 2zm3-9h-6V6a3 3 0 0 1 6 0z"/></svg></div>
       <div class="ltime" id="lt">9:41</div>
@@ -1090,5 +1105,28 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
 
 <script src="../assets/osrn-camgal.js"></script>
 <script src="../assets/osrn-navbg.js"></script>
+<script id="osrn-exhibit-js">(function(){
+  /* the page opens on the era's own lock screen as a still; the simulation starts only
+     when the visitor presses Live preview, and that one press also goes fullscreen */
+  var ex=document.getElementById('exhibit'), go=document.getElementById('exhibit-go');
+  if(!ex||!go)return;
+  var started=false;
+  function toLock(){ try{ if(typeof show==='function')show('lock'); }catch(e){} }
+  function start(){
+    if(started)return; started=true;
+    try{ var el=document.documentElement;
+      if(el.requestFullscreen){ var pr=el.requestFullscreen(); if(pr&&pr.catch)pr.catch(function(){}); }
+      else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); }
+    }catch(e){}
+    try{ var f=document.getElementById('osrn-fsw');
+      if(f&&!document.body.classList.contains('osrn-fs'))f.click(); }catch(e){}
+    ex.classList.remove('on'); ex.setAttribute('aria-hidden','true');
+    toLock(); setTimeout(toLock,60);
+  }
+  go.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); start(); });
+  ex.addEventListener('click',function(e){ if(e.target===ex||e.target.tagName==='IMG'){ e.stopPropagation(); } },true);
+  function arm(){ if(started)return; toLock(); ex.classList.add('on'); }
+  setTimeout(arm,30); setTimeout(arm,700);
+})();</script>
 </body>
 </html>
