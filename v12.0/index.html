@@ -618,9 +618,31 @@ function aboutView(){const rows=[['Device name',ERA.dev],['Model',ERA.dev.replac
   rows.map(r=>'<div class="srow tap" data-act="toast" data-t="'+r[1]+'"><span class="si">'+r[0][0]+'</span>'+r[0]+'<span style="margin-left:auto;color:var(--subtle);font-size:11px">'+r[1]+'</span></div>').join('')+'</div>'}
 function settingsDetail(gi,ri){const g=ERA.settings[gi], r=g[1][ri];
  if(r[1]==='About phone')return aboutView();
- const items=['On','Off','Advanced','Usage','Permissions','Help &amp; feedback'];
+ /* each detail page carries its own lines; the rows are not controls here, so they are not tappable */
+ var D={
+  'wi-fi':['On','Home-5G \u00b7 connected','Add network','Saved networks'],
+  'wifi':['On','Home-5G \u00b7 connected','Add network','Saved networks'],
+  'network & internet':['Mobile data','Roaming','Data warning & limit'],
+  'mobile network':['Mobile data','Roaming','Preferred network type'],
+  'apps':['Recently opened','Default apps','App permissions'],
+  'apps & notifications':['Recently opened','Default apps','Notification history'],
+  'battery':['Battery level 78%','Battery Saver','Adaptive Battery'],
+  'storage':['Internal storage \u00b7 41 GB used of 128 GB','Free up space','SD card'],
+  'display':['Brightness','Dark theme','Screen timeout'],
+  'sound':['Media volume','Vibrate for calls','Do Not Disturb'],
+  'sound & vibration':['Media volume','Vibrate for calls','Do Not Disturb'],
+  'security':['Screen lock \u00b7 PIN','Fingerprint','Find My Device'],
+  'privacy':['Permission manager','Location access','Camera access'],
+  'location':['Use location','App location permissions','Location services'],
+  'notifications':['Conversation priority','App settings','Notification history'],
+  'connected devices':['Pair new device','Saved devices','Connection preferences'],
+  'system':['Languages & input','Gestures','Date & time'],
+  'accessibility':['TalkBack','Font size','Colour correction']
+ };
+ var key=r[1].toLowerCase();
+ var items=D[key]||['On','Off','Advanced','Usage','Permissions'];
  return '<div class="slist"><div class="sback" data-act="back">&#8249; '+(g[0]||'Settings')+'</div>'+
-   '<div class="shead">'+r[1]+'</div>'+items.map((x,i)=>'<div class="srow tap" data-act="toast" data-t="'+x+'"><span class="si">'+x[0]+'</span>'+x+'</div>').join('')+'</div>'}
+   '<div class="shead">'+r[1]+'</div>'+items.map(function(x){return '<div class="srow"><div>'+x+'</div></div>';}).join('')+'</div>'}
 function galleryView(){return '<div class="gal">'+[0,1,2,3,4,5,6,7,8].map(i=>
  '<div class="th" data-act="photo" data-i="'+i+'" style="background-image:url(\'assets/wallpapers/wallpaper.jpg\');filter:hue-rotate('+(i*40)+'deg)"></div>').join('')+'</div>'}
 function photoView(i){return '<div class="galfull" data-act="back"><div style="width:100%;aspect-ratio:1;background:url(assets/wallpapers/wallpaper.jpg) center/cover;filter:hue-rotate('+(i*40)+'deg)"></div></div>'}
@@ -930,13 +952,11 @@ body.osrn-fs .phone>div{border-radius:0!important}
   function enforce(){ var ph=doc.querySelector('.phone'); if(!ph||!stable)return;
     if(doc.body.classList.contains('osrn-fs'))return;
     if(Math.abs(innerWidth-stable.w)>2)return;
-    if(ph.style.transform!==stable.tr)ph.style.transform=stable.tr;
+    /* transform has one owner: fitN. Restoring a captured transform here raced it. */
     if(ph.style.marginBottom!==stable.mb)ph.style.marginBottom=stable.mb;
     if(stable.tp&&ph.style.top!==stable.tp)ph.style.top=stable.tp;
     if(ph.style.width!==stable.wd)ph.style.width=stable.wd;
     if(ph.style.height!==stable.ht)ph.style.height=stable.ht;
-    var cur=getComputedStyle(ph).transform;
-    if(cur!==stable.cm) ph.style.transform=stable.cm;
     var q=ph.getBoundingClientRect();
     if(Math.abs(q.width-stable.pw)>0.6||Math.abs(q.height-stable.ph)>0.6){
       ph.style.width=stable.pw.toFixed(2)+'px'; ph.style.height=stable.ph.toFixed(2)+'px'; } }
