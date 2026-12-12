@@ -845,6 +845,19 @@ body.osrn-fs{padding-bottom:0!important;justify-content:center!important}
   var navEl=doc.querySelector('#navb')||doc.querySelector('#nav');
   var tiles=doc.body.getAttribute('data-osrn')==='tiles';
   var acts=[goBack,goHome,goRec], hitBtns=[], lastR=[null,null,null], NAV=[[95,855,60,60],[210,855,75,60],[330,855,60,60]];
+  /* pill-only nav: swipe up from the gesture pill opens Recents while an app is open */
+  if(!window.__osrnRecSwipe){ window.__osrnRecSwipe=1;
+    var _gy=null,_gx=null,_gt=0;
+    doc.addEventListener('touchstart',function(e){ var p=e.touches&&e.touches[0]; if(!p)return;
+      var r=rectOf(screenEl()); if(!r.h)return;
+      if(p.clientY < r.t+r.h*0.86) return;
+      _gy=p.clientY; _gx=p.clientX; _gt=Date.now(); },{capture:true,passive:true});
+    doc.addEventListener('touchend',function(e){ if(_gy===null)return;
+      var p=e.changedTouches&&e.changedTouches[0]; var y0=_gy; _gy=null; if(!p)return;
+      var dy=p.clientY-y0, dx=Math.abs(p.clientX-_gx), dt=Date.now()-_gt;
+      if(dt>900||dy>-40||dx>70)return;
+      if(cur==='appv'){ goRec(); } },{capture:true,passive:true});
+  }
   function mkHit(i){ var b=doc.createElement('button'); b.setAttribute('aria-label',['Back','Home','Recents'][i]);
     b.setAttribute('data-act',String(i)); hits.appendChild(b); hitBtns.push(b); return b; }
   if(tiles){ NAV.forEach(function(n,i){ mkHit(i); }); }
