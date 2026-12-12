@@ -466,6 +466,20 @@ body>*{flex:0 0 auto}
 .foot .disc{display:block;margin-top:8px;color:rgba(255,255,255,.22)!important;font-size:10px!important;line-height:1.5!important}
 #osrn{border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0))}
 </style>
+<style id="osrn-qs">
+/* quick settings: Android 8, 9 and 10 all draw a tile row at the top of the shade.
+   Only the settings those versions had are here - nothing newer. The poster shell hides
+   the DOM panels, so the shade is shown explicitly when it is opened. */
+#shade.open{display:block!important}
+#shade .qsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:16px 12px 10px}
+#shade .qst{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;font:inherit;color:#cfd3d8;cursor:pointer;padding:0}
+#shade .qst i{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:#3a3f46;transition:background .15s,fill .15s}
+#shade .qst svg{width:36px;height:36px;fill:#cfd3d8}
+#shade .qst span{font-size:15px;line-height:1.15;text-align:center;color:#cfd3d8;letter-spacing:.01em}
+#shade .qst.on i{background:#7fb2e5}
+#shade .qst.on svg{fill:#10161c}
+#shade .qst.on span{color:#eaf2fb}
+</style>
 </head>
 <body data-osrn-nav="pill:0.500,0.937,0.30,0.06">
 <a class="crumb" href="../">&larr; OS Rewind &mdash; all eras</a>
@@ -516,7 +530,7 @@ body>*{flex:0 0 auto}
       <div class="layer" id="egg"><img alt=""><p data-i="egg">You found the launch pad.<br>Built from scratch.<br>Tap anywhere to go back.</p></div>
       <div id="navb"><div id="nbBack"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></div><div class="home" id="nbHome"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div><div id="nbRecent"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2"/></svg></div></div>
       <div id="sb"><div class="l" id="sbl"></div><div class="r"><img alt=""><img src="assets/status/stat_sys_signal_4.png" alt=""><img src="assets/status/stat_sys_battery_100.png" alt=""><span id="sba"></span><span class="t" id="st">9:41 AM</span></div></div>
-      <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
+      <div id="shade"><div class="h"><span data-i="notifs">Notifications</span><small id="shdate"></small></div><div class="qsrow"><button type="button" class="qst on" data-q="wifi"><i><svg viewBox="0 0 24 24"><path d="M12 18.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM12 5C8.1 5 4.5 6.5 1.8 9l1.9 2.2A13.2 13.2 0 0 1 12 8a13.2 13.2 0 0 1 8.3 3.2L22.2 9A16.1 16.1 0 0 0 12 5zm0 5.4c-2.3 0-4.5.9-6.1 2.4l1.9 2.2A6.3 6.3 0 0 1 12 13.4c1.6 0 3.1.6 4.2 1.6l1.9-2.2A9 9 0 0 0 12 10.4z"/></svg></i><span>Wi-Fi</span></button><button type="button" class="qst" data-q="bt"><i><svg viewBox="0 0 24 24"><path d="M12 2l5 4.5-4 3.5 4 3.5L12 22v-8l-4 3.5L6.5 16 11 12 6.5 8 8 6.5 12 10V2zm1.6 4.2v3.1l1.7-1.5-1.7-1.6zm0 7.5v3.1l1.7-1.6-1.7-1.5z"/></svg></i><span>Bluetooth</span></button><button type="button" class="qst" data-q="dnd"><i><svg viewBox="0 0 24 24"><path d="M12.3 3a9 9 0 1 0 8.7 11.4A7.2 7.2 0 0 1 12.3 3z"/></svg></i><span>Do Not Disturb</span></button><button type="button" class="qst" data-q="air"><i><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg></i><span>Airplane</span></button><button type="button" class="qst" data-q="flash"><i><svg viewBox="0 0 24 24"><path d="M7 2h10v3l-2 2v2H9V7L7 5V2zm2 8h6v12H9V10z"/></svg></i><span>Flashlight</span></button><button type="button" class="qst on" data-q="rot"><i><svg viewBox="0 0 24 24"><path d="M12 6V3L8 7l4 4V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></i><span>Auto-rotate</span></button><button type="button" class="qst" data-q="batt"><i><svg viewBox="0 0 24 24"><path d="M15.7 4H14V2h-4v2H8.3C7.6 4 7 4.6 7 5.3v15.4c0 .7.6 1.3 1.3 1.3h7.4c.7 0 1.3-.6 1.3-1.3V5.3c0-.7-.6-1.3-1.3-1.3z"/></svg></i><span>Battery saver</span></button></div><div id="nl"></div><button class="clr" id="clr" data-i="clear">Clear notifications</button></div>
       <div id="toast"></div>
     </div>
     <div class="glare"></div>
@@ -620,7 +634,7 @@ setInterval(tickClock,1000);
 let N=[];
 function pushN(icon,title,sub,silent){N.push({icon,title,sub});rn();if(!silent)snd('sms');}
 function rn(){const l=$('nl');l.innerHTML='';if(!N.length){l.innerHTML='<div class="n" style="background:#222;color:#aaa">'+t('none')+'</div>';}
-  N.forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<img src="assets/status/'+n.icon+'.png" alt=""><span><b>'+n.title+'</b><small>'+n.sub+'</small></span>';l.appendChild(d);});
+  N.forEach(n=>{const d=document.createElement('div');d.className='n';d.innerHTML='<img src="assets/status/'+n.icon+'.png" alt="" onerror="this.style.display=\'none\'"><span><b>'+n.title+'</b><small>'+n.sub+'</small></span>';l.appendChild(d);});
   $('sbl').innerHTML=N.map(n=>'<img src="assets/status/'+n.icon+'.png" alt="">').join('');
   $('sba').innerHTML=S.alarm?'<img alt="" style="width:38px;height:38px">':'';}
 $('sb').onclick=()=>{$('shade').classList.toggle('open');snd('tick');};
@@ -1454,5 +1468,10 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
     if(!p)return; if(p.clientY-s>40&&!isOpen())open(); },{passive:true});
 })();
 </script>
+<script id="osrn-qsjs">(function(){
+  var sh=document.getElementById('shade'); if(!sh)return;
+  sh.addEventListener('click',function(e){ var b=e.target.closest?e.target.closest('.qst'):null; if(!b)return;
+    e.stopPropagation(); b.classList.toggle('on'); },true);
+})();</script>
 </body>
 </html>
