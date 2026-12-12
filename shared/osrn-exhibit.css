@@ -1,0 +1,16 @@
+/* The era page opens on its own lock screen. This is the control that starts the
+   simulation: one press goes full screen and leaves the visitor on the lock screen,
+   where the era's own tap-to-unlock takes over. It sits on the phone's bottom bezel
+   so the frame keeps its full size. */
+#osrn-live{position:fixed;left:50%;transform:translateX(-50%);z-index:9990;
+  display:none;align-items:center;justify-content:center;
+  min-width:170px;min-height:48px;padding:0 26px;
+  font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;background:rgba(20,22,26,.72);border:1px solid rgba(255,255,255,.55);border-radius:999px;
+  cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+#osrn-live.on{display:flex}
+#osrn-live:hover{background:rgba(38,42,48,.82)}
+#osrn-live:active{background:rgba(70,76,84,.9)}
+#osrn-live::after{content:'';position:absolute;inset:-8px;border-radius:999px}
+body.osrn-fs #osrn-live{display:none!important}

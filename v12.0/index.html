@@ -115,7 +115,7 @@ img[src$="/settings.png"]{filter:brightness(.42)}
 #abar{height:82px;display:flex;align-items:center;gap:12px;padding:26px 16px 0;color:var(--ink);border-bottom:1px solid var(--line)}
 #abar .ttl{font-size:20px;font-weight:400}
 #abody{position:absolute;top:82px;left:0;right:0;bottom:0;overflow:hidden;background:#fffbfe;color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch}
-.slist{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.slist{height:100%;overflow:hidden;padding-bottom:8px}
 .ssearch{margin:8px 14px 10px;height:38px;border-radius:19px;background:var(--field);display:flex;align-items:center;
  padding:0 14px;font-size:14px;color:var(--subtle)}
 .shead{font-size:12px;color:var(--accent);padding:10px 18px 3px;font-weight:500;letter-spacing:.3px}
@@ -474,7 +474,7 @@ body:has(#appv.on) #abody{bottom:var(--navh)!important}
 #exhibit{position:absolute;inset:0;z-index:70;display:none;background:#07070a}
 #exhibit.on{display:block}
 #exhibit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.exbar{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;margin-top:12px;padding:0 6px}
+.exbar{position:fixed;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
 .exbar.gone{display:none!important}
 body.osrn-fs .exbar{display:none!important}
 .exbar .exlabel{font:500 8.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.18em;white-space:nowrap;text-transform:uppercase;color:rgba(255,255,255,.62);text-align:center}
@@ -541,7 +541,7 @@ body.osrn-fs .exbar{display:none!important}
    </div>
   </div>
   </div>
-<div class="exbar" id="exbar"><div class="exlabel">Lock screen &middot; Android 12</div><button id="exhibit-go" type="button">Live preview</button></div>
+<div class="exbar" id="exbar"><button id="exhibit-go" type="button">Live preview</button></div>
 <div class="devname">OS Rewind Pixel 6 &middot; ANDROID 12</div>
 <div class="foot">Fan-made Android museum, not affiliated with or endorsed by Google. Android is a trademark of Google LLC.<br>Screens are rebuilt from reference posters; icons, wallpapers and app interiors are open-source, redrawn here, or derived from that reference material. <a href="../credits.html">Licenses &amp; credits</a></div>
 <script>
@@ -894,7 +894,7 @@ body.osrn-fs .phone>div{border-radius:0!important}
   function toast(t){ if(typeof window.toast==='function'){try{window.toast(t);return;}catch(e){}} }
   function goBack(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
     var p=stack.pop(); if(p&&p!=='lock'){ if(window.show)window.show(p); return;} if(cur!=='home'){ if(window.show)window.show('home'); return;} toast('You are home'); }
-  function goHome(){ rec.classList.remove('on'); stack=[]; var d=document.getElementById('drawer'); if(d){d.classList.remove('open');d.classList.remove('on');} var hm=document.getElementById('home'); if(hm)hm.classList.remove('dopen'); if(window.show)window.show('home'); }
+  function goHome(){ rec.classList.remove('on'); stack=[]; if(window.show)window.show('home'); }
   function goRec(){ if(rec.classList.contains('on')){rec.classList.remove('on'); if(recBack&&window.show)window.show(recBack); return;}
     recBack=lastNonLock; var html='<div class="rh">Recent</div>';
     if(!recent.length){ html+='<div class="re">No recent apps yet. Open one and it will show up here.</div>'; }
@@ -1059,21 +1059,21 @@ body.osrn-fs .phone>div{border-radius:0!important}
 })();
 </script>
 <style id="osrn-fsw-chip">#osrn-fsw{position:fixed!important;left:auto!important;right:14px!important;top:14px!important;bottom:auto!important;width:36px!important;height:36px!important;padding:0!important;gap:0!important;margin:0!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(12,15,20,.74)!important;border:1px solid rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)!important;z-index:9996!important}#osrn-fsw span{display:none!important}#osrn-fsw svg{width:15px!important;height:15px!important}#osrn-fsw::after{content:'';position:absolute;inset:-7px;border-radius:50%}</style>
-<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".exbar")||document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
+<script>(function(){var b=document.getElementById("osrn-fsw"); if(b&&b.parentNode!==document.body){document.body.appendChild(b);}var ph=document.querySelector(".phone"), ft=document.querySelector(".foot"); if(!ph||!ft)return;var cr=document.querySelector(".crumb"), nx=document.querySelector(".devname")||ft;function fitN(){ if(document.body.classList.contains("osrn-fs"))return;
   if(ph.dataset.A===undefined){ var m0=getComputedStyle(ph).transform, A0=1;
     if(m0&&m0!=="none"){ var p0=m0.match(/matrix\(([^)]+)\)/); if(p0){ A0=parseFloat(p0[1].split(",")[0])||1; } }
     ph.dataset.A=String(A0); }
   var A=parseFloat(ph.dataset.A)||1;
   ph.style.transformOrigin="top center";
-  var lim=innerHeight-6, top=(cr?cr.getBoundingClientRect().bottom:0)+10;
+  var lim=innerHeight-6, top=(cr?cr.getBoundingClientRect().bottom:0)+10, GAP=12;
   var flow=(ph.contains(nx)&&ft)?ft:nx;
   ph.style.marginBottom="0px"; ph.style.transform="scale("+A+")";
   var pr0=ph.getBoundingClientRect(), ft0=ft.getBoundingClientRect(), fl0=flow.getBoundingClientRect();
-  var D=ft0.bottom-fl0.top, H0=pr0.height, avail=lim-top-12-D;
+  var D=ft0.bottom-fl0.top, H0=pr0.height, avail=lim-top-GAP-D;
   var k=(H0>0)?Math.min(1,avail/H0):1; if(k<0.45)k=0.45;
   ph.style.transform="scale("+(A*k)+")";
   var r=ph.getBoundingClientRect(), f1=flow.getBoundingClientRect();
-  ph.style.marginBottom=Math.round(r.bottom+12-f1.top)+"px"; }
+  ph.style.marginBottom=Math.round(r.bottom+GAP-f1.top)+"px"; }
 setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})();</script>
 <script id="osrn-nolock">(function(){
   /* the lock screen used to come back by itself: a reload or a restored tab re-runs boot(),
@@ -1130,6 +1130,10 @@ setTimeout(fitN,120); setTimeout(fitN,600); addEventListener("resize",fitN);})()
   ex.addEventListener('click',function(e){ if(e.target===ex||e.target.tagName==='IMG'){ e.stopPropagation(); } },true);
   function arm(){ if(started)return; toLock(); ex.classList.add('on'); }
   setTimeout(arm,30); setTimeout(arm,700);
+  function placeBar(){ var ph=document.querySelector('.phone'); if(!ph)return;
+    if(document.body.classList.contains('osrn-fs')){ ex.style.display='none'; return; }
+    var r=ph.getBoundingClientRect(); var b=document.getElementById('exbar'); if(b&&!b.classList.contains('gone')) b.style.top=Math.round(r.bottom-38)+'px'; }
+  setInterval(placeBar,250); addEventListener('resize',placeBar); placeBar();
 })();</script>
 </body>
 </html>
