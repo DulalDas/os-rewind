@@ -21,12 +21,12 @@
     document.head.appendChild(st);
     /* corrected label text drawn over the poster's own printed labels: the poster is the
        layout, the site's text is the spelling. Cells carry a 5th field with the correct name. */
-    if(CFG.fix){
+    if(CFG.fix||CFG.labels){
       var wrap=document.createElement('div'); wrap.id='osrn-pd-fix';
       wrap.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4';
       var scl=CFG.scale||1, band=CFG.band||0.052, bh=CFG.bh||0.048;
       (CFG.cells||[]).forEach(function(c){
-        if(!c[4]) return;
+        var txt=CFG.labels?c[2]:c[4]; if(!txt) return;
         var cx=c[1]*0.25+0.125, ry=CFG.rows[c[0]];
         var d=document.createElement('div');
         d.style.cssText='position:absolute;left:'+(100*(cx-0.125)).toFixed(2)+'%;width:25%;'
@@ -34,7 +34,7 @@
           +'display:flex;align-items:center;justify-content:center;'
           +'background:'+(CFG.bg||'#e9edf0')+';overflow:hidden;'
           +'font:400 '+(CFG.fs||10)+'px system-ui,-apple-system,Roboto,sans-serif;color:'+(CFG.fg||'#5f6368')+';';
-        d.textContent=c[4];
+        d.textContent=txt;
         wrap.appendChild(d);
       });
       dr.appendChild(wrap);
