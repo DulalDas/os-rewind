@@ -15,8 +15,30 @@
     var st=document.createElement('style'); st.id='osrn-pd-style';
     st.textContent='#drawer{background-color:#fff!important;background-image:url("'+CFG.img+'")!important;'
       +'background-size:100% '+(100*sc).toFixed(2)+'%!important;background-position:top center!important;'
-      +'background-repeat:no-repeat!important;overflow:hidden!important}';
+      +'background-repeat:no-repeat!important;overflow:hidden!important}'
+      +'#osrn-pd-fix{display:block!important;visibility:visible!important}'
+      +'#osrn-pd-fix>div{display:flex!important}';
     document.head.appendChild(st);
+    /* corrected label text drawn over the poster's own printed labels: the poster is the
+       layout, the site's text is the spelling. Cells carry a 5th field with the correct name. */
+    if(CFG.fix){
+      var wrap=document.createElement('div'); wrap.id='osrn-pd-fix';
+      wrap.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4';
+      var scl=CFG.scale||1, band=CFG.band||0.052, bh=CFG.bh||0.048;
+      (CFG.cells||[]).forEach(function(c){
+        if(!c[4]) return;
+        var cx=c[1]*0.25+0.125, ry=CFG.rows[c[0]];
+        var d=document.createElement('div');
+        d.style.cssText='position:absolute;left:'+(100*(cx-0.125)).toFixed(2)+'%;width:25%;'
+          +'top:'+(100*((ry+band)*scl)).toFixed(2)+'%;height:'+(100*(bh*scl)).toFixed(2)+'%;'
+          +'display:flex;align-items:center;justify-content:center;'
+          +'background:'+(CFG.bg||'#e9edf0')+';overflow:hidden;'
+          +'font:400 '+(CFG.fs||10)+'px system-ui,-apple-system,Roboto,sans-serif;color:'+(CFG.fg||'#5f6368')+';';
+        d.textContent=c[4];
+        wrap.appendChild(d);
+      });
+      dr.appendChild(wrap);
+    }
     ['dgrid','dsearch','dsb','dhandle','dtabs','dg','wgt','dnone'].forEach(function(id){
       var e=document.getElementById(id); if(e) e.style.display='none';
     });
