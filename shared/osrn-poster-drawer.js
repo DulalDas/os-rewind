@@ -17,11 +17,13 @@
       +'background-size:100% '+(100*sc).toFixed(2)+'%!important;background-position:top center!important;'
       +'background-repeat:no-repeat!important;overflow:hidden!important}'
       +'#osrn-pd-fix{display:block!important;visibility:visible!important}'
-      +'#osrn-pd-fix>div{display:flex!important}';
+      +'#osrn-pd-fix>div{display:flex!important}'
+      /* the poster panel carries its own status bar, so the built one must not draw over it */
+      +'body:has(#drawer.on) #sb,body:has(#drawer.on) #st{display:none!important}';
     document.head.appendChild(st);
     /* corrected label text drawn over the poster's own printed labels: the poster is the
        layout, the site's text is the spelling. Cells carry a 5th field with the correct name. */
-    if(CFG.fix||CFG.labels){
+    if(CFG.fix||CFG.labels||CFG.ph){
       var wrap=document.createElement('div'); wrap.id='osrn-pd-fix';
       wrap.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4';
       var scl=CFG.scale||1, band=CFG.band||0.052, bh=CFG.bh||0.048;
@@ -37,6 +39,22 @@
         d.textContent=txt;
         wrap.appendChild(d);
       });
+      /* PH: the poster's search placeholder is its own lettering; patch it out and draw the site's word.
+         x0/x1/y0/y1 are fractions of the panel, gh is the poster glyph height as a fraction of it. */
+      if(CFG.ph){
+        var p=CFG.ph, psc=CFG.scale||1, dy=(p.y1-p.y0)*psc;
+        var patch=document.createElement('div');
+        patch.style.cssText='position:absolute;left:'+(100*p.x0).toFixed(2)+'%;width:'+(100*(p.x1-p.x0)).toFixed(2)+'%;'
+          +'top:'+(100*(p.y0*psc)).toFixed(2)+'%;height:'+(100*dy).toFixed(2)+'%;background:'+(p.bg||'#fff')+';z-index:5';
+        wrap.appendChild(patch);
+        var tx=document.createElement('div');
+        var fs=((p.gh||0.018)/0.72)*psc*(dr.offsetHeight||500);
+        tx.style.cssText='position:absolute;left:'+(100*p.tx).toFixed(2)+'%;top:'+(100*(p.y0*psc)).toFixed(2)+'%;'
+          +'height:'+(100*dy).toFixed(2)+'%;display:flex;align-items:center;white-space:nowrap;z-index:6;'
+          +'font:400 '+fs.toFixed(2)+'px system-ui,-apple-system,Roboto,sans-serif;color:'+(p.fg||'#6c6c6c')+';';
+        tx.textContent=p.t;
+        wrap.appendChild(tx);
+      }
       dr.appendChild(wrap);
     }
     ['dgrid','dsearch','dsb','dhandle','dtabs','dg','wgt','dnone'].forEach(function(id){
