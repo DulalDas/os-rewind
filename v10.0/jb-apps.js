@@ -160,7 +160,7 @@
       { n: 'Johnny Bravo', s: 'johnny.bravo@gmail.com', p: '033 124 5678' },
       { n: 'Johnny GSMArena', s: 'johnny@gsmarena.com', p: '033 555 1212' },
       { n: 'Mandark', s: 'mandark@gmail.com', p: '033 777 3131' },
-      { n: 'Me', s: 'dulaldastk@gmail.com', p: '' },
+      { n: 'Me', s: 'demo@example.com', p: '' },
       { n: 'Mom', s: '', p: '033 400 2211' },
       { n: 'Nick GSMArena', s: 'nick@gsmarena.com', p: '033 909 8080' },
       { n: 'Dexter', s: 'dextergsma@gmail.com', p: '088 573 8002' }
